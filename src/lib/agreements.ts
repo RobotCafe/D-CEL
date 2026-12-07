@@ -15,7 +15,7 @@ export const AGREEMENTS: AgreementDoc[] = [
   { id: "terms", title: "Terms of use and fair access", summary: "How we work together, showing up, fair access and responsible use.", version: 1 },
   { id: "waiver", title: "Waiver and safety acknowledgement", summary: "Printers are hot and have moving parts.", version: 1 },
   { id: "photo", title: "Photo and media release", summary: "Taking photos of printed objects, during and after printing, is allowed. We use them in the public gallery and to report to funders, with the print's statistics and never your name.", version: 1 },
-  { id: "privacy", title: "Privacy notice", summary: "What we keep, why, and for how long.", version: 1 },
+  { id: "privacy", title: "Privacy notice", summary: "What we keep, why, and for how long.", version: 2 },
 ];
 
 export const AGREEMENT_IDS = AGREEMENTS.map((a) => a.id);

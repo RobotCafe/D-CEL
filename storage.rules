@@ -1,8 +1,12 @@
 rules_version = '2';
 
-// US photo bucket (the project's default bucket).
-// Holds images of printed objects only: never people, never names.
-// Uploads are written by server code; only resized copies are public.
+// The project's default bucket, in the US (US-EAST1).
+// - photos/: images of printed objects only, never people, never names.
+//   Only the resized copies are public.
+// - printFiles/: uploaded 3D models, filed by request id, never by member name.
+//   Who owns a request lives only in the Montreal database. Phase 2 opens
+//   reads to the owner and to committee and operators on active requests.
+// Uploads are written by server code; browsers never write here.
 service firebase.storage {
   match /b/{bucket}/o {
     match /photos/resized/{file=**} {

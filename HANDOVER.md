@@ -58,8 +58,8 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 - Firestore database: Montreal (`northamerica-northeast1`). All personal information. If the default
   database ever cannot be created in Montreal, create a named database there and set `FIRESTORE_DATABASE_ID`
   (and `"database"` in `firebase.json`) to its name. A database's location can never be changed later.
-- Photo bucket (default Storage bucket): United States. Resized photos of printed objects only; never people, never names.
-- Print-file bucket (Phase 2): Montreal. [bucket name]
+- Default Storage bucket: United States (US-EAST1, inside the free tier). Photos: Resized photos of printed objects only; never people, never names.
+- Print files (Phase 2): the same US bucket, under `printFiles/<request id>/`, never filed by name. Decided 2026-12-07: the concern is keeping members' (especially minors') records in Canada, and a file filed by request number carries no personal details on its own.
 - Vercel functions run in Montreal (`yul1`) where offered; see `vercel.json`.
 - Firebase Authentication (sign-in identities) cannot be pinned to Canada. The privacy notice says so.
 

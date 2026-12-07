@@ -25,6 +25,7 @@ Some services we rely on work outside Canada:
 - **Zeffy** processes payments and memberships.
 - **Vercel** runs the website; requests pass through its servers.
 - **Photos of printed objects** are resized and stored in the United States, with no names attached. We never store photos of people in this system.
+- **Print files you upload** (the 3D model for a request) are stored in the United States, filed under a request number, not under your name. Who asked for the print is recorded only in the Montreal database.
 
 ## How long we keep it
 

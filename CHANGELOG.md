@@ -80,8 +80,15 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   denman.app uses Namecheap Email Forwarding, and Namecheap may only allow MX records with "Custom MX", which
   could switch forwarding off. Checking before adding the MX. The API key is kept out of Vercel until the
   domain verifies, so emails are logged rather than failing.
-- Decided: Firebase moves to the Blaze plan. Photos of objects go in the default Storage bucket in a US
-  region with a free tier (US-EAST1); print files, which are personal, go in a small Montreal bucket.
+- Decided: Firebase moves to the Blaze plan. One Storage bucket, the default one in US-EAST1 (inside the
+  free tier), holds both photos of objects and uploaded print files. Print files are filed by request
+  number, never by name; who made a request stays in the Montreal database. Nicolas's concern is that
+  members' records, minors' above all, stay in Canada, which this keeps. This changes the brief's plan for a
+  Montreal bucket for print files; `storage-files.rules` removed.
+- Privacy notice raised to version 2: it now says print files are stored in the United States, filed by
+  request number. Everyone who agreed to version 1 sees the gate again for this one text.
+- Resend cannot verify `dcel.denman.app` yet: its MX record needs Namecheap's "Custom MX" mail setting, which
+  turns off the Email Forwarding denman.app relies on. Options under discussion.
 
 **Fixed**
 - Vercel environment variables set by piping values from Windows PowerShell gained an invisible byte-order
