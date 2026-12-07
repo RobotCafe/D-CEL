@@ -5,7 +5,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 // Format: base64url(payload).base64url(hmac). Signed with APP_SIGNING_SECRET.
 
 function secret(): string {
-  const s = process.env.APP_SIGNING_SECRET;
+  const s = process.env.APP_SIGNING_SECRET?.split(String.fromCharCode(0xfeff)).join("").trim();
   if (!s || s.length < 32) throw new Error("APP_SIGNING_SECRET must be set to at least 32 characters.");
   return s;
 }

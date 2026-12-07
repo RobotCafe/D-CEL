@@ -62,9 +62,20 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   repository (RobotCafe is a personal GitHub account). Pushes to `main` now deploy to production.
 - Line endings normalised to LF (`.gitattributes`).
 
+- Firestore database created in Montreal (`northamerica-northeast1`) in the Firebase console; Google and
+  email sign-in (password and email link) switched on; `dcel-one.vercel.app` added as an authorised domain.
+  Firestore rules deployed. Server key, `SITE_URL` and `ADMIN_BOOTSTRAP_EMAILS` stored in Vercel.
+
+**Fixed**
+- Vercel environment variables set by piping values from Windows PowerShell gained an invisible byte-order
+  mark, so the database name reached Firestore as "﻿(default)" and every database call failed. The
+  values were saved again with `--value`, and the server now strips such characters when reading settings.
+  (Note for whoever maintains this: set Vercel variables with `vercel env add NAME --value ...`, not a pipe.)
+- Vercel logs show `pdx1` for requests: that is the edge location that received the request. Functions
+  themselves run in Montreal (`yul1`), confirmed with `vercel inspect`.
+
 **Not done yet in Phase 1**
-- Firestore database in Montreal, sign-in providers (Google, email link, email and password), authorised
-  domain for the Vercel address, and the server service-account key (`FIREBASE_SERVICE_ACCOUNT_BASE64`).
-- `ADMIN_BOOTSTRAP_EMAILS`, `SITE_URL` and Resend (`RESEND_API_KEY`, `EMAIL_FROM`) in Vercel.
+- Resend (`RESEND_API_KEY`, `EMAIL_FROM`) and its sending domain.
+- Custom domain dcel.denman.app (DNS at Namecheap).
 - Montreal Storage bucket for print files, the Resize Images extension on the US photo bucket, and scheduled
   Firestore backups: these need the Firebase Blaze (pay-as-you-go) plan.

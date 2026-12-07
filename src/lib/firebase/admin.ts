@@ -3,10 +3,21 @@ import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 
+/**
+ * Reads an environment variable, removing whitespace and any byte-order mark.
+ * (A BOM sneaks in when values are piped into the Vercel CLI from Windows PowerShell.)
+ */
+const BOM = String.fromCharCode(0xfeff);
+
+export function env(name: string): string | undefined {
+  const v = process.env[name]?.split(BOM).join("").trim();
+  return v ? v : undefined;
+}
+
 // Server credentials come from one environment variable holding the service
 // account JSON, base64-encoded (see .env.example). Nothing here reaches the browser.
 function loadCredentials() {
-  const b64 = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
+  const b64 = env("FIREBASE_SERVICE_ACCOUNT_BASE64");
   if (!b64) {
     throw new Error(
       "FIREBASE_SERVICE_ACCOUNT_BASE64 is not set. See .env.example and HANDOVER.md.",
@@ -36,7 +47,7 @@ let firestore: Firestore | undefined;
  */
 export function db(): Firestore {
   if (firestore) return firestore;
-  const id = process.env.FIRESTORE_DATABASE_ID || "(default)";
+  const id = env("FIRESTORE_DATABASE_ID") ?? "(default)";
   firestore = id === "(default)" ? getFirestore(adminApp()) : getFirestore(adminApp(), id);
   firestore.settings({ ignoreUndefinedProperties: true });
   return firestore;
