@@ -23,7 +23,7 @@ For each account, record the owner, a second administrator and where the recover
 | Vercel `dcel` (https://dcel-one.vercel.app) | Hosting | Nicolas (to transfer) | [second admin] |
 | Resend | Email, sending domain [domain] | [owner] | [second admin] |
 | Zeffy | Payments (Phase 4) | DICES | [second admin] |
-| Domain and DNS | denman.app, site at dcel.denman.app, registrar [registrar] | [owner] | [second admin] |
+| Domain and DNS | denman.app at Namecheap (BasicDNS). `dcel` is a CNAME to `a27c3e160d20c6f0.vercel-dns-017.com.` | [owner] | [second admin] |
 
 ## Where secrets live
 

@@ -66,6 +66,12 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   email sign-in (password and email link) switched on; `dcel-one.vercel.app` added as an authorised domain.
   Firestore rules deployed. Server key, `SITE_URL` and `ADMIN_BOOTSTRAP_EMAILS` stored in Vercel.
 
+- End-to-end check on the live site with a temporary test account (removed afterwards): sign-in creates a
+  session and a member record with no roles; cross-site requests are refused; every member and admin page
+  sends a new account to the agreement gate; data download is refused until the agreements are done.
+- dcel.denman.app added to the Vercel project. DNS for denman.app is Namecheap BasicDNS; it needs a CNAME
+  record `dcel` → `a27c3e160d20c6f0.vercel-dns-017.com.`
+
 **Fixed**
 - Vercel environment variables set by piping values from Windows PowerShell gained an invisible byte-order
   mark, so the database name reached Firestore as "﻿(default)" and every database call failed. The
