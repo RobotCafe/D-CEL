@@ -74,6 +74,14 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
 - The CNAME was added at Namecheap and `dcel.denman.app` added to Firebase's authorised domains. Vercel
   verified the domain and issued its certificate; https://dcel.denman.app serves the site. `SITE_URL` now
   points there, so links in emails use the real address.
+- Resend: sending domain `dcel.denman.app` added (region us-east-1), so site email comes from
+  `noreply@dcel.denman.app` and stays separate from any other denman.app mail. It needs four DNS records at
+  Namecheap: DKIM TXT `resend._domainkey.dcel`, MX and SPF TXT on `send.dcel`, CNAME `rsend.dcel`.
+  denman.app uses Namecheap Email Forwarding, and Namecheap may only allow MX records with "Custom MX", which
+  could switch forwarding off. Checking before adding the MX. The API key is kept out of Vercel until the
+  domain verifies, so emails are logged rather than failing.
+- Decided: Firebase moves to the Blaze plan. Photos of objects go in the default Storage bucket in a US
+  region with a free tier (US-EAST1); print files, which are personal, go in a small Montreal bucket.
 
 **Fixed**
 - Vercel environment variables set by piping values from Windows PowerShell gained an invisible byte-order
