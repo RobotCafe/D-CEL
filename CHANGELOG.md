@@ -48,8 +48,23 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
 - Tests for the agreement gate, settings parsing and theme contrast (19 tests).
 - README.md, HANDOVER.md (from the Handover Guide, with transfer steps), `.env.example`.
 
+**Setup outside the code**
+- Firebase project `dcel-denman` created (Nicolas's account) with a web app registered ("D-CEL web").
+  Creating the Firestore database from the CLI failed: the new project would not let the CLI switch on the
+  Firestore API (403 on serviceusage). To be created in the Firebase console instead. A previous project hit
+  trouble creating the Montreal database first time; if it happens again, the fallback is a named Montreal
+  database with `FIRESTORE_DATABASE_ID` set to its name (the code supports this).
+- Vercel project `dcel` created (Nicolas's account). First production deployment is live at
+  https://dcel-one.vercel.app, with functions running in Montreal (`yul1`) as set in `vercel.json`.
+- Vercel environment variables set for production and preview: the four `NEXT_PUBLIC_FIREBASE_*` values,
+  `FIRESTORE_DATABASE_ID`, and a generated `APP_SIGNING_SECRET` (sensitive).
+- Connecting the Vercel project to `RobotCafe/D-CEL` failed: Vercel's GitHub app does not have access to the
+  repository yet. Until it does, pushes do not deploy automatically.
+- Line endings normalised to LF (`.gitattributes`).
+
 **Not done yet in Phase 1**
-- Firebase project, Montreal database, web app and sign-in providers: being set up next.
-- Vercel project and first deployment.
+- Firestore database in Montreal, sign-in providers (Google, email link, email and password), authorised
+  domain for the Vercel address, and the server service-account key (`FIREBASE_SERVICE_ACCOUNT_BASE64`).
+- `ADMIN_BOOTSTRAP_EMAILS`, `SITE_URL` and Resend (`RESEND_API_KEY`, `EMAIL_FROM`) in Vercel.
 - Montreal Storage bucket for print files, the Resize Images extension on the US photo bucket, and scheduled
   Firestore backups: these need the Firebase Blaze (pay-as-you-go) plan.

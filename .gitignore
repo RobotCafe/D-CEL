@@ -46,3 +46,6 @@ next-env.d.ts
 firebase-debug.log
 firestore-debug.log
 *service-account*.json
+
+.vercel
+.env*

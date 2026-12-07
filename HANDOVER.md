@@ -19,8 +19,8 @@ For each account, record the owner, a second administrator and where the recover
 | Account | What it holds | Owner | Second admin |
 | --- | --- | --- | --- |
 | GitHub `RobotCafe/D-CEL` | Code | Nicolas (to transfer) | [second admin] |
-| Firebase `[project id]` | Database (Montreal), sign-in, photo bucket (US) | Nicolas (to transfer) | [second admin] |
-| Vercel `[project name]` | Hosting | Nicolas (to transfer) | [second admin] |
+| Firebase `dcel-denman` | Database (Montreal), sign-in, photo bucket (US) | Nicolas (to transfer) | [second admin] |
+| Vercel `dcel` (https://dcel-one.vercel.app) | Hosting | Nicolas (to transfer) | [second admin] |
 | Resend | Email, sending domain [domain] | [owner] | [second admin] |
 | Zeffy | Payments (Phase 4) | DICES | [second admin] |
 | Domain and DNS | denman.app, site at dcel.denman.app, registrar [registrar] | [owner] | [second admin] |
@@ -55,7 +55,9 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 
 ## Data location
 
-- Firestore database: Montreal (`northamerica-northeast1`). All personal information.
+- Firestore database: Montreal (`northamerica-northeast1`). All personal information. If the default
+  database ever cannot be created in Montreal, create a named database there and set `FIRESTORE_DATABASE_ID`
+  (and `"database"` in `firebase.json`) to its name. A database's location can never be changed later.
 - Photo bucket (default Storage bucket): United States. Resized photos of printed objects only; never people, never names.
 - Print-file bucket (Phase 2): Montreal. [bucket name]
 - Vercel functions run in Montreal (`yul1`) where offered; see `vercel.json`.
