@@ -71,6 +71,9 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   sends a new account to the agreement gate; data download is refused until the agreements are done.
 - dcel.denman.app added to the Vercel project. DNS for denman.app is Namecheap BasicDNS; it needs a CNAME
   record `dcel` → `a27c3e160d20c6f0.vercel-dns-017.com.`
+- The CNAME was added at Namecheap and `dcel.denman.app` added to Firebase's authorised domains. Vercel
+  verified the domain and issued its certificate; https://dcel.denman.app serves the site. `SITE_URL` now
+  points there, so links in emails use the real address.
 
 **Fixed**
 - Vercel environment variables set by piping values from Windows PowerShell gained an invisible byte-order
@@ -82,6 +85,5 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
 
 **Not done yet in Phase 1**
 - Resend (`RESEND_API_KEY`, `EMAIL_FROM`) and its sending domain.
-- Custom domain dcel.denman.app (DNS at Namecheap).
 - Montreal Storage bucket for print files, the Resize Images extension on the US photo bucket, and scheduled
   Firestore backups: these need the Firebase Blaze (pay-as-you-go) plan.

@@ -20,7 +20,7 @@ For each account, record the owner, a second administrator and where the recover
 | --- | --- | --- | --- |
 | GitHub `RobotCafe/D-CEL` | Code | Nicolas (to transfer) | [second admin] |
 | Firebase `dcel-denman` | Database (Montreal), sign-in, photo bucket (US) | Nicolas (to transfer) | [second admin] |
-| Vercel `dcel` (https://dcel-one.vercel.app) | Hosting | Nicolas (to transfer) | [second admin] |
+| Vercel `dcel` (https://dcel.denman.app, also https://dcel-one.vercel.app) | Hosting | Nicolas (to transfer) | [second admin] |
 | Resend | Email, sending domain [domain] | [owner] | [second admin] |
 | Zeffy | Payments (Phase 4) | DICES | [second admin] |
 | Domain and DNS | denman.app at Namecheap (BasicDNS). `dcel` is a CNAME to `a27c3e160d20c6f0.vercel-dns-017.com.` | [owner] | [second admin] |
@@ -93,7 +93,7 @@ request: confirm it came from them. Keep payment records for the bookkeeping per
 ## If something breaks
 
 - The site is down: check https://www.vercel-status.com and the Vercel deployment logs. [Who to call.]
-- Nobody can sign in: check Firebase console → Authentication, and that the site's domain is in Authorized domains.
+- Nobody can sign in: check Firebase console → Authentication, and that `dcel.denman.app` is in Authorized domains.
 - Emails are not arriving: check Resend → Logs, and the sending domain's DNS records.
 - Payments are not arriving (Phase 4): check the Zeffy webhook log, then pay or mark by hand and note it.
 - The printer bridge is offline (Phase 5): operators mark jobs started and done by hand.
