@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Front page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 48px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#1F2421">Denman Creative Eco Lab</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500">
+<a href="#cal" style="text-decoration:none;color:#1F2421">Calendar</a>
+<a href="Queue.dc.html" style="text-decoration:none;color:#1F2421">Queue</a>
+<a href="#impact" style="text-decoration:none;color:#1F2421">Our impact</a>
+<a href="Request.dc.html" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:12px 22px;border-radius:8px;min-height:20px">Sign in</a>
+</div>
+</div>
+<div style="padding:56px 48px 48px;display:flex;flex-direction:column;gap:20px;max-width:880px">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;line-height:1.08">Make, repair and learn together.</h1>
+<p style="margin:0;font-size:19px;line-height:1.55;color:#3d443f">A place on Denman to make, repair and learn together. No experts, no judgment, and everyone has a piece of the puzzle. Come to Wednesday's workshop or Thursday's open make time, bring something broken, and leave with it working. Every print here is meant to keep something useful out of the trash.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="Request.dc.html" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:14px 26px;border-radius:8px;font-weight:600">Become a member</a>
+<a href="#cal" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:12px 24px;border-radius:8px;font-weight:600">See what is coming</a>
+</div>
+</div>
+<div id="cal" style="padding:24px 48px 48px;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px">Coming up</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 250px;background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2DDD0">
+<div style="font-size:13px;font-weight:600;color:#2F6B4F;letter-spacing:.06em">WED 9 DEC · 4:30 TO 7:30 PM</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Workshop: repair day</div>
+<div style="font-size:15px;color:#4b524d">Bring something broken. We pair up and learn from what goes wrong.</div>
+<div style="font-size:14px;color:#4b524d">6 spots left</div>
+<a href="Request.dc.html" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;align-self:flex-start">Sign up</a>
+</div>
+<div style="flex:1 1 250px;background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2DDD0">
+<div style="font-size:13px;font-weight:600;color:#9A5B16;letter-spacing:.06em">THU 10 DEC · 4:30 TO 7:30 PM</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Open make time</div>
+<div style="font-size:15px;color:#4b524d">Drop in. Printers are loading this session.</div>
+<div style="font-size:14px;color:#4b524d">RSVP is optional</div>
+<a href="Request.dc.html" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">RSVP</a>
+</div>
+<div style="flex:1 1 250px;background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2DDD0">
+<div style="font-size:13px;font-weight:600;color:#2F6B4F;letter-spacing:.06em">WED 16 DEC · 4:30 TO 7:30 PM</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Workshop: [title]</div>
+<div style="font-size:15px;color:#4b524d">Scheduled workshop from the programs list.</div>
+<div style="font-size:14px;color:#4b524d">12 spots left</div>
+<a href="Request.dc.html" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;align-self:flex-start">Sign up</a>
+</div>
+<div style="flex:1 1 250px;background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid #E2DDD0">
+<div style="font-size:13px;font-weight:600;color:#9A5B16;letter-spacing:.06em">THU 17 DEC · 4:30 TO 7:30 PM</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Open make time</div>
+<div style="font-size:15px;color:#4b524d">Drop in. Members only.</div>
+<div style="font-size:14px;color:#4b524d">RSVP is optional</div>
+<a href="Request.dc.html" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">RSVP</a>
+</div>
+</div>
+</div>
+<div id="impact" style="margin:0 48px;background:#1F2421;color:#F6F3EC;border-radius:16px;padding:40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px">What we have made, and what it cost</h2>
+<div style="font-size:15px;color:#cfd3cc">We show the real numbers, failed prints included. Sample figures in this mockup.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:1 1 170px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#9fd5b6">4.2 kg</div><div style="font-size:14px;color:#cfd3cc">plastic printed, failed prints included</div></div>
+<div style="flex:1 1 170px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#9fd5b6">96 h</div><div style="font-size:14px;color:#cfd3cc">print hours</div></div>
+<div style="flex:1 1 170px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#9fd5b6">11 kWh</div><div style="font-size:14px;color:#cfd3cc">electricity (estimate until smart plugs are in)</div></div>
+<div style="flex:1 1 170px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#9fd5b6">$62 / $48</div><div style="font-size:14px;color:#cfd3cc">cost to run / cost recovered</div></div>
+<div style="flex:1 1 170px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#f0b873">14</div><div style="font-size:14px;color:#cfd3cc">confirmed repairs</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<div style="flex:1 1 200px;font-size:14px;color:#cfd3cc">Prints by purpose</div>
+<div style="flex:3 1 400px;display:flex;height:14px;border-radius:7px;overflow:hidden"><div style="flex:5;background:#9fd5b6"></div><div style="flex:3;background:#f0b873"></div><div style="flex:3;background:#8fb4e8"></div><div style="flex:1;background:#c9c3b3"></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:#cfd3cc"><span>Workshop 5</span><span>Repair or household 3</span><span>School or community 3</span><span>Personal 1</span></div>
+</div>
+<div style="margin:32px 48px 0;background:#EFE4CF;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;gap:6px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">You do not need your own computer or any experience.</div>
+<div style="font-size:16px;line-height:1.5;color:#3d443f">We pair up, share jobs and learn from what goes wrong. If cost is a problem, DICES bursaries are available for people in need: <a href="#">contact DICES</a>.</div>
+</div>
+<div style="padding:40px 48px;font-size:14px;color:#4b524d;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between">
+<div>Run by the Denman Island Community Education Society (DICES), with CFEC funding.</div>
+<div>Terms and fair access · Photo release · Privacy notice</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

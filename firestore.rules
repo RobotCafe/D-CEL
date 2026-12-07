@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// D-CEL Firestore rules (Montreal database).
+// All writes happen in server code with the Admin SDK, which bypasses these rules.
+// Browsers and the public never write anything directly, and read only what is
+// listed below. Status and role changes are server-only by design.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(memberId) {
+      return signedIn() && request.auth.token.mid == memberId;
+    }
+
+    function hasRole(role) {
+      return signedIn() && (role in request.auth.token.roles || 'admin' in request.auth.token.roles);
+    }
+
+    // The agreement gate in rules: the member's accepted versions must match the
+    // current versions the server publishes in config/agreements. Anything a
+    // member can read must check this, so the gate cannot be skipped from a browser.
+    function agreementsCurrent() {
+      let m = get(/databases/$(database)/documents/members/$(request.auth.token.mid)).data;
+      let v = get(/databases/$(database)/documents/config/agreements).data.versions;
+      return m.agreed.terms == v.terms
+        && m.agreed.waiver == v.waiver
+        && m.agreed.privacy == v.privacy
+        && (!('photo' in v) || m.agreed.photo == v.photo)
+        && (m.isMinor == false || m.guardianConfirmed.terms == v.terms);
+    }
+
+    // Public: the site's look, and (Phase 5) the totals for the impact page.
+    match /theme/{doc} {
+      allow read: if true;
+    }
+    match /summary/{doc} {
+      allow read: if true;
+    }
+
+    // A member may read their own record (never write: roles and gate state are server-only).
+    match /members/{memberId} {
+      allow read: if isMember(memberId);
+    }
+
+    // Everything else is closed. Later phases open member-scoped reads here,
+    // each guarded by agreementsCurrent(), for example:
+    // match /requests/{id} { allow read: if signedIn() && agreementsCurrent()
+    //   && (resource.data.member == request.auth.token.mid || hasRole('committee')); }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

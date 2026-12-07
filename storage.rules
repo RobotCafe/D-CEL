@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// US photo bucket (the project's default bucket).
+// Holds images of printed objects only: never people, never names.
+// Uploads are written by server code; only resized copies are public.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /photos/resized/{file=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

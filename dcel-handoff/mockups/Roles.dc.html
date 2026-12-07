@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="padding:20px 48px;background:#1F2421;color:#F6F3EC;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px">Admin · Roles</div>
+<div style="padding:28px 48px 8px;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px">Roles</h1><div style="font-size:15px;color:#4b524d;max-width:760px">Only admins assign roles, and every change is logged. Signing up never grants a role. Sample data.</div></div>
+<div style="padding:16px 48px 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;flex:2 1 560px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Members</div><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E2DDD0"><div><b>Nicolas</b><div style="font-size:14px;color:#4b524d">Admin, Operator, Approval committee</div></div><div style="display:flex;gap:8px"><a href="#" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">Change roles</a></div></div><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E2DDD0"><div><b>Maya R.</b><div style="font-size:14px;color:#4b524d">Member, Volunteer (shadowing)</div></div><div style="display:flex;gap:8px"><a href="#" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">Change roles</a></div></div><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E2DDD0"><div><b>[Member]</b><div style="font-size:14px;color:#4b524d">Approval committee</div></div><div style="display:flex;gap:8px"><a href="#" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">Change roles</a></div></div><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E2DDD0"><div><b>[Member]</b><div style="font-size:14px;color:#4b524d">Member</div></div><div style="display:flex;gap:8px"><a href="#" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">Change roles</a></div></div></div><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px"><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">Volunteer path</div><div style="font-size:14px;line-height:1.6">1 Application<br>2 Committee vetting<br>3 Training sign-off<br>4 Shadowing trial<br>5 Solo sessions</div></div><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">Role changes</div><div style="font-size:14px;color:#4b524d">Nicolas granted Operator to [member]<br>Sample entry, 9 Dec</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

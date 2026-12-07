@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member request and upload</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #E2DDD0">
+<a href="Main.dc.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#1F2421;text-decoration:none">Denman Creative Eco Lab</a>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500"><span style="color:#2F6B4F">My requests</span><a href="Main.dc.html#cal" style="text-decoration:none;color:#1F2421">Calendar</a><a href="Queue.dc.html" style="text-decoration:none;color:#1F2421">Queue</a><span style="color:#4b524d">Profile</span></div>
+</div>
+<div style="padding:32px 48px;display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px">New request</h1>
+<div style="font-size:16px;color:#4b524d">Upload your file. A few members will talk it through with you, usually within a couple of days. You can upload any time. Printing starts once you have checked in at a session.</div>
+</div>
+<div style="padding:0 48px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:16px">
+<div style="border:2px dashed #2F6B4F;border-radius:14px;background:#fff;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center">
+<div style="width:100%;height:240px;background:#EAE5D8;border-radius:10px;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 200 160" width="220" height="176" role="img" aria-label="Preview of a bracket model, sample"><polygon points="40,110 110,140 170,105 100,75" fill="#9fd5b6" stroke="#2F6B4F" stroke-width="2"/><polygon points="40,110 110,140 110,115 40,85" fill="#6fb38d" stroke="#2F6B4F" stroke-width="2"/><polygon points="110,140 170,105 170,80 110,115" fill="#4f9a73" stroke="#2F6B4F" stroke-width="2"/><polygon points="40,85 110,115 170,80 100,50" fill="#c6e8d3" stroke="#2F6B4F" stroke-width="2"/></svg>
+</div>
+<div style="font-size:15px;font-weight:600">drawer-bracket.3mf</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:#4b524d"><span>64 × 38 × 22 mm</span><span>Fits the build volume</span><span>About 41 g, 2 h 10 min (estimate)</span></div>
+<div style="font-size:14px;color:#4b524d">Drop an STL, 3MF or OBJ here, or choose a file. Drag to turn the model.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:16px">
+<div style="font-weight:600">Layer preview</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" checked style="margin-top:4px;width:18px;height:18px"> I have looked at the layer preview in the slicer and the part prints without unsupported overhangs.</label>
+</div>
+</div>
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:24px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">Project title<input type="text" value="Replacement drawer bracket" style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px;min-height:20px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">What is it for?
+<select style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px;background:#fff"><option>Repair or useful household item</option><option>Workshop project</option><option>School or community project</option><option>Personal</option></select></label>
+<div style="display:flex;flex-direction:column;gap:12px;background:#F6F3EC;border-radius:10px;padding:16px">
+<div style="font-weight:600;font-size:15px">Repair details</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">What is broken?<input type="text" value="Kitchen drawer runner bracket" style="font:inherit;padding:10px;border:1px solid #b9b3a3;border-radius:8px"></label>
+<div style="display:flex;gap:12px;align-items:center;font-size:14px"><span style="display:inline-block;width:56px;height:56px;border-radius:8px;background:#EAE5D8"></span><span>Add a photo of the broken part (optional)</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><label style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">Material<select style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px;background:#fff"><option>PLA</option><option>PETG</option></select></label><label style="flex:1 1 160px;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">Colour<select style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px;background:#fff"><option>Any</option><option>White</option></select></label></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px">A short note<textarea rows="2" style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px">Original snapped. Measured it, happy to adjust.</textarea></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" checked style="margin-top:4px;width:18px;height:18px"> I understand this is a shared community resource and I will use it responsibly.</label>
+<div style="background:#EFE4CF;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.5">Estimated cost: about $3 (grams × per-gram rate + hours × hourly rate). The operator confirms the real amount after slicing, and you pay at the session. If cost is a problem, DICES bursaries are available: <a href="#">contact DICES</a>.</div>
+<div style="font-size:14px;color:#4b524d">This month: 2 of 2 active jobs free, 160 g of your allowance left. Sample values; the real ones come from settings.</div>
+<a href="#sent" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:14px 26px;border-radius:8px;font-weight:600;text-align:center">Send for a conversation</a>
+</div>
+</div>
+<div id="sent" style="margin:0 48px 48px;background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">My requests, and paying for a job</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 280px;border:1px solid #E2DDD0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><div style="font-weight:600">Replacement drawer bracket</div><div style="font-size:14px;color:#2F6B4F;font-weight:600">Approved, waiting for check-in</div><div style="font-size:14px;color:#4b524d">Check in at Wednesday's or Thursday's session and it joins the queue.</div></div>
+<div style="flex:1 1 280px;border:1px solid #E2DDD0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><div style="font-weight:600">Bike light mount</div><div style="font-size:14px;color:#9A5B16;font-weight:600">Changes requested</div><div style="font-size:14px;color:#4b524d">"Could we thicken the clip? Happy to look at it together on Wednesday."</div></div>
+<div style="flex:1 1 280px;border:2px solid #2F6B4F;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px"><div style="font-weight:600">Seed tray lid</div><div style="font-size:14px;color:#2F6B4F;font-weight:600">Sliced, awaiting payment</div><div style="font-size:24px;font-family:'Space Grotesk',sans-serif;font-weight:700">$4.20</div><div style="font-size:14px;color:#4b524d">38 g, 1 h 50 min</div><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="#" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600">Pay now</a><svg viewBox="0 0 40 40" width="56" height="56" role="img" aria-label="QR code placeholder"><rect width="40" height="40" fill="#fff" stroke="#1F2421"/><rect x="4" y="4" width="10" height="10" fill="#1F2421"/><rect x="26" y="4" width="10" height="10" fill="#1F2421"/><rect x="4" y="26" width="10" height="10" fill="#1F2421"/><rect x="18" y="18" width="6" height="6" fill="#1F2421"/><rect x="28" y="28" width="8" height="8" fill="#1F2421"/></svg></div><div style="font-size:13px;color:#4b524d">Scan to pay on your phone. Bursaries available: contact DICES.</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

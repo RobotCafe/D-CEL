@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public queue board</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #E2DDD0">
+<a href="Main.dc.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#1F2421;text-decoration:none">Denman Creative Eco Lab</a>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500"><a href="Main.dc.html#cal" style="text-decoration:none;color:#1F2421">Calendar</a><span style="color:#2F6B4F">Queue</span><a href="Main.dc.html#impact" style="text-decoration:none;color:#1F2421">Our impact</a></div>
+</div>
+<div style="padding:32px 48px 16px;display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px">What is printing</h1>
+<div style="font-size:16px;color:#4b524d">Project titles only, never names. Times are estimates. Next load-in: Wednesday 9 Dec, 4:30 pm. Sample data.</div>
+</div>
+<div style="padding:16px 48px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 380px;background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Printer 1</div><div style="font-size:13px;font-weight:600;color:#fff;background:#2F6B4F;border-radius:20px;padding:4px 12px">Printing</div></div>
+<div style="font-size:15px">Seed tray lid</div>
+<div style="height:12px;background:#EAE5D8;border-radius:6px;overflow:hidden"><div style="width:62%;height:100%;background:#2F6B4F"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#4b524d"><span>62%</span><span>About 42 min left</span></div>
+<div style="font-size:13px;color:#4b524d">Seen 12 seconds ago · Estimated next free slot: Wednesday 7:10 pm</div>
+</div>
+<div style="flex:1 1 380px;background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Printer 2</div><div style="font-size:13px;font-weight:600;color:#1F2421;background:#EAE5D8;border-radius:20px;padding:4px 12px">Idle</div></div>
+<div style="font-size:15px">Ready for the next job</div>
+<div style="height:12px;background:#EAE5D8;border-radius:6px"></div>
+<div style="font-size:13px;color:#4b524d">Seen 9 seconds ago · Estimated next free slot: now</div>
+</div>
+</div>
+<div style="padding:16px 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:1 1 400px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Wednesday's batch</h2>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px"><span><b>1</b> · Workshop: repair day bracket set</span><span style="color:#2F6B4F;font-weight:600">Workshop</span></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px"><span><b>2</b> · Seed tray lid</span><span style="color:#2F6B4F;font-weight:600">Community</span></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px"><span><b>3</b> · Replacement drawer bracket</span><span style="color:#2F6B4F;font-weight:600">Repair</span></div>
+</div>
+<div style="flex:1 1 400px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Thursday's batch</h2>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px"><span><b>4</b> · Kettle handle</span><span style="color:#2F6B4F;font-weight:600">Repair</span></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px"><span><b>5</b> · Phone stand</span><span style="color:#9A5B16;font-weight:600">Personal</span></div>
+<div style="background:#EFE4CF;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5">Workshop print time comes first, so a club job can move to the next session. Order is by purpose, then earlier approval.</div>
+</div>
+</div>
+<div style="padding:16px 48px 48px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Ready to collect</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;font-size:15px">Bike light mount · hold ends in 5 days</div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;font-size:15px">Plant label set · hold ends in 2 days</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

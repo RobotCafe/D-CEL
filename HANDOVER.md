@@ -1,0 +1,116 @@
+# Denman Creative Eco Lab (D-CEL): Handover Guide
+
+For whoever runs or maintains the D-CEL site next: a volunteer, the next contractor, or the DICES board.
+Fill each [bracket] in before launch. Update this file whenever an account, a secret or a routine changes,
+and note the change in [CHANGELOG.md](CHANGELOG.md).
+
+## Why this exists
+
+The site was built by one person. This guide lets the club keep running if that person is away.
+
+## Accounts and owners
+
+**Current state (build period):** the GitHub repo, Vercel project and Firebase project are on Nicolas's
+personal accounts while the site is built. They move to DICES-owned accounts when the build is finished
+(see "Transferring to DICES" below). The brief asks for DICES ownership; this is a deliberate, temporary exception.
+
+For each account, record the owner, a second administrator and where the recovery details are kept.
+
+| Account | What it holds | Owner | Second admin |
+| --- | --- | --- | --- |
+| GitHub `RobotCafe/D-CEL` | Code | Nicolas (to transfer) | [second admin] |
+| Firebase `[project id]` | Database (Montreal), sign-in, photo bucket (US) | Nicolas (to transfer) | [second admin] |
+| Vercel `[project name]` | Hosting | Nicolas (to transfer) | [second admin] |
+| Resend | Email, sending domain [domain] | [owner] | [second admin] |
+| Zeffy | Payments (Phase 4) | DICES | [second admin] |
+| Domain and DNS | denman.app, site at dcel.denman.app, registrar [registrar] | [owner] | [second admin] |
+
+## Where secrets live
+
+Never write a secret in this file or in the repository. Each lives in Vercel → Project → Settings →
+Environment Variables (Production and Preview), and in the developer's own `.env.local`.
+
+| Secret | What it is | Who can read it | How to rotate |
+| --- | --- | --- | --- |
+| `FIREBASE_SERVICE_ACCOUNT_BASE64` | Server access to Firebase | Vercel project members | Firebase console → Project settings → Service accounts → generate a new key, update Vercel, redeploy, then delete the old key in Google Cloud → IAM → Service accounts → Keys |
+| `APP_SIGNING_SECRET` | Signs guardian-confirmation links | Vercel project members | Set a new random value and redeploy. Links already emailed stop working. |
+| `RESEND_API_KEY` | Sends email | Vercel project members | Resend → API keys → create new, update Vercel, delete old |
+| Zeffy webhook secret (Phase 4) | Verifies payment events | [who] | [how] |
+| Printer bridge key (Phase 5) | Signs printer status | [who] | Replace if the bridge computer is replaced |
+| Check-in app signing key (Phase 4) | Signs calls between the two apps | [who] | Change in both apps at once |
+
+Public values (`NEXT_PUBLIC_FIREBASE_*`) are not secrets; they identify the Firebase project to browsers.
+
+## Environment variables
+
+See [.env.example](.env.example) for the full list with notes. `ADMIN_BOOTSTRAP_EMAILS` makes the listed
+emails admins on their first sign-in; after that, admins grant roles in the admin screen.
+
+## How to deploy
+
+- Pushing to the `main` branch on GitHub deploys to production on Vercel. Other branches get preview deployments.
+- Roll back: Vercel → Deployments → pick the last good deployment → Promote to Production.
+- Firebase rules are deployed separately: `firebase deploy --only firestore:rules,storage` from the repo.
+- Who can approve a change: [names].
+
+## Data location
+
+- Firestore database: Montreal (`northamerica-northeast1`). All personal information.
+- Photo bucket (default Storage bucket): United States. Resized photos of printed objects only; never people, never names.
+- Print-file bucket (Phase 2): Montreal. [bucket name]
+- Vercel functions run in Montreal (`yul1`) where offered; see `vercel.json`.
+- Firebase Authentication (sign-in identities) cannot be pinned to Canada. The privacy notice says so.
+
+## Backups and restore
+
+Scheduled Firestore backups must be on. [How often, where, for how long.] Restore steps: [steps].
+Test a restore once a year.
+
+## Printer bridge and smart plugs
+
+(Phase 5.) Where the bridge computer is, how it is powered, how to restart it, what a healthy heartbeat
+looks like, and how operators work by hand if it is offline. List the printers' network names and the smart plugs.
+
+## Routine tasks
+
+- Every session: check members in, mark jobs, take a photo of each finished print, record payments, count the cash box.
+- Weekly: check stock levels and the low-stock emails, review any logged incidents, check the printer bridge is reporting.
+- Monthly: review settings, the gallery and open data requests (Admin → Data requests shows due dates), and check the backup ran.
+- Each term: review the terms, the prohibited-prints list and the volunteer list.
+- When an agreement text changes: edit `src/content/agreements/<id>.md` and raise its `version` in
+  `src/lib/agreements.ts`. Every member sees the gate again.
+
+## Data requests
+
+Members download their own data from their profile; each download is logged. Deletion requests appear in
+Admin → Data requests with the date they must be answered by (the "Time to answer a data request" setting).
+An admin either carries out the deletion (removes sign-in, profile and agreements; keeps nameless records for
+accounting and reports) or closes the request with a reason. For a member under 18 the guardian makes the
+request: confirm it came from them. Keep payment records for the bookkeeping period.
+
+## If something breaks
+
+- The site is down: check https://www.vercel-status.com and the Vercel deployment logs. [Who to call.]
+- Nobody can sign in: check Firebase console → Authentication, and that the site's domain is in Authorized domains.
+- Emails are not arriving: check Resend → Logs, and the sending domain's DNS records.
+- Payments are not arriving (Phase 4): check the Zeffy webhook log, then pay or mark by hand and note it.
+- The printer bridge is offline (Phase 5): operators mark jobs started and done by hand.
+- Wi-Fi is down at a session: use the paper check-in sheet and enter it later.
+
+## Transferring to DICES
+
+1. **GitHub:** Settings → Transfer ownership → the DICES organisation. Vercel's Git connection must then be re-linked.
+2. **Vercel:** Project → Settings → Transfer project to the DICES team. Environment variables and domains move with it; check both after.
+3. **Firebase:** a project cannot simply change hands. Add a DICES Google account as Owner (Google Cloud → IAM),
+   move the project into DICES's Google Cloud organisation or billing account if it has one, then remove the
+   personal account. Generate a new service-account key afterwards and update Vercel.
+4. **Resend and DNS:** make sure the sending domain and API key belong to a DICES account.
+5. Rotate every secret the previous owner could read (table above), then update this file.
+
+## Who to ask
+
+[Names and contacts: DICES board contact, bookkeeper, insurer, the person who built the site.]
+
+## When someone leaves
+
+Remove their access to every account above, rotate any secret they could read, and change their role in the admin screen.

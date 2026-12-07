@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #E2DDD0"><a href="Main.dc.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#1F2421;text-decoration:none">Denman Creative Eco Lab</a><div style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:500"><span style="color:#2F6B4F">Dashboard</span><span style="color:#1F2421">New request</span><span style="color:#1F2421">My requests</span><span style="color:#1F2421">Calendar</span><span style="color:#1F2421">Queue</span><span style="color:#1F2421">Profile</span></div></div>
+<div style="padding:28px 48px 8px;display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px">Hello, Maya</h1><div style="font-size:15px;color:#4b524d;max-width:760px">Sample data. This is the first screen after the agreements.</div></div>
+<div style="padding:16px 48px 48px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px"><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">This month</div><div style="font-size:14px">Personal allowance left: 160 g and 6 print-hours</div><div style="font-size:14px">Active requests: 2 of 2</div><a href="#" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;align-self:flex-start">New request</a></div><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">Needs your attention</div><div style="font-size:14px;color:#9A5B16;font-weight:600">Seed tray lid: sliced, $4.20 to pay at the session</div><div style="font-size:14px;color:#4b524d">Bike light mount: the committee asked about the clip. Reply in the conversation.</div></div></div><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px"><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">Next sessions</div><div style="font-size:14px">Wed 9 Dec · Workshop: repair day · you are signed up</div><div style="font-size:14px">Thu 10 Dec · Open make time · RSVP optional</div><a href="#" style="text-decoration:none;border:2px solid #2F6B4F;color:#2F6B4F;padding:8px 14px;border-radius:8px;font-weight:600;align-self:flex-start">Open calendar</a></div><div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;"><div style="font-weight:600">Ready to collect</div><div style="font-size:14px">Plant label set. Hold ends in 2 days. We will email a reminder.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

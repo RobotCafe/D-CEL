@@ -1,0 +1,208 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T06:30:00Z"
+ },
+ "title": "Denman Makerspace: Screen Mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1500,
+   "title": "1 Front page",
+   "expand": "fill"
+  },
+  "Request.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1500,
+   "title": "2 Member request and upload",
+   "expand": "fill"
+  },
+  "Queue.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1250,
+   "title": "3 Public queue board",
+   "expand": "fill"
+  },
+  "Operator.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1250,
+   "title": "4 Operator payment panel",
+   "expand": "fill"
+  },
+  "Agreements.dc.html": {
+   "x": 0,
+   "y": 1700,
+   "w": 1280,
+   "h": 1300,
+   "title": "5 Sign-in and agreement gate",
+   "expand": "fill"
+  },
+  "Review.dc.html": {
+   "x": 1360,
+   "y": 1700,
+   "w": 1280,
+   "h": 1250,
+   "title": "6 Committee review",
+   "expand": "fill"
+  },
+  "Kiosk.dc.html": {
+   "x": 2720,
+   "y": 1700,
+   "w": 1280,
+   "h": 1100,
+   "title": "7 Check-in kiosk",
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 4080,
+   "y": 1700,
+   "w": 1280,
+   "h": 1700,
+   "title": "8 Admin settings",
+   "expand": "fill"
+  },
+  "Dashboard.dc.html": {
+   "x": 0,
+   "y": 3600,
+   "w": 1280,
+   "h": 900,
+   "title": "9 Member dashboard",
+   "expand": "fill"
+  },
+  "Calendar.dc.html": {
+   "x": 1360,
+   "y": 3400,
+   "w": 1280,
+   "h": 1000,
+   "title": "10 Calendar page",
+   "expand": "fill"
+  },
+  "Jobs.dc.html": {
+   "x": 2720,
+   "y": 3600,
+   "w": 1280,
+   "h": 900,
+   "title": "11 Operator job view",
+   "expand": "fill"
+  },
+  "Roles.dc.html": {
+   "x": 4080,
+   "y": 3600,
+   "w": 1280,
+   "h": 800,
+   "title": "12 Roles",
+   "expand": "fill"
+  },
+  "Guides.dc.html": {
+   "x": 5440,
+   "y": 3600,
+   "w": 1280,
+   "h": 800,
+   "title": "13 Design rules and starter pack",
+   "expand": "fill"
+  },
+  "PhotoPrompt.dc.html": {
+   "x": 0,
+   "y": 4780,
+   "w": 1280,
+   "h": 800,
+   "title": "14 Post-print photo prompt",
+   "expand": "fill"
+  },
+  "Gallery.dc.html": {
+   "x": 1360,
+   "y": 4780,
+   "w": 1280,
+   "h": 800,
+   "title": "15 Public gallery",
+   "expand": "fill"
+  },
+  "GalleryAdmin.dc.html": {
+   "x": 2720,
+   "y": 4600,
+   "w": 1280,
+   "h": 900,
+   "title": "16 Admin photo gallery",
+   "expand": "fill"
+  },
+  "Design.dc.html": {
+   "x": 4080,
+   "y": 4600,
+   "w": 1280,
+   "h": 900,
+   "title": "17 Admin design page",
+   "expand": "fill"
+  },
+  "Stock.dc.html": {
+   "x": 0,
+   "y": 5900,
+   "w": 1280,
+   "h": 900,
+   "title": "18 Admin stock",
+   "expand": "fill"
+  },
+  "Incidents.dc.html": {
+   "x": 1360,
+   "y": 5900,
+   "w": 1280,
+   "h": 800,
+   "title": "19 Incident log",
+   "expand": "fill"
+  },
+  "Profile.dc.html": {
+   "x": 2720,
+   "y": 5900,
+   "w": 1280,
+   "h": 800,
+   "title": "20 Member profile and data requests",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Request.dc.html",
+  "Queue.dc.html",
+  "Operator.dc.html",
+  "Agreements.dc.html",
+  "Review.dc.html",
+  "Kiosk.dc.html",
+  "Settings.dc.html",
+  "Dashboard.dc.html",
+  "Calendar.dc.html",
+  "Jobs.dc.html",
+  "Roles.dc.html",
+  "Guides.dc.html",
+  "PhotoPrompt.dc.html",
+  "Gallery.dc.html",
+  "GalleryAdmin.dc.html",
+  "Design.dc.html",
+  "Stock.dc.html",
+  "Incidents.dc.html",
+  "Profile.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -240,
+   "text": "Denman Makerspace: screen mockups (sample data)",
+   "kind": "title1",
+   "maxW": 5360,
+   "w": 240
+  }
+ },
+ "designSystems": [],
+ "attachments": {}
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign-in and agreement gate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="padding:20px 48px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;border-bottom:1px solid #E2DDD0">Denman Creative Eco Lab</div>
+<div style="padding:40px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:1 1 320px;max-width:400px;background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;font-weight:600;color:#4b524d;letter-spacing:.06em">SCREEN A · SIGN IN</div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px">Welcome</h1>
+<div style="font-size:15px;color:#4b524d">Anyone can become a member. Sign in or create your account.</div>
+<a href="#" style="text-decoration:none;border:2px solid #1F2421;color:#1F2421;padding:12px 16px;border-radius:8px;font-weight:600;text-align:center">Continue with Google</a>
+<div style="text-align:center;font-size:13px;color:#4b524d">or</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px">Email<input type="email" value="" placeholder="you@example.com" style="font:inherit;font-weight:400;padding:12px;border:1px solid #b9b3a3;border-radius:8px"></label>
+<a href="#" style="text-decoration:none;background:#2F6B4F;color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-align:center">Email me a sign-in link</a>
+<div style="font-size:13px;color:#4b524d">If cost is a problem, DICES bursaries are available: <a href="#">contact DICES</a>.</div>
+</div>
+<div style="flex:2 1 520px;background:#fff;border:2px solid #2F6B4F;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:13px;font-weight:600;color:#4b524d;letter-spacing:.06em">SCREEN B · FIRST THING AFTER SIGN-IN, BEFORE ANYTHING ELSE</div>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px">Before you start, four quick agreements</h2>
+<div style="font-size:15px;color:#4b524d;line-height:1.5">We keep a record of what you agreed to and when. If any text changes, we will ask again. You can read everything you agreed to on your profile.</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16px"><input type="checkbox" checked style="margin-top:4px;width:18px;height:18px">Terms of use and fair access</label><div style="font-size:14px;color:#4b524d;margin-left:28px">How we work together, showing up, fair access and responsible use. <a href="#">Read the full text</a> · version 1</div></div>
+<div style="border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16px"><input type="checkbox" checked style="margin-top:4px;width:18px;height:18px">Waiver and safety acknowledgement</label><div style="font-size:14px;color:#4b524d;margin-left:28px">Printers are hot and have moving parts. <a href="#">Read the full text</a> · version 1</div></div>
+<div style="border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16px"><input type="checkbox" style="margin-top:4px;width:18px;height:18px">Photo and media release</label><div style="font-size:14px;color:#4b524d;margin-left:28px">Taking photos of printed objects, during and after printing, is allowed. We use them in the public gallery and to report to funders, with the print's statistics and never your name. <a href="#">Read the full text</a> · version 1</div><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-left:28px"><input type="checkbox" style="margin-top:3px;width:16px;height:16px">Please do not photograph me. If you tick this, we will not photograph you. Objects are still photographed.</label></div>
+<div style="border:1px solid #E2DDD0;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:16px"><input type="checkbox" style="margin-top:4px;width:18px;height:18px">Privacy notice</label><div style="font-size:14px;color:#4b524d;margin-left:28px">What we keep, why, and for how long [retention to be set]. <a href="#">Read the full text</a> · version 1</div></div>
+<div style="border:1px dashed #9A5B16;border-radius:12px;padding:14px 16px;background:#FBF4E6;display:flex;flex-direction:column;gap:6px"><div style="font-weight:600;font-size:15px">If you are under 18</div><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" style="margin-top:3px;width:16px;height:16px">A parent or guardian confirms these agreements for me. Guardian email: <input type="email" placeholder="guardian@example.com" style="font:inherit;padding:6px 8px;border:1px solid #b9b3a3;border-radius:6px;margin-left:6px"></label></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="padding:14px 28px;border-radius:8px;background:#c9c3b3;color:#4b524d;font-weight:600">Agree and continue</div><div style="font-size:14px;color:#4b524d">Becomes active when all four are ticked.</div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

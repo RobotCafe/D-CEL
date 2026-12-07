@@ -1,0 +1,50 @@
+# Denman Creative Eco Lab (D-CEL)
+
+Member, calendar and print-queue site for the Denman Creative Eco Lab, run by the Denman Island
+Community Education Society (DICES). Address: dcel.denman.app.
+
+- **What to build, and why:** [`dcel-handoff/docs/`](dcel-handoff/docs/). The Build Brief is the source
+  of truth; where documents disagree, it wins. Screen mockups are in [`dcel-handoff/mockups/`](dcel-handoff/mockups/).
+- **What has been done:** [CHANGELOG.md](CHANGELOG.md), updated with every change.
+- **How to run and look after it:** [HANDOVER.md](HANDOVER.md).
+
+## Stack
+
+Next.js 16 (App Router) on Vercel · Firebase Auth · Firestore in Montreal (`northamerica-northeast1`) ·
+Firebase Storage (US bucket for photos of objects only) · Resend for email · Zeffy for payments (Phase 4).
+
+## Run it locally
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values (see HANDOVER.md)
+npm run dev                  # http://localhost:3000
+npm test                     # agreement gate, settings and theme tests
+npm run lint && npm run typecheck
+```
+
+Without `RESEND_API_KEY`, emails are printed to the terminal instead of sent.
+
+## How the code is laid out
+
+| Path | What it is |
+| --- | --- |
+| `src/lib/settings/definitions.ts` | Every rule, number and threshold, with its default. Nothing is hard-coded elsewhere. |
+| `src/lib/agreements.ts` | The four sign-up agreements, their versions, and the gate logic (tested). |
+| `src/content/agreements/*.md` | Agreement texts. `{{tokens}}` are filled from settings. Raise the version in `agreements.ts` when a text changes. |
+| `src/lib/session.ts` | Session cookie, `requireMember()` / `requireRole()` for pages, `assertMember()` for actions. |
+| `src/lib/members.ts` | Member records (one per person, matched by email), invites, roles copied to custom claims. |
+| `src/lib/theme/` | The design page's theme, applied as CSS variables. |
+| `src/app/(public)` | Front page, terms, sign-in, guardian confirmation. |
+| `src/app/welcome` | The agreement gate. |
+| `src/app/(member)` | Dashboard and profile. |
+| `src/app/admin` | Admin portal. |
+| `firestore.rules`, `storage.rules` | Database and file rules. Browsers never write; all writes are server code. |
+
+## Working rules (from the brief)
+
+- Do not invent answers to open decisions: add a setting with the default from the brief.
+- Keep member names out of every public page and every funder report.
+- Write role and status changes only from server code, and log them.
+- Never let a job be loaded or started before payment, a bursary or a waiver is recorded.
+- Personal information goes only in the Montreal database. Only resized photos of objects go in the US bucket.

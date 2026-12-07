@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check-in kiosk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EC;font-family:Inter,system-ui,sans-serif;color:#1F2421}
+a{color:#2F6B4F}a:hover{color:#1d4a35}
+</style>
+</helmet>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column">
+<div style="padding:24px 48px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:#2F6B4F;color:#fff">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px">Welcome. Check in</div>
+<div style="font-size:18px">Wednesday 9 Dec · Workshop: repair day · 4:30 to 7:30 pm</div>
+</div>
+<div style="padding:40px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:2 1 520px;display:flex;flex-direction:column;gap:20px">
+<label style="display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:18px">Find your name or email<input type="text" value="ma" style="font:inherit;font-weight:400;font-size:22px;padding:18px;border:2px solid #2F6B4F;border-radius:12px"></label>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="background:#fff;border:2px solid #2F6B4F;border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px"><span>Maya R.</span><span style="font-size:14px;color:#2F6B4F;font-weight:600">Tap to check in</span></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:18px 20px;font-size:20px">Marcus T.</div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:12px;padding:18px 20px;font-size:20px">Mara L.</div>
+</div>
+<div style="background:#EFE4CF;border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.5">Not a member yet? Anyone can join. <a href="Agreements.dc.html">Sign up on your phone</a>. Checking in lets your approved print join the queue.</div>
+</div>
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">After you tap</div><div style="font-size:15px;line-height:1.5;color:#3d443f">You see: "Checked in, Maya. Your Seed tray lid is queued. Your Bike light mount is waiting for amount to be set." </div></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px"><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Operator: waive the show-up rule</div><div style="font-size:14px;color:#4b524d">For someone who could not attend. A note is required and recorded.</div><label style="display:flex;flex-direction:column;gap:6px;font-size:14px">Note<input type="text" value="Helped set up the room, could not stay" style="font:inherit;padding:10px;border:1px solid #b9b3a3;border-radius:8px"></label><a href="#" style="text-decoration:none;border:2px solid #9A5B16;color:#7a4510;padding:10px 14px;border-radius:8px;font-weight:600;text-align:center">Record waiver</a></div>
+<div style="background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:20px;font-size:14px;color:#4b524d">Today: 9 checked in · 6 of 12 workshop spots used · Printers loading from the queue.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
