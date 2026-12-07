@@ -58,8 +58,8 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   https://dcel-one.vercel.app, with functions running in Montreal (`yul1`) as set in `vercel.json`.
 - Vercel environment variables set for production and preview: the four `NEXT_PUBLIC_FIREBASE_*` values,
   `FIRESTORE_DATABASE_ID`, and a generated `APP_SIGNING_SECRET` (sensitive).
-- Connecting the Vercel project to `RobotCafe/D-CEL` failed: Vercel's GitHub app does not have access to the
-  repository yet. Until it does, pushes do not deploy automatically.
+- Vercel project `dcel` connected to `RobotCafe/D-CEL` once Vercel's GitHub app was given access to the
+  repository (RobotCafe is a personal GitHub account). Pushes to `main` now deploy to production.
 - Line endings normalised to LF (`.gitattributes`).
 
 **Not done yet in Phase 1**
