@@ -66,7 +66,9 @@ export function SiteFx() {
     );
     let i = 0;
     targets.forEach((el) => {
-      if (el.classList.contains("reveal")) return;
+      // Already shown: leave it. Set up but not yet shown (such as the footer, which stays
+      // on screen between pages): watch it again, or it would stay hidden.
+      if (el.classList.contains("is-in")) return;
       el.classList.add("reveal");
       el.style.setProperty("--d", `${(i++ % 4) * 0.07}s`);
       io.observe(el);

@@ -46,6 +46,11 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 
 ### 2026-12-07
 
+**Fixed**
+- **Footer disappearing.** The footer stays on screen between pages. If you moved to another page before scrolling
+  down to it, the scroll-in animation never ran for it again and it stayed invisible. Anything not yet shown is now
+  watched again on every page.
+
 **Changed**
 - **"Committee" is now "the group"** everywhere members read it (pages, statuses, emails, messages, error messages):
   "the review group" or "Review group" where it needs a name, "the group" in sentences. The role is labelled "Review
