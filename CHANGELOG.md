@@ -31,6 +31,8 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 
 **Content and review**
 - [ ] Committee to check the draft pages: design rules, starter pack.
+- [ ] CFEC (and DICES and the school) to confirm the partnership wording now in the footer. The logo lockups with
+      the credit line (in `media/dcel-logo-set/`) wait on the same confirmation; the site uses only the mark.
 - [ ] Waiver and privacy notice: lawyer or insurer review.
 
 **Ownership**
@@ -43,7 +45,31 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 
 ### 2026-12-07
 
+**Added**
+- **The D-CEL logo** (from `media/dcel-logo-set/out`): the mark beside the name in the header (one-colour on the
+  member, operator and admin colours, like the reversed logo) and in the footer; the sprout grows in on load and
+  sways on hover. The app icon is now the browser icon (`icon.svg`, plus a 180px `apple-icon.png`). An admin-set logo
+  in Design still takes its place.
+- **Front page hero**: the battery-cell illustration beside the heading, floating gently with its leaves swaying and
+  turning a little as you scroll; "together." gets a drawn-in filament underline.
+- **Motion, in the spirit of the Robot Café site but for a print lab** (`SiteFx`):
+  - page titles print in layer by layer under a rising nozzle line (public and member pages);
+  - cards and sections rise in as they scroll into view, staggered (public and member pages);
+  - a print-progress bar along the top of the window shows how far down the page you are;
+  - public pages with a mouse: a nozzle cursor that lays a fading filament trail, a ring over anything clickable,
+    and a G-code readout (`G1 X.. Y.. Z..`, Z climbing as you scroll);
+  - touch screens: buttons press in, and a small ring marks each tap;
+  - filled buttons get a light sweep and lift on hover; page links underline from the left.
+  Operator and admin pages keep only the quiet touches, since they are work tools. Everything is off for people
+  whose device asks for reduced motion, and everything shows when a page is printed.
+- **Scroll cue on phones**: when the page links run past the screen, the row fades at that edge and a › button
+  (which scrolls the row) appears and nudges; the first time, the row peeks sideways once to show it moves.
+
 **Changed**
+- **Footer credit**: "Denman Creative Eco Lab (D-CEL) is run in collaboration with the Denman Island Community
+  Education Society (DICES) and the Denman Island Community School, with funding and program support from the
+  Canucks Family Education Centre (CFEC)", each linked to its website (dices.ca, the school's page on
+  comoxvalleyschools.ca, cfecbc.ca). "Centre" follows CFEC's own spelling.
 - **Phone header made compact.** On a phone the header took about a third of the screen: the view badge, a
   switcher wrapping onto two lines, Sign out and the page links each had their own lines. Now, on screens 640px
   wide or less: brand and Sign out share the top line; the view switcher fits on one line with short labels

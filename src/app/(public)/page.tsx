@@ -3,6 +3,7 @@ import { getSettingsSafe } from "@/lib/settings/safe";
 import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
 import { ImpactFigures } from "@/components/ImpactFigures";
+import { HeroCell } from "@/components/HeroCell";
 import { readSummary } from "@/lib/summary";
 import { sessionDateLabel, sessionTimes, sessionTitle, upcomingSessions } from "@/lib/sessions";
 
@@ -12,8 +13,15 @@ export default async function Home() {
   const [s, sessions, summary] = await Promise.all([getSettingsSafe(), upcomingSessions().catch(() => []), readSummary().catch(() => null)]);
   return (
     <div className="wrap page">
-      <section className="stack" style={{ gap: 18, padding: "24px 0 8px" }}>
-        <h1 style={{ fontSize: 48, maxWidth: 760 }}>Make, repair and learn together.</h1>
+      <section className="hero">
+        <div className="stack hero-text" style={{ gap: 18 }}>
+        <h1 className="hero-title">
+          Make, repair and learn{" "}
+          <span className="squiggle">
+            together.
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C34 4 54 4 80 14S128 24 156 12 206 2 232 13 276 20 296 8" /></svg>
+          </span>
+        </h1>
         <p className="lead">
           A place on Denman to make, repair and learn together. No experts, no judgment, and everyone has a piece of the
           puzzle. Come to Wednesday&apos;s workshop or Thursday&apos;s open make time, bring something broken, and leave
@@ -23,6 +31,8 @@ export default async function Home() {
           <Link href="/sign-in" className="btn">Become a member</Link>
           <Link href="/starter-pack" className="btn-outline">How to start</Link>
         </div>
+        </div>
+        <HeroCell />
       </section>
 
       <section className="grid">

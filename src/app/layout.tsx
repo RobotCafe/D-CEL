@@ -4,6 +4,7 @@ import "./globals.css";
 import { getTheme } from "@/lib/theme/store";
 import { googleFontsHref, themeCssVars } from "@/lib/theme/definitions";
 import { getSettingsSafe } from "@/lib/settings/safe";
+import { SiteFx } from "@/components/SiteFx";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettingsSafe();
@@ -23,7 +24,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {/* Fonts are chosen by admins at runtime from a vetted list, so they load from Google Fonts here. */}
         <link rel="stylesheet" href={googleFontsHref(theme)} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SiteFx />
+      </body>
     </html>
   );
 }
