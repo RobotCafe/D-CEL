@@ -25,6 +25,7 @@ New to 3D printing? You do not need to buy anything to start. Come to Wednesday'
 
 - [**Creality Wiki**](https://wiki.creality.com/): guides for our printers and Creality Print.
 - [**Prusa Knowledge Base**](https://help.prusa3d.com/): clear articles on materials, print settings and what went wrong. Most of it applies to any printer.
+- [**3D printing materials explained**](https://www.objective3d.com.au/resource/blog/top-10-essential-3d-printing-materials-explained-a-comprehensive-guide/) by Objective3D: the ten common materials, from PLA and PETG to TPU and nylon, and what each is good for.
 - [**Print quality troubleshooting guide**](https://www.simplify3d.com/resources/print-quality-troubleshooting/) by Simplify3D: match a photo of your problem to its cause and fix.
 - [**Teaching Tech calibration**](https://teachingtechyt.github.io/calibration.html): step-by-step tests for getting a printer dialled in. The operators use this kind of test; it is a good way to learn what the settings do.
 - [**iFixit**](https://www.ifixit.com/): free repair guides for thousands of objects. Often the place to start when you are planning a printed repair part.

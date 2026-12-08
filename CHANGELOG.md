@@ -56,7 +56,7 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - **Starter pack**: every program links to its site. Added Fusion for personal use (Autodesk's free hobbyist licence),
   the Onshape free and education plans, OpenSCAD, Blender, MakerWorld and a Creative Commons licence explainer, and a
   new "Learning and fixing" list: Creality Wiki, Prusa Knowledge Base, Simplify3D's troubleshooting guide, Teaching
-  Tech calibration, iFixit and Repair Café.
+  Tech calibration, iFixit and Repair Café, and Objective3D's guide to the ten common printing materials.
 - **Design rules**: they are now called soft rules ("send it in anyway and the group will talk it through"). New
   sections: "Try other ways first" (glue, wood, a stock part, the free store or borrowing before printing) and
   "Getting the fit right takes a few tries" (often about three tries; do not be discouraged; print just the section
