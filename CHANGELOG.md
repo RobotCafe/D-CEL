@@ -53,6 +53,9 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - The sign-up agreement page (`/welcome`) now has the footer too.
 
 **Changed**
+- "Terms" added to the public menu, after Starter pack (`/terms`, with each agreement page under it highlighted too).
+
+**Changed**
 - **"Committee" is now "the group"** everywhere members read it (pages, statuses, emails, messages, error messages):
   "the review group" or "Review group" where it needs a name, "the group" in sentences. The role is labelled "Review
   group" and the volunteer stage "Vetting". Internal names in the code and database are unchanged.

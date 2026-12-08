@@ -29,6 +29,7 @@ export async function SiteHeader() {
       { href: "/gallery", label: "Gallery" },
       { href: "/impact", label: "Impact" },
       { href: "/starter-pack", label: "Starter pack" },
+      { href: "/terms", label: "Terms" },
     ],
     member: [
       { href: "/dashboard", label: "Dashboard" },
