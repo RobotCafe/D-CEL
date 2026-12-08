@@ -38,7 +38,13 @@ no key, wrong key, and a retry after failure; the new pages. Matching real Zeffy
 
 **Setup outside the code**
 - `ZEFFY_WEBHOOK_KEY` and `CHECKIN_APP_SECRET` generated and set in Vercel (Production and Preview, sensitive).
-- Still to do: create a Zeffy API key, add the webhook in Zeffy, set the campaign ids and tiers (HANDOVER.md).
+- The Zeffy connector in Claude was first signed in to the wrong Zeffy organisation; it was reconnected to the DICES
+  organisation that holds the D-CEL form.
+- Print-cost form created in Zeffy by the owner: "3D print fees", a custom form with one pay-what-you-want rate (so any
+  quoted amount can be paid, and it works with Tap to Pay). Its link and campaign id were saved in Settings → Money
+  (logged in the settings history as "Setup").
+- Still to do: create a Zeffy API key in the same organisation, add the webhook, create the membership campaign and
+  set its id and tiers (HANDOVER.md).
 
 ## Phase 3: Calendar, check-in and queue (in progress)
 
