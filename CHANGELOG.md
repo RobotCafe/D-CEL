@@ -3,6 +3,21 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Navigation
+
+### 2026-12-07
+
+**Changed**
+- **One header on every page, with four explicit views.** The site has four views: the public site, the member
+  view, the operator view and the admin view. Each section used to build its own header, so links moved, changed or
+  vanished between them (for example, member links disappeared on the calendar). Now:
+  - the header says which view you are in ("You're in: Operator") and is coloured by view: public light, member
+    green, operator amber, admin dark (from the theme's accent, secondary and band colours);
+  - a switcher, the same on every page, shows the views you can use (by role), with the current one highlighted;
+  - the second row lists that view's pages. Signed-out visitors see only the public site and Sign in.
+- Page content was flush against the left edge on wide screens (a spacing rule overrode the side padding); it now
+  lines up with the header.
+
 ## Phase 5: Printer status and impact (in progress)
 
 ### 2026-12-07
