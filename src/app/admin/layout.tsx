@@ -16,10 +16,12 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     { href: "/admin/programs", label: "Programs" },
     { href: "/admin/groups", label: "Groups" },
     { href: "/admin/printers", label: "Printers" },
+    { href: "/admin/printer-status", label: "Printer status" },
     { href: "/admin/materials", label: "Materials" },
     { href: "/admin/gallery", label: "Gallery" },
     { href: "/admin/incidents", label: "Incidents" },
     { href: "/admin/zeffy", label: "Zeffy" },
+    { href: "/admin/reports", label: "Reports" },
     { href: "/admin/data-requests", label: "Data requests" },
   ];
   return (

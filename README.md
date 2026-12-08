@@ -38,10 +38,16 @@ Without `RESEND_API_KEY`, emails are printed to the terminal instead of sent.
 | `src/lib/session.ts` | Session cookie, `requireMember()` / `requireRole()` for pages, `assertMember()` for actions. |
 | `src/lib/members.ts` | Member records (one per person, matched by email), invites, roles copied to custom claims. |
 | `src/lib/theme/` | The design page's theme, applied as CSS variables. |
-| `src/app/(public)` | Front page, terms, sign-in, guardian confirmation. |
+| `src/app/(public)` | Front page, calendar, queue, gallery, impact, design rules, starter pack, terms, sign-in. |
 | `src/app/welcome` | The agreement gate. |
-| `src/app/(member)` | Dashboard and profile. |
+| `src/app/(member)` | Dashboard, profile, requests, committee review. |
 | `src/app/admin` | Admin portal. |
+| `src/lib/*Rules.ts` | Pure logic with tests: requests, queue, Zeffy payments, partner signing, bridge reports, impact totals. |
+| `src/lib/zeffy.ts`, `src/lib/partner.ts` | Zeffy payments and memberships; the signed API for the check-in app. |
+| `src/lib/printers.ts`, `src/lib/summary.ts`, `src/lib/reports.ts` | Printer status from the bridge, the public totals, funder reports. |
+| `src/app/operator` | Operator screens: today, kiosk, sessions, stock, incidents, cash box. |
+| `src/app/api` | Uploads, the daily task, the Zeffy webhook, the check-in app and printer bridge routes. |
+| `bridge/` | The printer bridge program for the computer at the space, with install steps. |
 | `firestore.rules`, `storage.rules` | Database and file rules. Browsers never write; all writes are server code. |
 
 ## Working rules (from the brief)

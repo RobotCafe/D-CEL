@@ -39,7 +39,7 @@ Environment Variables (Production and Preview), and in the developer's own `.env
 | `ZEFFY_API_KEY` | Reads payments back from Zeffy to check them | Vercel project members | Zeffy → Settings → Integrations → API keys: create a new key, update Vercel, redeploy, revoke the old key |
 | `ZEFFY_WEBHOOK_KEY` | Secret part of the webhook address Zeffy calls | Vercel project members | Set a new random value in Vercel, redeploy, then update the webhook address in Zeffy |
 | `CHECKIN_APP_SECRET` | Signs every call between D-CEL and the check-in app, both ways | Vercel project members and the check-in app's admins | Set the same new value in both apps at the same time; calls fail in between |
-| Printer bridge key (Phase 5) | Signs printer status | [who] | Replace if the bridge computer is replaced |
+| `BRIDGE_SECRET` | Signs the printer bridge's status reports | Vercel project members and whoever runs the bridge computer | Set a new random value in Vercel, redeploy, and put it in `/etc/dcel-bridge.env` on the bridge. Replace it if the bridge computer is replaced |
 | Check-in app signing key (Phase 4) | Signs calls between the two apps | [who] | Change in both apps at once |
 
 Public values (`NEXT_PUBLIC_FIREBASE_*`) are not secrets; they identify the Firebase project to browsers.
@@ -76,8 +76,28 @@ Test a restore once a year.
 
 ## Printer bridge and smart plugs
 
-(Phase 5.) Where the bridge computer is, how it is powered, how to restart it, what a healthy heartbeat
-looks like, and how operators work by hand if it is offline. List the printers' network names and the smart plugs.
+The bridge is a small always-on computer at the space that reads each printer (Moonraker, port 7125) and its
+Shelly Plug US Gen4, and posts a signed report to `/api/bridge/status` every 30 seconds and whenever a printer
+changes state. It only calls out, so nothing on the school network is opened. The program, its settings and
+install steps are in [`bridge/`](bridge/README.md).
+
+- **Healthy:** Admin → Printer status shows the bridge as Online (heard from in the last two minutes) and each
+  printer's state, temperatures and power. Late means two to ten minutes; Offline means longer.
+- **What it adds:** live progress on the queue board and operator page; a finished or stopped alert (on the operator
+  page, Admin → Printer status, and by email to Settings → Printers → alert recipients); the plug reading when a job
+  starts and the kWh when it is marked done; the filament the printer measured, used for stock with the operator's
+  figure kept beside it and a flag when they differ by more than the setting.
+- **If it is offline:** nothing stops. Operators mark jobs started and done by hand, grams come from the operator,
+  and kWh is estimated from Settings → Site → printer average draw. Restart it with `sudo systemctl restart
+  dcel-bridge`, or unplug and replug the computer; the service starts on boot.
+- **Where things are:** [where the bridge computer is and how it is powered]. Addresses (fixed, from the school's IT
+  admin): [bridge], [printer 1 and plug], [printer 2 and plug]. Printer ids for the bridge settings are listed in
+  Admin → Printer status.
+
+**Public totals and reports.** The impact figures come from one document, `summary/public`, rewritten after each
+finished or failed print, after a repair is confirmed, every morning by the daily task, and on demand from Admin →
+Printer status → Update now. Funder reports are in Admin → Reports, with a date range and a CSV download: counts and
+totals by program, age group and purpose, never names; incidents appear as a count only.
 
 ## Zeffy and the check-in app
 

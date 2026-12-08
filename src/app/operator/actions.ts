@@ -1,4 +1,7 @@
 "use server";
+import { measuredForJob, printerStatus } from "@/lib/printers";
+import { gramsDiffer } from "@/lib/bridgeRules";
+import { writeSummary } from "@/lib/summary";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { FieldValue } from "firebase-admin/firestore";
@@ -212,12 +215,15 @@ export async function startJob(jobId: string, _: ActionState, form: FormData): P
     if (!busy.empty) throw new Error(`${printer.data()?.name} is already printing. Mark that job done or failed first.`);
     const job = await getJob(jobId);
     if (!job) throw new Error("Job not found.");
+    const status = await printerStatus(printerId);
+    const plugFresh = !!status?.seenAt && Date.now() - status.seenAt.getTime() < 5 * 60_000;
+    const kwhAtStart = plugFresh && typeof status?.plug?.totalKwh === "number" ? status.plug.totalKwh : null;
     await db().runTransaction(async (tx) => {
       const snap = await tx.get(jobsCol().doc(jobId));
       const d = snap.data();
       if (!d?.paid) throw new Error("Locked: record payment, a bursary or a waiver before loading.");
       if (d.status !== "queued") throw new Error("This job is not in the queue.");
-      tx.update(snap.ref, { status: "printing", printerId, printerName: printer.data()?.name ?? "Printer", startedAt: FieldValue.serverTimestamp(), startedBy: actor.uid });
+      tx.update(snap.ref, { status: "printing", printerId, printerName: printer.data()?.name ?? "Printer", startedAt: FieldValue.serverTimestamp(), startedBy: actor.uid, kwhAtStart, live: null });
       setStatus(tx, job.request, "queued", "printing", actor, { printerName: printer.data()?.name ?? "Printer" });
     });
     refresh();
@@ -231,9 +237,16 @@ export async function finishJob(jobId: string, _: ActionState, form: FormData): 
     const s = await getSettings();
     const job = await getJob(jobId);
     if (!job || job.status !== "printing") throw new Error("This job is not printing.");
-    const grams = num(form, "grams", "Grams used", 10000);
+    const operatorGrams = num(form, "grams", "Grams used", 10000);
     const hours = num(form, "hours", "Hours", 500);
     const draw = typeof s.printerAverageDrawKw === "number" ? s.printerAverageDrawKw : null;
+    // Prefer what the printer and its plug measured; fall back to the operator's figures.
+    const kwhAtStart = ((await jobsCol().doc(jobId).get()).data()?.kwhAtStart as number | undefined) ?? null;
+    const measured = await measuredForJob(job, kwhAtStart);
+    const grams = measured.grams ?? operatorGrams;
+    const share = (typeof s.filamentDifferencePercent === "number" ? s.filamentDifferencePercent : 20) / 100;
+    const gramsFlag = measured.grams !== null && gramsDiffer(operatorGrams, measured.grams, share);
+    const kWh = measured.kWh ?? (draw !== null ? Math.round(draw * hours * 100) / 100 : null);
     const today = localDate(new Date());
     const holdDays = typeof s.holdPeriodDays === "number" ? s.holdPeriodDays : 7;
     const ends = holdEnds(today, holdDays);
@@ -244,8 +257,13 @@ export async function finishJob(jobId: string, _: ActionState, form: FormData): 
         status: "done",
         actualGrams: grams,
         actualHours: hours,
-        kWh: draw !== null ? Math.round(draw * hours * 100) / 100 : null,
-        kWhEstimated: true,
+        operatorGrams,
+        printerGrams: measured.grams,
+        gramsSource: measured.grams !== null ? "printer" : "operator",
+        gramsFlag,
+        printerHours: measured.printSec !== null ? Math.round((measured.printSec / 3600) * 100) / 100 : null,
+        kWh,
+        kWhEstimated: measured.kWh === null,
         doneAt: FieldValue.serverTimestamp(),
         doneBy: actor.uid,
       });
@@ -260,6 +278,7 @@ export async function finishJob(jobId: string, _: ActionState, form: FormData): 
       s,
     );
     refresh();
+    await writeSummary().catch((err) => console.error("Summary update failed", err));
     redirect(`/operator/jobs/${jobId}/photo`);
   });
 }
@@ -277,11 +296,14 @@ export async function failJob(jobId: string, _: ActionState, form: FormData): Pr
     const cause = String(form.get("cause") ?? "");
     if (!["machine", "settings", "file"].includes(cause)) throw new Error("Choose what happened.");
     const text = note(form, "note", cause === "file", "What needs to change in the file");
+    const rawGrams = String(form.get("gramsUsed") ?? "").trim();
+    const wasted = rawGrams ? Number(rawGrams) : null;
+    if (wasted !== null && !(wasted >= 0 && wasted <= 10000)) throw new Error("Plastic used should be between 0 and 10000 g.");
     const reprintRef = jobsCol().doc();
     await db().runTransaction(async (tx) => {
       const snap = await tx.get(jobsCol().doc(jobId));
       const from = snap.data()?.status;
-      tx.update(snap.ref, { status: "failed", failure: { cause, note: text }, counts: cause === "file", failedAt: FieldValue.serverTimestamp(), failedBy: actor.uid });
+      tx.update(snap.ref, { status: "failed", failure: { cause, note: text }, counts: cause === "file", failedAt: FieldValue.serverTimestamp(), failedBy: actor.uid, actualGrams: wasted });
       logEvent(tx, { job: jobId, request: job.request, type: "failure", responsible: cause === "file" ? "file" : cause, effect: cause === "file" ? "counts against allowance" : "free reprint", note: text }, actor);
       if (cause === "file") {
         setStatus(tx, job.request, from === "printing" ? "printing" : "queued", "changes", actor, { reason: `The print failed because the file needs a change. ${text}`, currentJob: null }, text);
@@ -300,16 +322,34 @@ export async function failJob(jobId: string, _: ActionState, form: FormData): Pr
           printerName: null,
           startedAt: null,
           failure: null,
+          actualGrams: null,
+          kwhAtStart: null,
+          live: null,
           createdAt: FieldValue.serverTimestamp(),
         });
         setStatus(tx, job.request, from === "printing" ? "printing" : "queued", "queued", actor, { currentJob: reprintRef.id }, `Free reprint after ${cause === "machine" ? "a machine fault" : "a settings problem"}`);
       }
     });
+    if (wasted && job.materialId) await changeStock(job.materialId, -wasted, "used", actor, s, jobId, "Failed print");
     if (cause === "file") {
       await emailMember(job.member, `About your print: ${job.title}`, ["The print did not work, and the file needs a change. That is how we learn. Open your request to see what to change and send it again.", `"${text}"`], job.request, s);
     }
     refresh();
+    await writeSummary().catch((err) => console.error("Summary update failed", err));
     return cause === "file" ? "Logged. The request is back with the member to fix the file." : "Logged. A free reprint is at the front of the queue.";
+  });
+}
+
+/** Confirms that a repair print really fixed something (counted on the impact page). */
+export async function confirmRepair(requestId: string): Promise<ActionState> {
+  return asStaff(["operator", "committee"], async (actor) => {
+    const r = await getRequest(requestId);
+    if (!r || r.purpose !== "repair") throw new Error("Only repair requests can be confirmed.");
+    if (r.repairConfirmed) return "Already confirmed.";
+    await db().collection("requests").doc(requestId).update({ repairConfirmed: { by: actor.uid, byName: actor.name, at: FieldValue.serverTimestamp() } });
+    await writeSummary().catch((err) => console.error("Summary update failed", err));
+    refresh();
+    return "Repair confirmed.";
   });
 }
 

@@ -13,7 +13,7 @@ export type SettingType =
   | "list"
   | "flags";
 
-export type SettingGroup = "Rules" | "Money" | "Privacy" | "Site" | "Stock";
+export type SettingGroup = "Rules" | "Money" | "Privacy" | "Site" | "Stock" | "Printers";
 
 export type SettingValue = number | string | boolean | string[] | Record<string, boolean> | null;
 
@@ -118,6 +118,9 @@ export const SETTINGS: SettingDefinition[] = [
   // Stock
   { key: "lowStockRecipients", label: "Low-stock alert recipients", group: "Stock", type: "list", default: [], note: "One email per line. Blank means all admins." },
   { key: "lowStockReminderDays", label: "Low-stock reminder interval", group: "Stock", type: "number", default: 7, min: 1, unit: "days" },
+  // Printers
+  { key: "printerAlertRecipients", label: "Print finished or failed: who gets an email", group: "Printers", type: "list", default: [], note: "One email per line. Blank means no email; the alert still shows in Admin → Printer status." },
+  { key: "filamentDifferencePercent", label: "Flag filament difference above", group: "Printers", type: "number", default: 20, min: 1, unit: "%", note: "When the printer's measured filament and the operator's figure differ by more than this" },
   { key: "showExactStockGrams", label: "Show exact stock grams to members", group: "Stock", type: "boolean", default: false, note: "Otherwise members see available, low or out" },
 ];
 
@@ -125,7 +128,7 @@ export const SETTINGS_BY_KEY: Record<string, SettingDefinition> = Object.fromEnt
   SETTINGS.map((s) => [s.key, s]),
 );
 
-export const SETTING_GROUPS: SettingGroup[] = ["Rules", "Money", "Privacy", "Site", "Stock"];
+export const SETTING_GROUPS: SettingGroup[] = ["Rules", "Money", "Privacy", "Site", "Stock", "Printers"];
 
 export type Settings = Record<string, SettingValue>;
 

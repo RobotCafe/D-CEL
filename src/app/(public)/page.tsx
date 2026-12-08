@@ -2,12 +2,14 @@ import Link from "next/link";
 import { getSettingsSafe } from "@/lib/settings/safe";
 import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
+import { ImpactFigures } from "@/components/ImpactFigures";
+import { readSummary } from "@/lib/summary";
 import { sessionDateLabel, sessionTimes, sessionTitle, upcomingSessions } from "@/lib/sessions";
 
-// Front page: the site copy from the brief and the next sessions. The impact
-// figures arrive with the summary document in Phase 5.
+// Front page: the site copy from the brief, the next sessions and the impact
+// figures (from summary/public only).
 export default async function Home() {
-  const [s, sessions] = await Promise.all([getSettingsSafe(), upcomingSessions().catch(() => [])]);
+  const [s, sessions, summary] = await Promise.all([getSettingsSafe(), upcomingSessions().catch(() => []), readSummary().catch(() => null)]);
   return (
     <div className="wrap page">
       <section className="stack" style={{ gap: 18, padding: "24px 0 8px" }}>
@@ -39,11 +41,10 @@ export default async function Home() {
           )}
           <div><Link href="/calendar" className="btn-outline btn-sm">Full calendar</Link></div>
         </div>
-        <div className="card side">
+        <div className="card side stack">
           <h2>What we have made, and what it cost</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            We will show the real numbers here, failed prints included, once printing starts.
-          </p>
+          <ImpactFigures summary={summary} compact />
+          <div><Link href="/impact" className="btn-outline btn-sm">Costs, purposes and repairs</Link></div>
         </div>
       </section>
 

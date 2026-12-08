@@ -1,31 +1,28 @@
 import { db } from "@/lib/firebase/admin";
+import { printerStatuses } from "@/lib/printers";
+import { PrinterCard } from "@/components/PrinterCard";
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { jobsInStatus } from "@/lib/jobs";
 import { requestsInStatus } from "@/lib/requests";
 import { purposeLabel } from "@/lib/requestRules";
-import { TIME_ZONE, batchJobs, daysBetween, localDate, queueOrder } from "@/lib/queueRules";
+import { batchJobs, daysBetween, localDate, queueOrder } from "@/lib/queueRules";
 import { batchSessions, sessionDateLabel, sessionTimes } from "@/lib/sessions";
 
 export const metadata = { title: "Queue" };
 
-/** When a printer is next free, as words. Outside render so the clock read is explicit. */
-function nextFree(ends: Date | null, now: number) {
-  if (!ends) return "now";
-  return ends.getTime() < now ? "any minute" : timeFmt.format(ends);
-}
-
-const timeFmt = new Intl.DateTimeFormat("en-CA", { weekday: "long", hour: "numeric", minute: "2-digit", timeZone: TIME_ZONE });
 
 // Public: project titles and purposes only, never member names. Times are estimates.
 export default async function QueuePage() {
   const nowDate = new Date();
   const now = nowDate.getTime();
   const today = localDate(nowDate);
-  const [queuedJobs, printing, ready, printersSnap, sessions] = await Promise.all([
+  const [queuedJobs, printing, ready, printersSnap, sessions, statuses] = await Promise.all([
     jobsInStatus(["queued"]),
     jobsInStatus(["printing"]),
     requestsInStatus(["ready"]),
     db().collection("printers").get(),
     batchSessions(4),
+    printerStatuses(),
   ]);
   const ordered = queueOrder(queuedJobs);
   const { batches, later } = batchJobs(ordered, sessions);
@@ -38,6 +35,7 @@ export default async function QueuePage() {
 
   return (
     <div className="wrap page">
+      <AutoRefresh seconds={30} />
       <div className="stack" style={{ gap: 6 }}>
         <h1>What is printing</h1>
         <p className="lead">
@@ -49,19 +47,7 @@ export default async function QueuePage() {
       <div className="grid">
         {printers.map((p) => {
           const job = printing.find((j) => j.printerId === p.id);
-          const ends = job?.startedAt ? new Date(job.startedAt.getTime() + job.hours * 3600000) : null;
-          return (
-            <section key={p.id} className="card" style={{ flex: "1 1 280px" }}>
-              <div className="row" style={{ justifyContent: "space-between" }}>
-                <h2>{p.name}</h2>
-                <span className={job ? "pill" : "pill grey"}>{job ? "Printing" : "Idle"}</span>
-              </div>
-              <div>{job ? job.title : "Ready for the next job"}</div>
-              <div className="small muted">
-                Estimated next free slot: {nextFree(ends, now)}
-              </div>
-            </section>
-          );
+          return <PrinterCard key={p.id} name={p.name} status={statuses.get(p.id) ?? null} job={job ? { title: job.title, startedAt: job.startedAt, hours: job.hours } : null} now={now} />;
         })}
         {printers.length === 0 ? <p className="muted">Printers are being set up.</p> : null}
       </div>

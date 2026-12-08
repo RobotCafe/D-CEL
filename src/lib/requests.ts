@@ -37,6 +37,7 @@ export interface PrintRequest {
   programId: string | null;
   note: string;
   repair: { object: string; part: string; photo: StoredFile | null } | null;
+  repairConfirmed: { by: string; byName: string } | null;
   file: StoredFile | null;
   dims: Dimensions | null;
   fits: boolean | null;
@@ -79,6 +80,7 @@ export function requestFromDoc(id: string, d: FirebaseFirestore.DocumentData): P
     programId: d.programId ?? null,
     note: d.note ?? "",
     repair: d.repair ?? null,
+    repairConfirmed: d.repairConfirmed ? { by: d.repairConfirmed.by, byName: d.repairConfirmed.byName } : null,
     file: d.file ?? null,
     dims: d.dims ?? null,
     fits: d.fits ?? null,

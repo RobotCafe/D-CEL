@@ -103,7 +103,7 @@ export default async function ReviewPage({ params }: PageProps<"/review/[id]">) 
               <p className="small muted" style={{ margin: 0 }}>
                 {needed} approval{needed === 1 ? "" : "s"} needed. Asking for changes or declining takes effect at once and is shown to the member.
               </p>
-              <DecisionForm action={decide.bind(null, id)} />
+              <DecisionForm action={decide.bind(null, id)} repair={r.purpose === "repair" && !r.repairConfirmed} />
             </section>
           ) : null}
         </div>

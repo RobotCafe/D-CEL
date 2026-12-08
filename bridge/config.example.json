@@ -1,0 +1,10 @@
+{
+  "site": "https://dcel.denman.app",
+  "bridgeId": "space",
+  "pollSeconds": 5,
+  "sendSeconds": 30,
+  "printers": [
+    { "printerId": "PASTE-ID-FROM-ADMIN-PRINTER-STATUS", "moonraker": "192.168.1.50:7125", "shellyPlug": "192.168.1.60", "chamberObject": null },
+    { "printerId": "PASTE-ID-FROM-ADMIN-PRINTER-STATUS", "moonraker": "192.168.1.51:7125", "shellyPlug": "192.168.1.61", "chamberObject": null }
+  ]
+}

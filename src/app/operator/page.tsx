@@ -8,12 +8,28 @@ import { PAYMENT_METHODS, localDate, queueOrder, showUpOk } from "@/lib/queueRul
 import { jobPayments, jobsInStatus } from "@/lib/jobs";
 import { sessionDateLabel, sessionTimes, sessionTitle, sessionsOn } from "@/lib/sessions";
 import { ActionForm } from "@/components/ActionForm";
-import { failJob, finishJob, markCollected, recordPayment, sliceRequest, startJob, waiveShowUp } from "./actions";
+import { printerStatuses, type PrinterStatus } from "@/lib/printers";
+import { stateLabel } from "@/lib/bridgeRules";
+import { clearAlerts } from "@/app/admin/printer-status/actions";
+import { confirmRepair, failJob, finishJob, markCollected, recordPayment, sliceRequest, startJob, waiveShowUp } from "./actions";
 
 export const metadata = { title: "Today" };
 
 function NoPhoto({ optOut }: { optOut: boolean }) {
   return optOut ? <span className="pill warn">Please do not photograph me</span> : null;
+}
+
+/** Live line from the bridge for a printing job, when the report is recent. */
+function LiveLine({ status, now }: { status: PrinterStatus | null; now: number }) {
+  if (!status?.seenAt || now - status.seenAt.getTime() > 5 * 60_000) return <span className="small muted">No live status from this printer.</span>;
+  return (
+    <span className="small">
+      {stateLabel(status.state)}
+      {status.progress !== null ? ` · ${Math.round(status.progress * 100)}%` : ""}
+      {status.timeLeftSec !== null ? ` · about ${Math.round(status.timeLeftSec / 60)} min left` : ""}
+      {status.message ? ` · ${status.message}` : ""}
+    </span>
+  );
 }
 
 function FailForm({ jobId }: { jobId: string }) {
@@ -34,14 +50,21 @@ function FailForm({ jobId }: { jobId: string }) {
           Note
           <input type="text" name="note" maxLength={1000} placeholder="Nozzle clog; overhang too steep…" />
         </label>
+        <label className="field">
+          Plastic used before it stopped (g)
+          <input type="number" name="gramsUsed" min={0} max={10000} step="any" />
+          <span className="hint">Optional. Counted in the plastic total and taken off stock. Leave blank if it never started.</span>
+        </label>
       </ActionForm>
     </details>
   );
 }
 
 export default async function OperatorToday() {
-  const today = localDate(new Date());
-  const [s, sessions, approved, jobs, ready, printersSnap, materials, doneJobs] = await Promise.all([
+  const nowDate = new Date();
+  const now = nowDate.getTime();
+  const today = localDate(nowDate);
+  const [s, sessions, approved, jobs, ready, printersSnap, materials, doneJobs, statuses, alertsSnap] = await Promise.all([
     getSettings(),
     sessionsOn(today),
     requestsInStatus(["approved"]),
@@ -50,6 +73,8 @@ export default async function OperatorToday() {
     db().collection("printers").get(),
     materialOptions(),
     jobsInStatus(["done"]),
+    printerStatuses(),
+    db().collection("printerAlerts").where("seen", "==", false).limit(10).get(),
   ]);
   const memberIds = [...new Set([...approved.map((r) => r.member), ...jobs.map((j) => j.member)])];
   const members = new Map(
@@ -84,6 +109,12 @@ export default async function OperatorToday() {
           Loading is locked until payment, a bursary or a waiver is recorded.
         </p>
       </div>
+      {alertsSnap.size ? (
+        <div className="notice solid row" style={{ justifyContent: "space-between" }}>
+          <span>{alertsSnap.docs.map((d) => `${d.data().printerName}: ${d.data().kind === "finished" ? "print finished" : "print stopped"}${d.data().title ? ` (${d.data().title})` : ""}`).join(" · ")}</span>
+          <ActionForm action={clearAlerts} submit="Got it" button="btn-outline btn-sm" />
+        </div>
+      ) : null}
 
       <section className="card">
         <h2>1. Checked in: slice and price ({canSlice.length})</h2>
@@ -198,10 +229,12 @@ export default async function OperatorToday() {
                 <span className="small muted">{j.printerName} · sliced {j.grams} g, {formatHours(j.hours)}</span>
                 <NoPhoto optOut={optOut(j.member)} />
               </div>
+              <LiveLine status={j.printerId ? statuses.get(j.printerId) ?? null : null} now={now} />
               <ActionForm action={finishJob.bind(null, j.id)} submit="Mark done" inline>
                 <label className="field">Grams used<input type="number" name="grams" min={0} step="any" defaultValue={j.grams} required style={{ width: 120 }} /></label>
                 <label className="field">Hours<input type="number" name="hours" min={0} step="any" defaultValue={j.hours} required style={{ width: 100 }} /></label>
               </ActionForm>
+              <span className="hint small">If the printer reports the filament it used, that figure counts and yours is kept beside it.</span>
               <FailForm jobId={j.id} />
             </li>
           ))}
@@ -216,7 +249,12 @@ export default async function OperatorToday() {
             {ready.map((r) => (
               <li key={r.id} className="row" style={{ justifyContent: "space-between" }}>
                 <span><strong>{r.title}</strong> <span className="small muted">{r.memberName}</span></span>
-                <ActionForm action={markCollected.bind(null, r.id)} submit="Mark collected" button="btn-outline btn-sm" />
+                <span className="row" style={{ gap: 8 }}>
+                  {r.purpose === "repair" && !r.repairConfirmed ? (
+                    <ActionForm action={confirmRepair.bind(null, r.id)} submit="Confirm it fixed something" button="btn-quiet btn-sm" />
+                  ) : null}
+                  <ActionForm action={markCollected.bind(null, r.id)} submit="Mark collected" button="btn-outline btn-sm" />
+                </span>
               </li>
             ))}
             {ready.length === 0 ? <li className="muted small">Nothing waiting.</li> : null}

@@ -1,0 +1,22 @@
+# systemd service for the D-CEL printer bridge. Copy to /etc/systemd/system/,
+# put the secret in /etc/dcel-bridge.env as BRIDGE_SECRET=..., then:
+#   sudo systemctl enable --now dcel-bridge
+[Unit]
+Description=D-CEL printer bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dcel
+EnvironmentFile=/etc/dcel-bridge.env
+ExecStart=/usr/bin/node /opt/dcel-bridge/dcel-bridge.mjs /opt/dcel-bridge/config.json
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

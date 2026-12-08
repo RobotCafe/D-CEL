@@ -7,6 +7,7 @@ import { addDays, daysBetween, localDate } from "@/lib/queueRules";
 import { emailMember, logEvent, sendLowStock } from "@/lib/jobs";
 import { setStatus } from "@/lib/requests";
 import { sessionDateLabel } from "@/lib/sessions";
+import { writeSummary } from "@/lib/summary";
 
 const SYSTEM = { uid: "system", name: "Daily check" };
 
@@ -21,8 +22,8 @@ function authorised(req: NextRequest) {
 
 /**
  * Runs once a day (vercel.json → crons). Sends the reminder the day before a
- * hold ends, releases parts after the hold, and repeats low-stock emails on the
- * interval in settings until stock is added.
+ * hold ends, releases parts after the hold, repeats low-stock emails on the
+ * interval in settings until stock is added, and refreshes the public totals.
  */
 export async function GET(req: NextRequest) {
   if (!authorised(req)) return NextResponse.json({ error: "Not allowed." }, { status: 401 });
@@ -63,5 +64,11 @@ export async function GET(req: NextRequest) {
     await Promise.all(due.map((d) => d.ref.update({ lowAlertSentAt: FieldValue.serverTimestamp() })));
     done.lowStock = due.length;
   }
-  return NextResponse.json({ ok: true, today, ...done });
+  // Public totals for the impact figures (also refreshed after each finished print).
+  let summary = "ok";
+  await writeSummary().catch((err) => {
+    console.error("Summary update failed", err);
+    summary = "failed";
+  });
+  return NextResponse.json({ ok: true, today, ...done, summary });
 }

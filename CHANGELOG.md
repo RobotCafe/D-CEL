@@ -3,6 +3,51 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Phase 5: Printer status and impact (in progress)
+
+### 2026-12-07
+
+**Added**
+- **Printer bridge program** (`bridge/`): a small Node program for an always-on computer at the space. It reads each
+  printer's Moonraker API and Shelly plug on the local network and posts a signed report every 30 seconds and on every
+  state change. Outbound only; no Firebase keys on the bridge; it never starts or stops prints. Includes a systemd
+  service file and install steps.
+- **Bridge route** (`/api/bridge/status`), signed with `BRIDGE_SECRET` (same scheme as the check-in app). Stores the
+  latest status per printer and a heartbeat per bridge, lists printer ids it does not recognise, and raises an alert
+  when a print finishes or stops.
+- **Live status** on the public queue board (state, progress, finish time; project titles only), the operator page
+  (live line per printing job, alerts with "Got it") and a new **Admin → Printer status** page (bridge online, late or
+  offline; temperatures and watts; alerts; set-up details). Pages refresh themselves every 20 to 30 seconds.
+- **Measured kWh and filament per job.** Starting a job keeps the plug's reading; marking it done records the kWh used
+  (labelled measured). Without a plug, kWh is still estimated from the average draw. If the printer reports the
+  filament it used, that is converted to grams with the material's density and diameter and used for stock; the
+  operator's figure is kept beside it and a difference above the setting is flagged.
+- **Failed prints** can record the plastic used before they stopped; it counts in the plastic total and comes off
+  stock.
+- **Confirmed repairs.** The committee can tick "this is a real repair" when approving a repair; operators can
+  confirm one when it is ready to collect. Only confirmed repairs are counted.
+- **Public totals** (`summary/public`): plastic printed (failed included), print hours, kWh (estimate or measured),
+  cost to run at the rate sheet against what members paid and what bursaries covered, confirmed repairs with up to four
+  photos, and prints by purpose. Updated after each finished or failed print, each confirmed repair, every morning,
+  and from an "Update now" button. Shown on the front page and a new **Impact** page (`/impact`, in the header).
+- **Admin → Reports** for CFEC and the board: a date range; sessions, check-ins and different people by program and
+  age group; prints, failures, grams, hours and kWh by program, age group and purpose; costs, repairs, photos, and
+  incidents as a count. **CSV download.** No names anywhere; CSV cells that look like formulas are defused.
+- **Settings → Printers**: who gets finished/failed emails (blank means none), and the filament difference to flag.
+- Tests for the bridge report, filament conversion, kWh, bridge health, totals, report splits and CSV (77 tests).
+
+**Checked** with the real bridge program against stand-in printer and plug servers and a local build: reports
+stored, unknown printers listed, unsigned and malformed reports refused, alerts raised once. In a browser: repair
+confirmed at approval, start keeps the plug reading, live progress on the operator page and public queue (no names),
+finished alert, done records 14.9 g from the printer (operator's 10 g kept and flagged) and 0.6 kWh measured, stock
+down by the printer's figure, totals and impact page updated, admin status and reports pages, CSV without names.
+Not yet checked on the real K2 printers and plugs.
+
+**Setup outside the code**
+- `BRIDGE_SECRET` generated and set in Vercel (Production and Preview, sensitive).
+- Still to do at the space: a bridge computer, fixed addresses from the school's IT admin, confirming Moonraker on the
+  K2s, the Shelly plugs (see `bridge/README.md`).
+
 ## Phase 4: Zeffy, memberships and the check-in app (in progress)
 
 ### 2026-12-07
