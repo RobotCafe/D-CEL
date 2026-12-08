@@ -68,7 +68,9 @@ h3 { font-size: 18px; }
 .app-header.view-operator { --view: var(--secondary); --view-ink: #fff; border-bottom-color: transparent; }
 .app-header.view-admin { --view: var(--band); --view-ink: var(--bg); border-bottom-color: transparent; }
 .app-header .brand { color: var(--view-ink); }
-.app-header-top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 10px; }
+.app-header-top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding-top: 14px; padding-bottom: 10px; }
+.app-header-brand { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-right: auto; }
+.app-header-account { display: flex; align-items: center; }
 .app-header-links { padding-top: 4px; padding-bottom: 14px; }
 .app-header .nav a { color: var(--view-ink); }
 .app-header .nav a:hover, .app-header .nav a[aria-current="page"] { color: var(--view-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -85,7 +87,26 @@ h3 { font-size: 18px; }
 .view-switch a[aria-current="true"] { background: var(--view-ink); color: var(--view); }
 .app-header .header-signout { color: var(--view-ink); }
 @media (max-width: 640px) {
-  .app-header .wrap { padding-left: 20px; padding-right: 20px; }
+  /* Phone: brand and sign-out on one line, the view switcher full width on the
+     next, then the page links in one line that scrolls sideways. The badge
+     is dropped: the header colour and the highlighted view already say it. */
+  .app-header .wrap { padding-left: 16px; padding-right: 16px; }
+  .app-header-top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand account" "switch switch"; gap: 10px 12px; padding-top: 10px; padding-bottom: 8px; }
+  .app-header-brand { grid-area: brand; margin: 0; min-width: 0; }
+  .app-header-account { grid-area: account; }
+  .app-header .view-switch { grid-area: switch; }
+  .app-header .brand { font-size: 18px; }
+  .app-header .brand img { height: 26px; }
+  .app-header .view-badge { display: none; }
+  .app-header .header-signout { padding: 6px 8px; font-size: 14px; }
+  .view-switch { flex-wrap: nowrap; gap: 2px; padding: 3px; }
+  .view-switch a { flex: 1 1 0; justify-content: center; gap: 5px; padding: 6px 4px; font-size: 13px; min-width: 0; }
+  .view-switch a::before { width: 8px; height: 8px; flex: none; }
+  .view-switch .label-rest { display: none; }
+  .app-header-links { padding-top: 2px; padding-bottom: 0; }
+  .app-header .nav { flex-wrap: nowrap; overflow-x: auto; gap: 18px; padding-bottom: 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .app-header .nav::-webkit-scrollbar { display: none; }
+  .app-header .nav a { white-space: nowrap; flex: none; }
 }
 .band-header { background: var(--band); color: var(--bg); }
 .band-header .brand { color: var(--bg); }

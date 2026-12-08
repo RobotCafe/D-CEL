@@ -3,11 +3,52 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Still to do
+
+Everything waiting on a person or a decision, gathered from the entries below. Tick items off here as they land.
+
+**Zeffy** (HANDOVER.md, "Zeffy and the check-in app")
+- [ ] **Zeffy API key.** Only the Zeffy account admin can create it: ask the ED. Zeffy → Settings → Integrations →
+      API keys, in the DICES organisation that holds "3D print fees"; put it in Vercel as `ZEFFY_API_KEY` (sensitive)
+      and redeploy. Until then, payments cannot be checked or matched automatically.
+- [ ] Add the webhook in Zeffy, pointing at `/api/zeffy/webhook` with `ZEFFY_WEBHOOK_KEY` (already in Vercel).
+- [ ] Create the membership campaign with its tiers, and set its id and tiers in Settings → Money.
+- [ ] Test matching with a real print-cost payment once the key is in.
+
+**Firebase**
+- [ ] Storage bucket: Firebase console → Storage → Get started, US-EAST1 (Blaze plan). Then run
+      `scripts/set-storage-cors.mjs`, deploy `storage.rules`, and set up scheduled Firestore backups. Photo and file
+      uploads stay off until then.
+
+**Email**
+- [ ] Decide how email is sent: move denman.app's DNS to Cloudflare (keeps Resend and the forwarding), or use
+      Postmark or Brevo with Namecheap DNS. Until then emails go to the server log. Hold off on DNSSEC until decided.
+- [ ] Rotate the Resend API key (it was shared during setup) before putting it in Vercel.
+
+**At the space** (`bridge/README.md`)
+- [ ] A bridge computer, fixed addresses from the school's IT admin, Moonraker confirmed on the K2s, Shelly plugs.
+- [ ] Check the bridge against the real printers and plugs.
+
+**Content and review**
+- [ ] Committee to check the draft pages: design rules, starter pack.
+- [ ] Waiver and privacy notice: lawyer or insurer review.
+
+**Ownership**
+- [ ] Move the GitHub repo, Vercel project, Firebase project and Resend to DICES accounts (HANDOVER.md).
+
+**Open decision**
+- A public 3D preview on the printer view was left out for privacy; add it only if the committee wants it.
+
 ## Navigation
 
 ### 2026-12-07
 
 **Changed**
+- **Phone header made compact.** On a phone the header took about a third of the screen: the view badge, a
+  switcher wrapping onto two lines, Sign out and the page links each had their own lines. Now, on screens 640px
+  wide or less: brand and Sign out share the top line; the view switcher fits on one line with short labels
+  ("Public" instead of "Public site"); the view's page links sit on one line that scrolls sideways. The badge is
+  hidden on phones, since the header colour and the highlighted view already show where you are.
 - **One header on every page, with four explicit views.** The site has four views: the public site, the member
   view, the operator view and the admin view. Each section used to build its own header, so links moved, changed or
   vanished between them (for example, member links disappeared on the calendar). Now:

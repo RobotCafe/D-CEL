@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { SignOutButton } from "./SignOutButton";
 
 export type View = "public" | "member" | "operator" | "admin";
@@ -36,26 +37,39 @@ export function HeaderNav({
   const current = views.find((v) => v.key === view);
   const homes = new Set(views.map((v) => v.href));
   const isCurrent = (href: string) => (href === "/" || homes.has(href) ? path === href : path === href || path.startsWith(`${href}/`));
+  // On a phone the page links scroll sideways: bring the current one into view.
+  const linksRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = linksRef.current;
+    const a = nav?.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (nav && a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, a.offsetLeft - nav.offsetLeft - 16);
+  }, [path]);
   return (
     <header className={`app-header view-${view}`}>
       <div className="wrap app-header-top">
-        <div className="row" style={{ gap: 16 }}>
+        <div className="app-header-brand">
           {brand}
           {signedIn && current ? <span className="view-badge">You&apos;re in: {current.label}</span> : null}
         </div>
-        <div className="row" style={{ gap: 12 }}>
-          {views.length > 1 ? (
-            <nav className="view-switch" aria-label="Switch view">
-              {views.map((v) => (
-                <Link key={v.key} href={v.href} className={`to-${v.key}`} aria-current={view === v.key ? "true" : undefined}>{v.label}</Link>
-              ))}
-            </nav>
-          ) : null}
+        {views.length > 1 ? (
+          <nav className="view-switch" aria-label="Switch view">
+            {views.map((v) => {
+              // On a phone only the first word shows ("Public site" becomes "Public").
+              const [first, ...rest] = v.label.split(" ");
+              return (
+                <Link key={v.key} href={v.href} className={`to-${v.key}`} aria-current={view === v.key ? "true" : undefined}>
+                  <span>{first}{rest.length ? <span className="label-rest"> {rest.join(" ")}</span> : null}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        ) : null}
+        <div className="app-header-account">
           {signedIn ? <SignOutButton className="btn-quiet header-signout" /> : <Link href="/sign-in" className="btn btn-sm">Sign in</Link>}
         </div>
       </div>
       <div className="wrap app-header-links">
-        <nav className="nav" aria-label={`${current?.label ?? "Site"} pages`}>
+        <nav ref={linksRef} className="nav" aria-label={`${current?.label ?? "Site"} pages`}>
           {links[view].map((l) => (
             <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</Link>
           ))}
