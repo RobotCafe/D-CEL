@@ -4,6 +4,7 @@ import { getSettings } from "@/lib/settings/store";
 import { AGREEMENTS, requiredVersions } from "@/lib/agreements";
 import { Brand } from "@/components/Brand";
 import { SignOutButton } from "@/components/SignOutButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { GateForm } from "./GateForm";
 import { ResendGuardian } from "./ResendGuardian";
 
@@ -69,6 +70,7 @@ export default async function WelcomePage({ searchParams }: PageProps<"/welcome"
           </div>
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

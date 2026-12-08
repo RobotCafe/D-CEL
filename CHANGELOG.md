@@ -49,7 +49,8 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 **Fixed**
 - **Footer disappearing.** The footer stays on screen between pages. If you moved to another page before scrolling
   down to it, the scroll-in animation never ran for it again and it stayed invisible. Anything not yet shown is now
-  watched again on every page.
+  watched again on every page. This is what hid the footer after signing out.
+- The sign-up agreement page (`/welcome`) now has the footer too.
 
 **Changed**
 - **"Committee" is now "the group"** everywhere members read it (pages, statuses, emails, messages, error messages):
