@@ -1,4 +1,4 @@
-// Simple admin-managed lists: programs, groups and printers. Field specs are
+// Simple admin-managed lists: programs, groups, printers and materials. Field specs are
 // shared by the page, the form and the server action that validates input.
 
 export interface FieldSpec {
@@ -12,7 +12,7 @@ export interface FieldSpec {
 }
 
 export interface CollectionSpec {
-  name: "programs" | "groups" | "printers";
+  name: "programs" | "groups" | "printers" | "materials";
   title: string;
   singular: string;
   intro: string;
@@ -66,7 +66,30 @@ export const COLLECTIONS: Record<CollectionSpec["name"], CollectionSpec> = {
       { key: "active", label: "Active", type: "boolean" },
     ],
   },
+  materials: {
+    name: "materials",
+    title: "Materials",
+    singular: "material",
+    intro: "Each filament type and colour. The request form offers only active materials with stock left. Spools, Add stock and automatic deduction arrive with the stock section in Phase 3; until then, set the grams left here.",
+    titleField: "label",
+    fields: [
+      { key: "type", label: "Type", type: "text", required: true, hint: "PLA, PETG..." },
+      { key: "colour", label: "Colour", type: "text", required: true, hint: "White, any..." },
+      { key: "brand", label: "Brand", type: "text" },
+      { key: "costPerKg", label: "Cost per kg ($)", type: "number" },
+      { key: "gramsRemaining", label: "Grams left", type: "number", hint: "Total across spools" },
+      { key: "lowStockThresholdGrams", label: "Low-stock threshold (g)", type: "number" },
+      { key: "densityGcm3", label: "Density (g/cm³)", type: "number", hint: "PLA about 1.24" },
+      { key: "diameterMm", label: "Filament diameter (mm)", type: "number", hint: "1.75" },
+      { key: "active", label: "Active", type: "boolean" },
+    ],
+  },
 };
+
+/** The name a material is shown by: "PLA, White". */
+export function materialLabel(v: Record<string, unknown>) {
+  return [v.type, v.colour].filter(Boolean).join(", ");
+}
 
 export type RecordValues = Record<string, string | number | boolean | null>;
 

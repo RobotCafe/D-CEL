@@ -45,10 +45,22 @@ service cloud.firestore {
       allow read: if isMember(memberId);
     }
 
-    // Everything else is closed. Later phases open member-scoped reads here,
-    // each guarded by agreementsCurrent(), for example:
-    // match /requests/{id} { allow read: if signedIn() && agreementsCurrent()
-    //   && (resource.data.member == request.auth.token.mid || hasRole('committee')); }
+    // Print requests: the member who made one, and the committee. The site reads
+    // these through server code; these rules make the same promise to any browser.
+    match /requests/{id} {
+      allow read: if signedIn() && agreementsCurrent()
+        && (resource.data.member == request.auth.token.mid || hasRole('committee'));
+      match /{sub}/{doc} {
+        allow read: if signedIn() && agreementsCurrent()
+          && (get(/databases/$(database)/documents/requests/$(id)).data.member == request.auth.token.mid
+              || hasRole('committee'));
+      }
+    }
+    match /decisions/{id} {
+      allow read: if signedIn() && agreementsCurrent() && hasRole('committee');
+    }
+
+    // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
     }

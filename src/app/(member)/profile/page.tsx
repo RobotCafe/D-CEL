@@ -3,6 +3,7 @@ import { db } from "@/lib/firebase/admin";
 import { getSettings } from "@/lib/settings/store";
 import { AGREEMENTS } from "@/lib/agreements";
 import { roleLabel } from "@/lib/roles";
+import { materialOptions } from "@/lib/requests";
 import { DeletionForm, PhotoOptOutForm } from "./ProfileForms";
 
 export const metadata = { title: "Profile" };
@@ -12,10 +13,12 @@ const dateFmt = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone
 export default async function ProfilePage() {
   const { member } = await requireMember();
   const s = await getSettings();
-  const [agreementsSnap, openDelete] = await Promise.all([
+  const [agreementsSnap, openDelete, materials] = await Promise.all([
     db().collection("agreements").where("member", "==", member.id).get(),
     db().collection("dataRequests").where("member", "==", member.id).where("type", "==", "delete").where("status", "==", "open").limit(1).get(),
+    materialOptions(),
   ]);
+  const showGrams = s.showExactStockGrams === true;
   const records = agreementsSnap.docs.map((d) => d.data());
 
   return (
@@ -64,6 +67,24 @@ export default async function ProfilePage() {
               <dt className="muted">Roles</dt><dd style={{ margin: 0 }}>{member.roles.length ? member.roles.map(roleLabel).join(", ") : "Member"}</dd>
               <dt className="muted">Orientation</dt><dd style={{ margin: 0 }}>{member.orientationDate ?? "Not yet"}</dd>
             </dl>
+          </section>
+          <section className="card">
+            <h2>Materials in stock</h2>
+            <ul className="list small">
+              {materials.map((m) => (
+                <li key={m.id} className="row" style={{ justifyContent: "space-between" }}>
+                  <span>{m.label}</span>
+                  {m.inStock ? (
+                    <span className={m.low ? "pill warn" : "pill"}>
+                      {showGrams && m.gramsRemaining !== null ? `${Math.round(m.gramsRemaining)} g` : m.low ? "Low" : "Available"}
+                    </span>
+                  ) : (
+                    <span className="pill grey">Out</span>
+                  )}
+                </li>
+              ))}
+              {materials.length === 0 ? <li className="muted">The materials list is being set up.</li> : null}
+            </ul>
           </section>
           <section className="card">
             <h2>Your data</h2>

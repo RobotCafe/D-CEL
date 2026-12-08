@@ -121,6 +121,22 @@ table.data td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 .prose table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 
+/* Print requests: upload, 3D preview and the conversation */
+.dropzone { position: relative; border: 2px dashed var(--field-line); border-radius: calc(var(--radius) + 2px); background: var(--surface); min-height: 320px; display: flex; }
+.dropzone.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, #fff); }
+.dropzone > .viewer { flex: 1; border-radius: var(--radius); }
+.dropzone-empty { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; text-align: center; padding: 24px 24px 72px; }
+.dropzone-pick { position: absolute; left: 16px; bottom: 16px; background: var(--surface); }
+.viewer { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ink) 4%, #fff); border-radius: var(--radius); cursor: grab; }
+.viewer-note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); font-size: 14px; }
+.thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.thread > li { border-radius: var(--radius); padding: 12px 14px; background: color-mix(in srgb, var(--ink) 4%, #fff); max-width: 90%; }
+.thread > li.committee { background: color-mix(in srgb, var(--accent) 9%, #fff); align-self: flex-start; }
+.thread > li.member { align-self: flex-end; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
 .site-footer .wrap { display: flex; flex-direction: column; gap: 6px; }
 

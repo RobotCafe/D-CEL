@@ -3,6 +3,54 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Phase 2: Requests and review (in progress)
+
+### 2026-12-07
+
+**Added**
+- **New request** (`/requests/new`): drag-and-drop or choose an STL, 3MF or OBJ file, a spinning 3D preview you can
+  turn, the model's size, and a build-volume check. The form has project title, purpose (workshop with its program,
+  school or community, repair with what is broken and which part plus an optional photo, personal), material and
+  colour (only active materials with stock; out-of-stock ones show as unavailable), the member's grams and hours
+  estimate, a note, the responsible-use tick (recorded, never blocks) and the layer-preview tick, and the cost
+  estimate from the rates in settings with the bursary note. The prohibited-prints list from settings shows above the form.
+- **Uploads go straight to the US bucket** with a 15-minute signed URL from `/api/uploads`, so large files never pass
+  through a Vercel function. The server picks the path (`printFiles/<request id>/`), the size limit and the file type;
+  the form must hand back a signed upload token, so nobody can attach someone else's file.
+- **My requests** (`/requests`) and a page per request: status, what happens next, the committee's reason when changes
+  are asked for or the request is declined, the conversation, and withdraw. When changes are asked for, the member
+  updates the request (and can replace the file) and sends it back; it starts a new review round.
+- **Committee review** (`/review`, for the committee role and admins): requests waiting, by purpose priority then
+  oldest; each with the 3D preview, a download link, the member's estimate beside the operator's figure (entered at the
+  session in Phase 3), the questions to talk through, the conversation, and approve, ask for changes or decline.
+  A decline or a change request needs a message and takes effect at once; approval needs the number set in
+  "Committee approvals needed per request". One decision per committee member per round, logged in `decisions`.
+  Committee members do not decide on their own requests.
+- **Status changes** are written only by server code, each logged in the request's `history` with who and when.
+- **Emails** (through Resend once it is set up; logged until then): the committee when a request is waiting or updated
+  or the member replies; the member when it is approved, changes are asked for, it is declined, or the committee writes.
+- **Materials** at Admin → Materials (type, colour, brand, cost per kg, grams left, low-stock threshold, density,
+  diameter, active). The profile lists materials in stock (exact grams only if the setting allows).
+- Dashboard shows active requests and, for the committee, how many are waiting. Nav gains My requests and Review.
+- New settings: build volume X, Y and Z (blank until confirmed on the real K2) and the largest upload (50 MB).
+- Data download now includes requests and their conversations. Deletion keeps a request's title, purpose and numbers
+  for statistics, removes the note, repair details, file and conversation, and renames the member's committee
+  decisions and messages to "Deleted member".
+- Firestore rules: a member reads their own requests, the committee reads all requests and decisions.
+  Index setting for finding a member's messages at deletion. Both deployed.
+- `scripts/set-storage-cors.mjs` lets browsers on the site upload to and read from the bucket. Run it once the bucket exists.
+- Tests for the cost estimate, the build-volume check, the review outcome and file types (32 tests in all).
+
+**Fixed**
+- The server could load the Firebase module twice and fail with "Firestore has already been initialized" on
+  sign-in. The database handle is now shared, and setting it up twice is harmless.
+
+**Not done yet in Phase 2**
+- Uploads need the Storage bucket, which needs the Blaze plan (see Phase 1). Until then the form shows "File uploads
+  are not set up yet".
+- Active-job caps and the monthly allowance are shown on the form but not enforced; enforcement comes with jobs in Phase 3.
+- Uploaded files from abandoned forms are not cleaned up yet; a retention job comes with the retention settings.
+
 ## Phase 1: Foundation (in progress)
 
 ### 2026-12-07
@@ -99,6 +147,10 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
   themselves run in Montreal (`yul1`), confirmed with `vercel inspect`.
 
 **Not done yet in Phase 1**
-- Resend (`RESEND_API_KEY`, `EMAIL_FROM`) and its sending domain.
+- **To do: email.** Resend (`RESEND_API_KEY`, `EMAIL_FROM`) cannot verify `dcel.denman.app` while denman.app uses
+  Namecheap Email Forwarding (it needs an MX record). Parked on 2026-12-07. Options: move denman.app's DNS to
+  Cloudflare (keeps Resend and the forwarding, through Cloudflare Email Routing), or switch to a service that needs
+  no MX record (Postmark or Brevo) and keep Namecheap DNS. Hold off on DNSSEC until this is decided. Until then
+  emails are written to the server log instead of sent.
 - Montreal Storage bucket for print files, the Resize Images extension on the US photo bucket, and scheduled
   Firestore backups: these need the Firebase Blaze (pay-as-you-go) plan.

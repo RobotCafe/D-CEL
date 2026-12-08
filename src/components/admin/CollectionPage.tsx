@@ -1,6 +1,6 @@
 import { db } from "@/lib/firebase/admin";
 import { getSettings } from "@/lib/settings/store";
-import { COLLECTIONS, type CollectionSpec, type RecordValues } from "@/lib/adminCollections";
+import { COLLECTIONS, materialLabel, type CollectionSpec, type RecordValues } from "@/lib/adminCollections";
 import { RecordForm } from "./RecordForm";
 
 export async function CollectionPage({ name }: { name: CollectionSpec["name"] }) {
@@ -18,6 +18,8 @@ export async function CollectionPage({ name }: { name: CollectionSpec["name"] })
   const rows = snap.docs.map((d) => {
     const data = d.data();
     const values: RecordValues = Object.fromEntries(spec.fields.map((f) => [f.key, data[f.key] ?? null]));
+    // Materials have no single title field: show "type, colour".
+    if (spec.name === "materials") values.label = materialLabel(data);
     return { id: d.id, values };
   });
 

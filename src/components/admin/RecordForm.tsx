@@ -49,6 +49,7 @@ export function RecordForm({
                 name={f.key}
                 required={f.required}
                 min={f.type === "number" ? 0 : undefined}
+                step={f.type === "number" ? "any" : undefined}
                 defaultValue={v === null || v === undefined ? "" : String(v)}
                 placeholder={f.hint}
               />

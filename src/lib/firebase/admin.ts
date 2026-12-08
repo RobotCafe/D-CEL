@@ -2,6 +2,7 @@ import "server-only";
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 
 /**
  * Reads an environment variable, removing whitespace and any byte-order mark.
@@ -38,7 +39,9 @@ function adminApp(): App {
   return app;
 }
 
-let firestore: Firestore | undefined;
+// Kept on globalThis: the bundler can load this module more than once per server
+// (one copy per route chunk), but Firestore's settings may only be applied once.
+const shared = globalThis as unknown as { __dcelFirestore?: Firestore };
 
 /**
  * The Montreal Firestore database (northamerica-northeast1). All personal
@@ -46,13 +49,28 @@ let firestore: Firestore | undefined;
  * project's default database could not be created in Montreal.
  */
 export function db(): Firestore {
-  if (firestore) return firestore;
+  if (shared.__dcelFirestore) return shared.__dcelFirestore;
   const id = env("FIRESTORE_DATABASE_ID") ?? "(default)";
-  firestore = id === "(default)" ? getFirestore(adminApp()) : getFirestore(adminApp(), id);
-  firestore.settings({ ignoreUndefinedProperties: true });
+  const firestore = id === "(default)" ? getFirestore(adminApp()) : getFirestore(adminApp(), id);
+  try {
+    firestore.settings({ ignoreUndefinedProperties: true });
+  } catch {
+    // Another copy of this module already set it up.
+  }
+  shared.__dcelFirestore = firestore;
   return firestore;
 }
 
 export function adminAuth() {
   return getAuth(adminApp());
+}
+
+/**
+ * The default Storage bucket (US-EAST1): resized photos of objects and print
+ * files filed by request id. FIREBASE_STORAGE_BUCKET names it; the default is
+ * the project's own bucket.
+ */
+export function bucket() {
+  const name = env("FIREBASE_STORAGE_BUCKET") ?? `${env("NEXT_PUBLIC_FIREBASE_PROJECT_ID")}.firebasestorage.app`;
+  return getStorage(adminApp()).bucket(name);
 }

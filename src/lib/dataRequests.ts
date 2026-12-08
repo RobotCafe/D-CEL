@@ -3,14 +3,26 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { adminAuth, db } from "@/lib/firebase/admin";
 import type { Member } from "@/lib/members";
 import type { Actor } from "@/lib/settings/store";
+import { deleteRequestFiles } from "@/lib/requests";
 
 // Collections that hold a member's personal information, keyed by the field
-// that points at the member. Later phases add requests, payments, checkIns...
-// Keep this list complete: export and deletion both read it.
-export const MEMBER_COLLECTIONS: { name: string; field: string; onDelete: "delete" | "keep-anonymous" }[] = [
+// that points at the member. Later phases add payments, checkIns...
+// Keep this list complete: export and deletion both read it. "keep-anonymous"
+// keeps the record for accounting and reports and overwrites the listed fields.
+export const MEMBER_COLLECTIONS: {
+  name: string;
+  field: string;
+  onDelete: "delete" | "keep-anonymous";
+  anonymise?: Record<string, unknown>;
+}[] = [
   { name: "agreements", field: "member", onDelete: "delete" },
-  { name: "dataRequests", field: "member", onDelete: "keep-anonymous" },
-  { name: "roleChanges", field: "member", onDelete: "keep-anonymous" },
+  { name: "dataRequests", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member", memberEmail: null } },
+  { name: "roleChanges", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member", memberEmail: null } },
+  // Requests keep their title, purpose and numbers for the statistics; the note,
+  // repair details, file and conversation go.
+  { name: "requests", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member", note: "", repair: null, file: null } },
+  // Decisions the member made as a committee member.
+  { name: "decisions", field: "by", onDelete: "keep-anonymous", anonymise: { byName: "Deleted member", reason: null } },
 ];
 
 function plain(v: unknown): unknown {
@@ -32,6 +44,16 @@ export async function exportMemberData(member: Member) {
     const snap = await db().collection(c.name).where(c.field, "==", member.id).get();
     out[c.name] = snap.docs.map((d) => ({ id: d.id, ...(plain(d.data()) as object) }));
   }
+  // The conversation on each of the member's requests.
+  const messages: Record<string, unknown[]> = {};
+  for (const r of (out.requests as { id: string }[]) ?? []) {
+    const snap = await db().collection("requests").doc(r.id).collection("messages").orderBy("at", "asc").get();
+    messages[r.id] = snap.docs.map((d) => {
+      const m = d.data();
+      return { side: m.side, text: m.text, decision: m.decision ?? null, at: plain(m.at) };
+    });
+  }
+  out.requestMessages = messages;
   return out;
 }
 
@@ -72,9 +94,17 @@ export async function deleteMemberData(requestId: string, actor: Actor, note: st
     const snap = await db().collection(c.name).where(c.field, "==", memberId).get();
     for (const d of snap.docs) {
       if (c.onDelete === "delete") await d.ref.delete();
-      else await d.ref.update({ memberName: "Deleted member", memberEmail: FieldValue.delete() });
+      else await d.ref.update(c.anonymise ?? {});
+      if (c.name === "requests") {
+        const msgs = await d.ref.collection("messages").get();
+        await Promise.all(msgs.docs.map((m) => m.ref.delete()));
+        await deleteRequestFiles(d.id);
+      }
     }
   }
+  // Messages the member wrote as a committee member on other people's requests.
+  const written = await db().collectionGroup("messages").where("by", "==", memberId).get();
+  await Promise.all(written.docs.map((m) => m.ref.update({ byName: "Deleted member" })));
   // Keep a nameless stub so counts and statistics (age group, roles held) still add up.
   await mref.set({
     deleted: true,

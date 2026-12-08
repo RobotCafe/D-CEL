@@ -50,7 +50,9 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 
 - Pushing to the `main` branch on GitHub deploys to production on Vercel. Other branches get preview deployments.
 - Roll back: Vercel → Deployments → pick the last good deployment → Promote to Production.
-- Firebase rules are deployed separately: `firebase deploy --only firestore:rules,storage` from the repo.
+- Firebase rules are deployed separately: `firebase deploy --only firestore:rules,firestore:indexes,storage` from the repo.
+- The Storage bucket must allow the site's address for uploads: `node scripts/set-storage-cors.mjs service-account.json`.
+  Run it once after the bucket is created and again if the site's address changes (edit the list in the script).
 - Who can approve a change: [names].
 
 ## Data location
@@ -59,7 +61,8 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
   database ever cannot be created in Montreal, create a named database there and set `FIRESTORE_DATABASE_ID`
   (and `"database"` in `firebase.json`) to its name. A database's location can never be changed later.
 - Default Storage bucket: United States (US-EAST1, inside the free tier). Photos: Resized photos of printed objects only; never people, never names.
-- Print files (Phase 2): the same US bucket, under `printFiles/<request id>/`, never filed by name. Decided 2026-12-07: the concern is keeping members' (especially minors') records in Canada, and a file filed by request number carries no personal details on its own.
+- Print files: the same US bucket, under `printFiles/<request id>/`, never filed by name. Browsers upload with a
+  15-minute signed URL from the site; the bucket's rules stay closed. Decided 2026-12-07: the concern is keeping members' (especially minors') records in Canada, and a file filed by request number carries no personal details on its own.
 - Vercel functions run in Montreal (`yul1`) where offered; see `vercel.json`.
 - Firebase Authentication (sign-in identities) cannot be pinned to Canada. The privacy notice says so.
 
