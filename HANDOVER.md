@@ -87,6 +87,7 @@ never trusts the message: it fetches the payment back from Zeffy's API with `ZEF
 handled once (`zeffyPayments/<payment id>`). Set-up:
 
 1. Zeffy → Settings → Integrations → API keys: create a key, put it in Vercel as `ZEFFY_API_KEY` (sensitive).
+   Only the Zeffy account's admin can create API keys, so this step goes through them.
 2. Zeffy → Settings → Integrations → Webhooks: add the address above for the "payment completed" event.
 3. Once a payment of each kind has arrived, copy the campaign ids from Admin → Zeffy into Settings → Money
    (print-cost campaign, membership campaign) and set the membership tiers.
