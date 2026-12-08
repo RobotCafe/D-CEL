@@ -243,7 +243,9 @@ table.data td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 .squiggle { position: relative; white-space: nowrap; display: inline-block; }
 .squiggle svg { position: absolute; left: -2%; right: -2%; bottom: -12px; width: 104%; height: 18px; overflow: visible; }
 .squiggle path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
-.hero-cell { flex: 0 1 300px; max-width: 300px; animation: float 7s ease-in-out infinite; }
+.hero-art { flex: 0 1 300px; max-width: 300px; }
+.hero-reveal { display: none; }
+.hero-cell { animation: float 7s ease-in-out infinite; }
 .hero-cell { cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; }
 /* Tilts towards the pointer (--tx, --ty from -1 to 1, set by HeroCell); the shadow falls away from it. */
 .hero-tilt { position: relative;
@@ -266,13 +268,35 @@ table.data td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 @media (max-width: 760px) {
   .hero { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
   .hero-text { flex: none; width: 100%; }
-  .hero-cell { flex: none; width: 116px; align-self: flex-end; margin: -20px -4px -34px 0; }
+  /* Phone: the cell rolls in from the right edge to its place on the left, then the leaves sprout. */
+  .hero { overflow-x: clip; margin-inline: -20px; padding-inline: 20px; } /* clip at the screen edge, not the text edge */
+  .hero-art { flex: none; max-width: none; display: flex; align-items: center; gap: 4px; width: 100%; margin: -18px 0 -10px -10px; }
+  .hero-reveal { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; min-width: 0; position: relative; padding-bottom: 10px;
+    animation: uncover 1.25s cubic-bezier(.25,.8,.3,1) .15s both; }
+  .hero-reveal-line { font-family: var(--font-heading); font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--ink); }
+  .hero-reveal-bead { position: absolute; left: 0; right: 8px; bottom: 0; height: 3px; border-radius: 3px; background: var(--accent); }
+  .hero-cell { flex: none; width: 116px; position: relative; z-index: 1;
+    animation: roll-in 1.25s cubic-bezier(.25,.8,.3,1) .15s both, float 7s ease-in-out 1.6s infinite; }
+  .hero-cell .hc-leaf-l { animation: sprout 1s cubic-bezier(.3,1.5,.5,1) 1.3s both, sway-l 5s ease-in-out 2.4s infinite; }
+  .hero-cell .hc-leaf-r { animation: sprout 1s cubic-bezier(.3,1.5,.5,1) 1.45s both, sway-r 5.5s ease-in-out 2.6s infinite; }
   .hero-title { font-size: 38px; }
 }
 
 /* ---------- Motion (added by SiteFx; all off for reduced motion) ---------- */
 @keyframes sweep { 0% { left: -40%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 @keyframes nudge { 0%, 60%, 100% { transform: translateX(0); } 70% { transform: translateX(4px); } 80% { transform: translateX(0); } 90% { transform: translateX(3px); } }
+/* Uncovered from the right as the rolling cell passes over it. */
+@keyframes uncover {
+  from { clip-path: inset(-10px -10px -10px 100%); }
+  78% { clip-path: inset(-10px -10px -10px 0); }
+  to { clip-path: inset(-10px -10px -10px 0); }
+}
+@keyframes roll-in {
+  from { transform: translateX(calc(100vw - 40px)) rotate(400deg); }
+  78% { transform: translateX(-8px) rotate(-14deg); }
+  90% { transform: translateX(3px) rotate(5deg); }
+  to { transform: none; }
+}
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @keyframes sway-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
 @keyframes sway-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }

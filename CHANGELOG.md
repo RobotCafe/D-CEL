@@ -56,6 +56,9 @@ Everything waiting on a person or a decision, gathered from the entries below. T
   from it), the leaves lean towards the pointer and perk up as it comes close, and a click charges it: a bounce, a
   green pulse ring, the + flashing and the leaves flicking. On touch screens a tap makes it look that way, then
   settle. Still for reduced motion.
+- **Phone hero rolls in**: on phones the cell rolls in from the right edge to its place on the left, uncovering
+  "Denman Island, BC · A community 3D printing and repair lab" and a filament line behind it as it passes; the leaves
+  sprout once it lands. (It used to float on the right above the heading.)
 - **Motion, in the spirit of the Robot Café site but for a print lab** (`SiteFx`):
   - page titles print in layer by layer under a rising nozzle line (public and member pages);
   - cards and sections rise in as they scroll into view, staggered (public and member pages);

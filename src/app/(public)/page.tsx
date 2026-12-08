@@ -32,7 +32,15 @@ export default async function Home() {
           <Link href="/starter-pack" className="btn-outline">How to start</Link>
         </div>
         </div>
-        <HeroCell />
+        <div className="hero-art">
+          <HeroCell />
+          {/* On phones the cell rolls in from the right and this is uncovered behind it. */}
+          <p className="hero-reveal">
+            <span className="eyebrow">Denman Island, BC</span>
+            <span className="hero-reveal-line">A community 3D printing and repair lab</span>
+            <span className="hero-reveal-bead" aria-hidden="true" />
+          </p>
+        </div>
       </section>
 
       <section className="grid">
