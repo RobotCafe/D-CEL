@@ -12,6 +12,7 @@ import {
   fileFormat,
   purposeLabel,
   statusInfo,
+  type BuildVolume,
   type Dimensions,
   type DecisionKind,
   type RequestStatus,
@@ -164,6 +165,16 @@ export async function materialOptions(): Promise<MaterialOption[]> {
       };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** The build volume of each active printer, for the fit check. */
+export async function printerVolumes(): Promise<BuildVolume[]> {
+  const snap = await db().collection("printers").get();
+  const n = (v: unknown) => (typeof v === "number" && v > 0 ? v : null);
+  return snap.docs
+    .map((d) => d.data())
+    .filter((p) => p.active !== false)
+    .map((p) => ({ x: n(p.buildXMm), y: n(p.buildYMm), z: n(p.buildZMm) }));
 }
 
 // ---------------------------------------------------------------------------

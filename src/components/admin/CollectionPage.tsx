@@ -10,7 +10,19 @@ export async function CollectionPage({ name }: { name: CollectionSpec["name"] })
     getSettings(),
     spec.fields.some((f) => f.options === "programs") ? db().collection("programs").get() : null,
   ]);
-  const options = {
+  // Combo fields: the common choices, then any other values already saved.
+  const combos = Object.fromEntries(
+    spec.fields
+      .filter((f) => f.type === "combo")
+      .map((f) => {
+        const common = Array.isArray(f.options) ? f.options : [];
+        const saved = snap.docs.map((d) => d.data()[f.key]).filter((v): v is string => typeof v === "string" && v !== "");
+        const extra = [...new Set(saved)].filter((v) => !common.includes(v)).sort();
+        return [`combo:${f.key}`, [...common, ...extra].map((v) => ({ value: v, label: v }))];
+      }),
+  );
+  const options: Record<string, { value: string; label: string }[]> = {
+    ...combos,
     ageGroups: (Array.isArray(s.ageGroups) ? s.ageGroups : []).map((g) => ({ value: g, label: g })),
     programs: programs ? programs.docs.map((d) => ({ value: d.id, label: String(d.data().title ?? d.id) })) : [],
   };

@@ -6,7 +6,7 @@ import { db } from "@/lib/firebase/admin";
 import { AccessError, actorOf, assertMember } from "@/lib/session";
 import { getSettings } from "@/lib/settings/store";
 import type { ActionState } from "@/lib/adminActions";
-import { costEstimate, fitsBuildVolume, isPurpose, type Dimensions, type RequestStatus } from "@/lib/requestRules";
+import { costEstimate, fitsAnyPrinter, isPurpose, type Dimensions, type RequestStatus } from "@/lib/requestRules";
 import {
   addMessage,
   claimUpload,
@@ -15,6 +15,7 @@ import {
   emailCommitteeWaiting,
   getRequest,
   materialOptions,
+  printerVolumes,
   setStatus,
   type StoredFile,
 } from "@/lib/requests";
@@ -92,11 +93,7 @@ export async function submitRequest(existingId: string | null, _: ActionState, f
     const estimateGrams = num(form, "estimateGrams", 5000, "Grams");
     const estimateHours = num(form, "estimateHours", 500, "Hours");
     const d = dims(form);
-    const volume = {
-      x: typeof s.buildVolumeXMm === "number" ? s.buildVolumeXMm : null,
-      y: typeof s.buildVolumeYMm === "number" ? s.buildVolumeYMm : null,
-      z: typeof s.buildVolumeZMm === "number" ? s.buildVolumeZMm : null,
-    };
+    const volumes = await printerVolumes();
 
     const modelToken = String(form.get("modelToken") ?? "");
     let file: StoredFile | null = existing?.file ?? null;
@@ -118,7 +115,7 @@ export async function submitRequest(existingId: string | null, _: ActionState, f
       repair: purpose === "repair" ? { object: repairObject, part: repairPart, photo } : null,
       file,
       dims: dimsToStore,
-      fits: dimsToStore ? fitsBuildVolume(dimsToStore, volume) : null,
+      fits: dimsToStore ? fitsAnyPrinter(dimsToStore, volumes) : null,
       materialId: material?.id ?? null,
       materialLabel: material?.label ?? "",
       estimateGrams,

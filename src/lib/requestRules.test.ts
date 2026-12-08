@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costEstimate, fileFormat, fitsBuildVolume, formatHours, reviewOutcome } from "./requestRules";
+import { costEstimate, fileFormat, fitsAnyPrinter, fitsBuildVolume, formatHours, reviewOutcome } from "./requestRules";
 
 describe("costEstimate", () => {
   const rates = { ratePerGram: 0.05, ratePerHour: 0.5, recoveryLineAmount: null };
@@ -25,6 +25,14 @@ describe("fitsBuildVolume", () => {
   it("allows turning the part on the bed", () => expect(fitsBuildVolume({ x: 240, y: 290, z: 10 }, v)).toBe(true));
   it("does not fit when too tall", () => expect(fitsBuildVolume({ x: 10, y: 10, z: 301 }, v)).toBe(false));
   it("cannot tell without a volume", () => expect(fitsBuildVolume({ x: 1, y: 1, z: 1 }, { x: null, y: 1, z: 1 })).toBeNull());
+});
+
+describe("fitsAnyPrinter", () => {
+  const k2 = { x: 260, y: 260, z: 260 };
+  const plus = { x: 350, y: 350, z: 350 };
+  it("fits when one printer is big enough", () => expect(fitsAnyPrinter({ x: 300, y: 10, z: 10 }, [k2, plus])).toBe(true));
+  it("does not fit when no printer is", () => expect(fitsAnyPrinter({ x: 400, y: 10, z: 10 }, [k2, plus])).toBe(false));
+  it("cannot tell when no printer has a size", () => expect(fitsAnyPrinter({ x: 1, y: 1, z: 1 }, [{ x: null, y: null, z: null }])).toBeNull());
 });
 
 describe("reviewOutcome", () => {

@@ -41,6 +41,14 @@ done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in 
 - `scripts/set-storage-cors.mjs` lets browsers on the site upload to and read from the bucket. Run it once the bucket exists.
 - Tests for the cost estimate, the build-volume check, the review outcome and file types (32 tests in all).
 
+**Changed**
+- Materials: type and colour are dropdowns of common choices (PLA, PETG, TPU...; Black, White...), with "+ Add new…"
+  at the top to type another; values already saved join the list. Choosing a type fills in its density and 1.75 mm.
+- Build volume is now per printer instead of one setting. A printer's model is a dropdown (Creality K2, K2 Pro,
+  K2 Plus, or add new); choosing one fills in Creality's published volume: K2 260, K2 Pro 300, K2 Plus 350 mm a side.
+  Check it against the machine. An upload is checked against every active printer: it fits if any printer can take it.
+  The three build-volume settings were removed.
+
 **Fixed**
 - The server could load the Firebase module twice and fail with "Firestore has already been initialized" on
   sign-in. The database handle is now shared, and setting it up twice is harmless.

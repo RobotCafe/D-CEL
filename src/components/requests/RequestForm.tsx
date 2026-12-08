@@ -6,7 +6,7 @@ import {
   PURPOSES,
   costEstimate,
   fileFormat,
-  fitsBuildVolume,
+  fitsAnyPrinter,
   formatDims,
   formatHours,
   formatMoney,
@@ -70,7 +70,7 @@ export function RequestForm({
   existing,
   materials,
   programs,
-  volume,
+  volumes,
   rates,
   maxUploadMb,
   prohibited,
@@ -80,7 +80,7 @@ export function RequestForm({
   existing?: ExistingRequest;
   materials: MaterialChoice[];
   programs: { id: string; title: string }[];
-  volume: BuildVolume;
+  volumes: BuildVolume[];
   rates: Rates;
   maxUploadMb: number;
   prohibited: ReactNode;
@@ -131,7 +131,7 @@ export function RequestForm({
     }
   }
 
-  const fits = dims ? fitsBuildVolume(dims, volume) : null;
+  const fits = dims ? fitsAnyPrinter(dims, volumes) : null;
   const g = grams === "" ? null : Number(grams);
   const h = hours === "" ? null : Number(hours);
   const estimate = costEstimate(rates, Number.isFinite(g) ? g : null, Number.isFinite(h) ? h : null);
@@ -183,9 +183,9 @@ export function RequestForm({
           {dims ? (
             <div className="row small" style={{ gap: 10 }}>
               <span>{formatDims(dims)}</span>
-              {fits === true ? <span className="pill">Fits the build volume</span> : null}
+              {fits === true ? <span className="pill">Fits the printer</span> : null}
               {fits === false ? <span className="pill danger">Too big for the printer. Can it be scaled or split?</span> : null}
-              {fits === null ? <span className="pill grey">Build volume not set yet</span> : null}
+              {fits === null ? <span className="pill grey">Printer sizes not set yet</span> : null}
             </div>
           ) : null}
           {model.state === "error" ? <div className="error small">{model.message}</div> : null}

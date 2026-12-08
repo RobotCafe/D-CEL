@@ -112,6 +112,16 @@ export function reviewOutcome(decisions: Decision[], approvalsNeeded: number): "
   return approvals >= Math.max(1, approvalsNeeded) ? "approved" : "review";
 }
 
+/**
+ * Whether a model fits at least one printer. Printers without a full build
+ * volume are skipped; null when no printer has one yet.
+ */
+export function fitsAnyPrinter(d: Dimensions, volumes: BuildVolume[]): boolean | null {
+  const known = volumes.filter((v) => v.x !== null && v.y !== null && v.z !== null);
+  if (known.length === 0) return null;
+  return known.some((v) => fitsBuildVolume(d, v) === true);
+}
+
 export function formatMoney(n: number | null | undefined): string {
   if (n === null || n === undefined) return "";
   return `$${n.toFixed(2)}`;

@@ -99,9 +99,6 @@ export const SETTINGS: SettingDefinition[] = [
     ],
     note: "Google sign-in is offered either way",
   },
-  { key: "buildVolumeXMm", label: "Build volume: width (X)", group: "Site", type: "number", default: null, min: 1, unit: "mm", note: "Confirm on the real K2 printer. Blank: the upload shows the size but cannot say whether it fits." },
-  { key: "buildVolumeYMm", label: "Build volume: depth (Y)", group: "Site", type: "number", default: null, min: 1, unit: "mm", note: "Confirm on the real printer" },
-  { key: "buildVolumeZMm", label: "Build volume: height (Z)", group: "Site", type: "number", default: null, min: 1, unit: "mm", note: "Confirm on the real printer" },
   { key: "maxUploadMb", label: "Largest print file members can upload", group: "Site", type: "number", default: 50, min: 1, unit: "MB" },
   { key: "printerAverageDrawKw", label: "Printer average draw", group: "Site", type: "number", default: null, unit: "kW", note: "Blank until measured with a smart plug. Impact page shows \"estimate\"." },
   {

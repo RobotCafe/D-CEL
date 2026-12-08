@@ -3,18 +3,19 @@ import { db } from "@/lib/firebase/admin";
 import { getSettings } from "@/lib/settings/store";
 import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
-import { isActive, materialOptions, memberRequests } from "@/lib/requests";
+import { isActive, materialOptions, memberRequests, printerVolumes } from "@/lib/requests";
 import type { MaterialChoice } from "@/components/requests/RequestForm";
 
 const numOrNull = (v: unknown) => (typeof v === "number" ? v : null);
 
 /** Everything the request form reads from settings, materials and programs. */
 export async function requestFormProps(memberId: string) {
-  const [s, materials, programsSnap, mine] = await Promise.all([
+  const [s, materials, programsSnap, mine, volumes] = await Promise.all([
     getSettings(),
     materialOptions(),
     db().collection("programs").get(),
     memberRequests(memberId),
+    printerVolumes(),
   ]);
   const showGrams = s.showExactStockGrams === true;
   const prohibited = Array.isArray(s.prohibitedPrints) ? s.prohibitedPrints : [];
@@ -26,7 +27,7 @@ export async function requestFormProps(memberId: string) {
     programs: programsSnap.docs
       .filter((d) => d.data().active !== false)
       .map((d) => ({ id: d.id, title: String(d.data().title ?? "Program") })),
-    volume: { x: numOrNull(s.buildVolumeXMm), y: numOrNull(s.buildVolumeYMm), z: numOrNull(s.buildVolumeZMm) },
+    volumes,
     rates: { ratePerGram: numOrNull(s.ratePerGram), ratePerHour: numOrNull(s.ratePerHour), recoveryLineAmount: numOrNull(s.recoveryLineAmount) },
     maxUploadMb: numOrNull(s.maxUploadMb) ?? 50,
     prohibited: (
