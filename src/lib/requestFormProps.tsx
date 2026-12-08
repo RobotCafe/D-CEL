@@ -3,7 +3,9 @@ import { db } from "@/lib/firebase/admin";
 import { getSettings } from "@/lib/settings/store";
 import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
-import { isActive, materialOptions, memberRequests, printerVolumes } from "@/lib/requests";
+import { materialOptions, printerVolumes } from "@/lib/requests";
+import { allowance, memberJobs } from "@/lib/jobs";
+import { formatHours } from "@/lib/requestRules";
 import type { MaterialChoice } from "@/components/requests/RequestForm";
 
 const numOrNull = (v: unknown) => (typeof v === "number" ? v : null);
@@ -14,13 +16,12 @@ export async function requestFormProps(memberId: string) {
     getSettings(),
     materialOptions(),
     db().collection("programs").get(),
-    memberRequests(memberId),
+    memberJobs(memberId),
     printerVolumes(),
   ]);
   const showGrams = s.showExactStockGrams === true;
   const prohibited = Array.isArray(s.prohibitedPrints) ? s.prohibitedPrints : [];
-  const cap = numOrNull(s.activeJobsPerMember);
-  const active = mine.filter(isActive).length;
+  const a = allowance(mine, s);
 
   return {
     materials: materials.map<MaterialChoice>((m) => ({ id: m.id, label: m.label, inStock: m.inStock, low: m.low, grams: showGrams ? m.gramsRemaining : null })),
@@ -43,12 +44,13 @@ export async function requestFormProps(memberId: string) {
         available: <InlineMd md={contactDicesMarkdown(s, "contact DICES")} />.
       </>
     ),
-    capNote:
-      cap !== null ? (
-        <p className="small muted" style={{ margin: 0 }}>
-          You have {active} active request{active === 1 ? "" : "s"}. The limit is {cap} active job{cap === 1 ? "" : "s"} at a time
-          {typeof s.monthlyAllowanceGrams === "number" ? `, and ${s.monthlyAllowanceGrams} g a month for personal prints` : ""}.
-        </p>
-      ) : null,
+    capNote: (
+      <p className="small muted" style={{ margin: 0 }}>
+        {a.activeLimit !== null ? `This month: ${a.activeJobs} of ${a.activeLimit} print jobs active.` : ""}
+        {a.gramsLeft !== null ? ` Personal allowance left: ${a.gramsLeft} g` : ""}
+        {a.hoursLeft !== null ? `${a.gramsLeft !== null ? "," : " Personal allowance left:"} ${formatHours(a.hoursLeft)}` : ""}
+        {a.gramsLeft !== null || a.hoursLeft !== null ? " (personal prints only; it does not roll over)." : ""}
+      </p>
+    ),
   };
 }

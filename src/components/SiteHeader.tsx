@@ -3,11 +3,13 @@ import { getSession } from "@/lib/session";
 import { Brand } from "./Brand";
 import { NavLinks } from "./NavLinks";
 
-/** Public header: shown on the front page, terms and sign-in. */
+/** Public header: front page, calendar, queue, gallery, terms and sign-in. */
 export async function SiteHeader() {
   const [s, session] = await Promise.all([getSettingsSafe(), getSession().catch(() => null)]);
   const links = [
-    { href: "/terms", label: "Terms" },
+    { href: "/calendar", label: "Calendar" },
+    { href: "/queue", label: "Queue" },
+    { href: "/gallery", label: "Gallery" },
     session ? { href: "/dashboard", label: "My dashboard" } : { href: "/sign-in", label: "Sign in" },
   ];
   return (

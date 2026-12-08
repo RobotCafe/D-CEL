@@ -50,6 +50,9 @@ export interface PrintRequest {
   status: RequestStatus;
   round: number;
   reason: string | null;
+  finalCost: number | null;
+  holdEnds: string | null;
+  currentJob: string | null;
   createdAt: Date | null;
   statusAt: Date | null;
 }
@@ -89,6 +92,9 @@ export function requestFromDoc(id: string, d: FirebaseFirestore.DocumentData): P
     status: d.status,
     round: d.round ?? 1,
     reason: d.reason ?? null,
+    finalCost: typeof d.finalCost === "number" ? d.finalCost : null,
+    holdEnds: d.holdEnds ?? null,
+    currentJob: d.currentJob ?? null,
     createdAt: toDate(d.createdAt),
     statusAt: toDate(d.statusAt),
   };

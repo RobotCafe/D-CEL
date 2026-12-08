@@ -11,7 +11,10 @@ export default async function MemberLayout({ children }: LayoutProps<"/">) {
   const links = [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/requests", label: "My requests" },
+    { href: "/calendar", label: "Calendar" },
+    { href: "/queue", label: "Queue" },
     ...(hasRole(member, "committee") ? [{ href: "/review", label: "Review" }] : []),
+    ...(hasRole(member, "operator") ? [{ href: "/operator", label: "Operator" }] : []),
     { href: "/profile", label: "Profile" },
     ...(hasRole(member, "admin") ? [{ href: "/admin", label: "Admin" }] : []),
   ];

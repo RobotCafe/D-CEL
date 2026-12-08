@@ -33,6 +33,7 @@ Environment Variables (Production and Preview), and in the developer's own `.env
 | Secret | What it is | Who can read it | How to rotate |
 | --- | --- | --- | --- |
 | `FIREBASE_SERVICE_ACCOUNT_BASE64` | Server access to Firebase | Vercel project members | Firebase console → Project settings → Service accounts → generate a new key, update Vercel, redeploy, then delete the old key in Google Cloud → IAM → Service accounts → Keys |
+| `CRON_SECRET` | Lets Vercel run the daily task (hold reminders, releases, low-stock reminders) | Vercel project members | Set a new random value in Vercel and redeploy |
 | `APP_SIGNING_SECRET` | Signs guardian-confirmation links | Vercel project members | Set a new random value and redeploy. Links already emailed stop working. |
 | `RESEND_API_KEY` | Sends email | Vercel project members | Resend → API keys → create new, update Vercel, delete old |
 | Zeffy webhook secret (Phase 4) | Verifies payment events | [who] | [how] |
@@ -75,6 +76,12 @@ Test a restore once a year.
 
 (Phase 5.) Where the bridge computer is, how it is powered, how to restart it, what a healthy heartbeat
 looks like, and how operators work by hand if it is offline. List the printers' network names and the smart plugs.
+
+## Scheduled task
+
+Once a day (15:00 UTC, about 7 or 8 am on Denman) Vercel calls `/api/cron/daily`: it emails the reminder the day
+before a hold ends, releases parts after the hold, and repeats low-stock emails on the interval in settings. Check it
+in Vercel → Project → Cron Jobs. If it stops, nothing is lost: run it by hand from there.
 
 ## Routine tasks
 

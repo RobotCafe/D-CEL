@@ -17,6 +17,8 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     { href: "/admin/groups", label: "Groups" },
     { href: "/admin/printers", label: "Printers" },
     { href: "/admin/materials", label: "Materials" },
+    { href: "/admin/gallery", label: "Gallery" },
+    { href: "/admin/incidents", label: "Incidents" },
     { href: "/admin/data-requests", label: "Data requests" },
   ];
   return (
@@ -28,6 +30,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           </div>
           <NavLinks links={links} />
           <div className="row" style={{ gap: 8 }}>
+            <a href="/operator" style={{ color: "var(--bg)" }} className="small">Operator</a>
             <a href="/dashboard" style={{ color: "var(--bg)" }} className="small">Member view</a>
             <SignOutButton className="btn-quiet" />
           </div>

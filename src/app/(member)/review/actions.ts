@@ -67,7 +67,7 @@ export async function decide(id: string, _: ActionState, form: FormData): Promis
       const approvals = decisions.filter((d) => d.kind === "approve").length;
       const text = message || (next === "approved" ? "Approved." : `Approved (${approvals} of ${needed} approvals).`);
       addMessage(tx, id, { by: session.member.id, byName: actor.name, side: "committee", text, decision: kind });
-      setStatus(tx, id, r.status, next, actor, next === "changes" || next === "declined" ? { reason: message } : {}, message || undefined);
+      setStatus(tx, id, r.status, next, actor, next === "changes" || next === "declined" ? { reason: message } : next === "approved" ? { approvedAt: Date.now() } : {}, message || undefined);
       return { r, next, text };
     });
 

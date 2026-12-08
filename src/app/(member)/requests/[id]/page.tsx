@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { requireMember } from "@/lib/session";
 import { db } from "@/lib/firebase/admin";
 import { getRequest, readUrl, requestMessages } from "@/lib/requests";
+import { getSettings } from "@/lib/settings/store";
+import { contactDicesMarkdown } from "@/lib/content";
+import { InlineMd } from "@/components/Markdownish";
+import { formatMoney } from "@/lib/requestRules";
+import { sessionDateLabel } from "@/lib/sessions";
 import { fileFormat } from "@/lib/requestRules";
 import { requestFormProps } from "@/lib/requestFormProps";
 import { RequestForm } from "@/components/requests/RequestForm";
@@ -21,6 +26,12 @@ const EXPLAIN: Record<string, string> = {
   changes: "The committee would like a change. Reply below, or update the request and send it again.",
   declined: "The committee decided not to print this one. Their reason and suggestion are below.",
   approved: "Approved. Check in at Wednesday's workshop or Thursday's open make time and it joins the queue. The operator slices it there, tells you the real cost, and you pay before it prints.",
+  sliced: "Sliced and priced. Pay at the session and it joins the queue.",
+  queued: "In the queue. Follow it on the queue board.",
+  printing: "Printing now.",
+  ready: "Ready to collect at a session.",
+  collected: "Collected. Thank you!",
+  released: "Released after the hold period.",
   withdrawn: "You withdrew this request.",
 };
 
@@ -31,7 +42,8 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
   const r = await getRequest(id);
   if (!r || r.member !== member.id) notFound();
 
-  const [messages, fileUrl, program] = await Promise.all([
+  const [s, messages, fileUrl, program] = await Promise.all([
+    getSettings(),
     requestMessages(id),
     readUrl(r.file),
     r.programId ? db().collection("programs").doc(r.programId).get() : null,
@@ -51,6 +63,20 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
         {EXPLAIN[r.status] ? <p className="lead">{EXPLAIN[r.status]}</p> : null}
       </div>
       {sent ? <div className="success small">Thank you. Your request is with the committee.</div> : null}
+      {r.status === "sliced" && r.finalCost !== null ? (
+        <div className="notice solid stack" style={{ gap: 6 }}>
+          <strong>Amount due: {formatMoney(r.finalCost)}</strong>
+          <span className="small">
+            A contribution toward costs, paid to DICES through Zeffy at the session: tap your card on the operator&apos;s phone, scan the QR code on
+            the check-in tablet, or pay cash.
+            {typeof s.zeffyPrintCostFormUrl === "string" && s.zeffyPrintCostFormUrl ? <> You can also <a href={s.zeffyPrintCostFormUrl} target="_blank" rel="noreferrer">pay on your phone</a>; enter exactly {formatMoney(r.finalCost)}.</> : null}{" "}
+            If cost is a problem, DICES bursaries are available: <InlineMd md={contactDicesMarkdown(s, "contact DICES")} />.
+          </span>
+        </div>
+      ) : null}
+      {r.status === "ready" && r.holdEnds ? (
+        <div className="notice solid small">Please collect it at a session by {sessionDateLabel(r.holdEnds)}. After that, parts are released.</div>
+      ) : null}
       {r.reason && (r.status === "changes" || r.status === "declined") ? (
         <div className="notice solid">
           <strong>From the committee:</strong> <span style={{ whiteSpace: "pre-wrap" }}>{r.reason}</span>

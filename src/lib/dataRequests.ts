@@ -6,7 +6,7 @@ import type { Actor } from "@/lib/settings/store";
 import { deleteRequestFiles } from "@/lib/requests";
 
 // Collections that hold a member's personal information, keyed by the field
-// that points at the member. Later phases add payments, checkIns...
+// that points at the member.
 // Keep this list complete: export and deletion both read it. "keep-anonymous"
 // keeps the record for accounting and reports and overwrites the listed fields.
 export const MEMBER_COLLECTIONS: {
@@ -21,6 +21,11 @@ export const MEMBER_COLLECTIONS: {
   // Requests keep their title, purpose and numbers for the statistics; the note,
   // repair details, file and conversation go.
   { name: "requests", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member", note: "", repair: null, file: null } },
+  { name: "jobs", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
+  // Payments are kept for the bookkeeping period, without the name.
+  { name: "payments", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
+  { name: "checkIns", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
+  { name: "signups", field: "member", onDelete: "delete" },
   // Decisions the member made as a committee member.
   { name: "decisions", field: "by", onDelete: "keep-anonymous", anonymise: { byName: "Deleted member", reason: null } },
 ];

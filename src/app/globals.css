@@ -141,3 +141,5 @@ table.data td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 .site-footer .wrap { display: flex; flex-direction: column; gap: 6px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }

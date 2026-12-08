@@ -4,22 +4,26 @@ import { roleLabel } from "@/lib/roles";
 import { getSettings } from "@/lib/settings/store";
 import { isActive, memberRequests, requestsInStatus } from "@/lib/requests";
 import { StatusPill } from "@/components/requests/StatusPill";
+import { allowance, memberJobs } from "@/lib/jobs";
+import { sessionDateLabel, sessionTimes, sessionTitle, upcomingSessions } from "@/lib/sessions";
+import { formatHours } from "@/lib/requestRules";
 
 export const metadata = { title: "Dashboard" };
 
-// Sessions and the monthly allowance arrive in Phase 3.
 export default async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
   const { member } = await requireMember();
   const { denied } = await searchParams;
   const committee = hasRole(member, "committee");
-  const [s, mine, waiting] = await Promise.all([
+  const [s, mine, waiting, jobs, sessions] = await Promise.all([
     getSettings(),
     memberRequests(member.id),
     committee ? requestsInStatus(["submitted", "review"]) : Promise.resolve([]),
+    memberJobs(member.id),
+    upcomingSessions(),
   ]);
+  const a = allowance(jobs, s);
   const active = mine.filter(isActive);
   const toReview = waiting.filter((r) => r.member !== member.id).length;
-  const cap = typeof s.activeJobsPerMember === "number" ? s.activeJobsPerMember : null;
   const firstName = (member.name ?? "").split(" ")[0] || "there";
 
   return (
@@ -43,9 +47,12 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
             <h2>Your requests</h2>
             <Link href="/requests/new" className="btn">New request</Link>
           </div>
-          {cap !== null ? (
-            <p className="small muted" style={{ margin: 0 }}>{active.length} active, of {cap} at a time.</p>
-          ) : null}
+          <p className="small muted" style={{ margin: 0 }}>
+            {a.activeLimit !== null ? `${a.activeJobs} of ${a.activeLimit} print jobs active.` : ""}
+            {a.gramsLeft !== null ? ` Personal allowance left this month: ${a.gramsLeft} g` : ""}
+            {a.hoursLeft !== null ? `${a.gramsLeft !== null ? "," : " Personal allowance left this month:"} ${formatHours(a.hoursLeft)}` : ""}
+            {a.gramsLeft !== null || a.hoursLeft !== null ? ". It does not roll over." : ""}
+          </p>
           <ul className="list">
             {active.slice(0, 6).map((r) => (
               <li key={r.id} className="row" style={{ justifyContent: "space-between" }}>
@@ -58,6 +65,16 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
             ) : null}
           </ul>
           {mine.length > active.length ? <div className="small"><Link href="/requests">All my requests</Link></div> : null}
+        </div>
+        <div className="card side">
+          <h2>Next sessions</h2>
+          <ul className="list small">
+            {sessions.slice(0, 3).map((x) => (
+              <li key={x.id}><strong>{sessionDateLabel(x.date, { weekday: "short", day: "numeric", month: "short" })}</strong> · {sessionTitle(x)} · {sessionTimes(x)}</li>
+            ))}
+            {sessions.length === 0 ? <li className="muted">None scheduled yet.</li> : null}
+          </ul>
+          <div><Link href="/calendar" className="btn-outline btn-sm">Calendar</Link></div>
         </div>
         <div className="card side">
           <h2>Your profile</h2>

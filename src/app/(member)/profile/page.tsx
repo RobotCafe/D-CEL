@@ -4,6 +4,8 @@ import { getSettings } from "@/lib/settings/store";
 import { AGREEMENTS } from "@/lib/agreements";
 import { roleLabel } from "@/lib/roles";
 import { materialOptions } from "@/lib/requests";
+import { PAYMENT_METHODS } from "@/lib/queueRules";
+import { formatMoney } from "@/lib/requestRules";
 import { DeletionForm, PhotoOptOutForm } from "./ProfileForms";
 
 export const metadata = { title: "Profile" };
@@ -13,11 +15,13 @@ const dateFmt = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone
 export default async function ProfilePage() {
   const { member } = await requireMember();
   const s = await getSettings();
-  const [agreementsSnap, openDelete, materials] = await Promise.all([
+  const [agreementsSnap, openDelete, materials, paymentsSnap] = await Promise.all([
     db().collection("agreements").where("member", "==", member.id).get(),
     db().collection("dataRequests").where("member", "==", member.id).where("type", "==", "delete").where("status", "==", "open").limit(1).get(),
     materialOptions(),
+    db().collection("payments").where("member", "==", member.id).get(),
   ]);
+  const payments = paymentsSnap.docs.map((d) => d.data()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const showGrams = s.showExactStockGrams === true;
   const records = agreementsSnap.docs.map((d) => d.data());
 
@@ -55,7 +59,23 @@ export default async function ProfilePage() {
           </section>
           <section className="card">
             <h2>Payments</h2>
-            <p className="small muted" style={{ margin: 0 }}>Your payments toward print costs and membership will show here, stored in Canada.</p>
+            {payments.length ? (
+              <table className="data">
+                <thead><tr><th>Date</th><th>For</th><th>How</th><th>Amount</th></tr></thead>
+                <tbody>
+                  {payments.map((p, i) => (
+                    <tr key={i}>
+                      <td>{p.date}</td>
+                      <td>Print job</td>
+                      <td>{PAYMENT_METHODS.find((m) => m.key === p.method)?.label ?? p.method}</td>
+                      <td>{p.method === "bursary" || p.method === "waiver" ? "Covered" : formatMoney(p.received)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p className="small muted" style={{ margin: 0 }}>No payments yet. Your payments toward print costs show here, stored in Canada.</p>
+            )}
           </section>
         </div>
         <div className="side stack" style={{ gap: 24 }}>

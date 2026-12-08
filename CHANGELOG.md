@@ -3,6 +3,65 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Phase 3: Calendar, check-in and queue (in progress)
+
+### 2026-12-07
+
+**Added**
+- **Sessions** (Operator → Sessions): add a Wednesday workshop or Thursday open make time, once or weekly for up to
+  16 weeks, with title, program, spots and whether printers load. **Calendar** (`/calendar`, public): workshops show
+  spots left and Sign up; open make time shows RSVPs and an optional RSVP. Members cancel the same way.
+- **Check-in kiosk** (Operator → Check-in) for the tablet: members type their name and tap. Names appear only after
+  typing two letters, never as a whole list. The "please do not photograph me" flag shows on check-in, in the operator
+  view and on the photo prompt.
+- **Show-up rule**: an approved request can be sliced only once the member has checked in (same day, or within the
+  period set in settings), unless the rule is off or waived with a recorded note.
+- **Operator view** (Operator → Today), in the order of a session: slice and price (real grams with purge waste and
+  hours; the amount comes from the rates in settings), collect payment (card tap, QR, cash, bursary or waiver, as
+  switched on in settings; a bursary or waiver needs a note; a short payment is flagged and not marked paid), queue
+  (load and start on a printer, blocked until payment, a bursary or a waiver is recorded), printing (done or failed),
+  ready to collect (mark collected), photos still to take, and approved requests waiting for check-in.
+- **Jobs**: one per print attempt. A zero amount needs no payment and queues at once. Caps: active jobs per member and
+  the monthly personal allowance (grams and hours) are enforced when slicing and shown on the dashboard and request
+  form. Allowances do not roll over.
+- **Failures** are logged without blame: a machine fault or settings problem gets a free reprint at the front of the
+  queue with no charge; a file that needs a change counts against the allowance and goes back to the member. Failures,
+  pickups and releases are logged in `events`.
+- **Queue board** (`/queue`, public): each printer's status and estimated next free slot, the queue split into
+  session batches ("Wednesday's batch") by each session's print-hours, the next load-in time, and what is ready to
+  collect with the days left on the hold. Order: free reprints, then purpose priority, then earlier approval. Titles
+  only, never names.
+- **Pickup and hold**: done → ready to collect, with an email; a reminder the day before the hold ends; released
+  after the hold (counted and charged per the setting). Runs in a daily task (`/api/cron/daily`, 15:00 UTC, set in
+  `vercel.json`, protected by `CRON_SECRET`).
+- **Photos**: marking a job done opens the photo prompt (object only, never people), which can be skipped and asked
+  again later. The browser resizes each photo to 1600 and 600 px and re-encodes it, which drops camera and location
+  data; only these resized copies reach the US bucket (`photos/resized/`). Each photo stores its statistics (grams,
+  hours, kWh estimate from the printer-draw setting, purpose, printer, date). **Gallery** (`/gallery`, public) and the
+  **gallery editor** (Admin → Gallery): add by hand, caption, feature, hide, reorder, delete.
+- **Stock** (Operator → Stock): grams left and status per material, average cost per gram from spool costs, Add stock
+  (spools of an existing material, or a new type and colour), and set-by-weighing. Finishing a job subtracts its
+  grams from the material and its oldest open spool. Crossing the threshold sends one email to the recipients in
+  settings (or the admins), repeated on the reminder interval until stock is added. Every change is a `stockEvent`.
+- **Incident log** (Operator → Incidents): date, who (member, volunteer, visitor), what happened, hurt, first aid,
+  follow-up and changes. Emails the admins a link (not the details). Only admins can read it (Admin → Incidents).
+- **Cash box** (Operator → Cash box): opening float (setting), cash taken, expected balance and the count at close.
+- Members see the amount due and how to pay (with the bursary note) on their request, the hold date when ready, their
+  allowance and the next sessions on the dashboard, and their payment history on the profile.
+- Data download and deletion now cover jobs, payments (kept for bookkeeping without the name), check-ins and sign-ups.
+- Tests for the show-up rule, queue order, session batches, allowances, payment matching and the hold (49 in all).
+- Checked end to end in a browser (Edge, headless) against a local build with temporary accounts: approve, wait for
+  check-in, kiosk check-in, slice at the rate, short cash flagged, paid and queued, queue board without names, start,
+  machine fault and free reprint, done, stock down and one low-stock alert, ready, collected, cash box, payment history,
+  daily task. All passed; the test data was removed and settings restored.
+
+**Setup outside the code**
+- `CRON_SECRET` generated and stored in Vercel (production and preview, sensitive) and in `.env.local`.
+
+**Not done yet in Phase 3**
+- Photos need the Storage bucket (see Phase 1). Until it exists, the photo prompt says uploads are not set up.
+- Electricity is an estimate from the "Printer average draw" setting until the smart plugs arrive (Phase 5).
+
 ## Phase 2: Requests and review (in progress)
 
 ### 2026-12-07
