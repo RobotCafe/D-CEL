@@ -349,7 +349,7 @@ export async function emailCommitteeWaiting(r: { id: string; title: string; purp
       to,
       subject: `${resubmitted ? "Updated request" : "New request"} waiting: ${r.title}`,
       paragraphs: [
-        `${resubmitted ? "A member has updated a request after changes were asked for." : "A new print request is waiting for the committee."}`,
+        `${resubmitted ? "A member has updated a request after changes were asked for." : "A new print request is waiting for the review group."}`,
         `${r.title} (${purposeLabel(r.purpose)})`,
         `${siteUrl()}/review/${r.id}`,
         `${s.siteName}`,
@@ -366,12 +366,12 @@ export async function emailMemberDecision(r: { id: string; title: string; member
       subject: `Approved: ${r.title}`,
       body: "Your print request is approved. Check in at Wednesday's workshop or Thursday's open make time and it joins the queue. The operator slices it there, tells you the real cost, and you pay before it prints.",
     },
-    changes: { subject: `A question about ${r.title}`, body: "The committee would like to talk through a change to your request." },
+    changes: { subject: `A question about ${r.title}`, body: "The group would like to talk through a change to your request." },
     declined: {
       subject: `About your request: ${r.title}`,
-      body: "The committee has decided not to print this one. Here is why, and what we suggest instead.",
+      body: "The group has decided not to print this one. Here is why, and what we suggest instead.",
     },
-    message: { subject: `New message about ${r.title}`, body: "The committee has written to you about your request." },
+    message: { subject: `New message about ${r.title}`, body: "The group has written to you about your request." },
   };
   const key = (["approved", "changes", "declined"] as string[]).includes(to) ? to : "message";
   await safeSend(() =>

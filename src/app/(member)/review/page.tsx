@@ -5,7 +5,7 @@ import { requestsInStatus, type PrintRequest } from "@/lib/requests";
 import { PURPOSES, formatDims, purposeLabel } from "@/lib/requestRules";
 import { StatusPill } from "@/components/requests/StatusPill";
 
-export const metadata = { title: "Committee review" };
+export const metadata = { title: "Group review" };
 
 const fmt = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "America/Vancouver" });
 const priority = (p: string) => PURPOSES.find((x) => x.key === p)?.priority ?? 9;
@@ -41,7 +41,7 @@ export default async function ReviewListPage() {
   return (
     <div className="wrap page">
       <div className="stack" style={{ gap: 6 }}>
-        <div className="eyebrow">Committee</div>
+        <div className="eyebrow">Review group</div>
         <h1>Requests to talk through</h1>
         <p className="lead">
           {waiting.length} waiting · {needed} approval{needed === 1 ? "" : "s"} needed each. Review is a conversation about
@@ -49,7 +49,7 @@ export default async function ReviewListPage() {
         </p>
       </div>
       <section className="card">
-        <h2>Waiting for the committee</h2>
+        <h2>Waiting for the group</h2>
         <Rows list={waiting} empty="Nothing waiting." />
       </section>
       <section className="card">

@@ -36,7 +36,7 @@ export const SETTINGS: SettingDefinition[] = [
   { key: "activeJobsPerMember", label: "Active jobs per member", group: "Rules", type: "number", default: 2, min: 0, note: "Board sets the real number" },
   { key: "monthlyAllowanceGrams", label: "Monthly allowance for personal prints (grams)", group: "Rules", type: "number", default: null, min: 0, unit: "g", note: "Shown on the request form. Does not roll over." },
   { key: "monthlyAllowanceHours", label: "Monthly allowance for personal prints (print-hours)", group: "Rules", type: "number", default: null, min: 0, unit: "h", note: "Shown on the request form. Does not roll over." },
-  { key: "approvalsPerRequest", label: "Committee approvals needed per request", group: "Rules", type: "number", default: 1, min: 1, note: "Board decides who sits on the committee" },
+  { key: "approvalsPerRequest", label: "Review group approvals needed per request", group: "Rules", type: "number", default: 1, min: 1, note: "Board decides who is in the review group" },
   { key: "holdPeriodDays", label: "Hold period for uncollected parts", group: "Rules", type: "number", default: 7, min: 0, unit: "days", note: "Board may change it" },
   { key: "uncollectedCountsAndCharged", label: "Uncollected job still counts and is charged", group: "Rules", type: "boolean", default: true, note: "To be confirmed" },
   { key: "showUpRuleEnabled", label: "Show-up rule", group: "Rules", type: "boolean", default: true, note: "Approved jobs wait until the member checks in at a session" },

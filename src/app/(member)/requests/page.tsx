@@ -7,9 +7,9 @@ import { StatusPill } from "@/components/requests/StatusPill";
 export const metadata = { title: "My requests" };
 
 const NEXT_STEP: Record<string, string> = {
-  submitted: "Waiting for the committee to look at it.",
-  review: "The committee is talking it through.",
-  changes: "The committee asked for a change. Open it to reply or update the file.",
+  submitted: "Waiting for the group to look at it.",
+  review: "The group is talking it through.",
+  changes: "The group asked for a change. Open it to reply or update the file.",
   approved: "Check in at Wednesday's or Thursday's session and it joins the queue.",
 };
 
@@ -21,7 +21,7 @@ export default async function MyRequestsPage() {
       <div className="row" style={{ justifyContent: "space-between" }}>
         <div className="stack" style={{ gap: 6 }}>
           <h1>My requests</h1>
-          <p className="lead">Each request, where it is, and what the committee said.</p>
+          <p className="lead">Each request, where it is, and what the group said.</p>
         </div>
         <Link href="/requests/new" className="btn">New request</Link>
       </div>

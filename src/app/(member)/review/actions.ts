@@ -47,8 +47,8 @@ export async function decide(id: string, _: ActionState, form: FormData): Promis
       const snap = await tx.get(ref);
       if (!snap.exists) throw new Error("Request not found.");
       const r = requestFromDoc(snap.id, snap.data()!);
-      if (r.member === session.member.id) throw new Error("Another committee member decides on your own request.");
-      if (!OPEN_FOR_REVIEW.includes(r.status)) throw new Error("This request is not waiting for the committee any more.");
+      if (r.member === session.member.id) throw new Error("Someone else in the review group decides on your own request.");
+      if (!OPEN_FOR_REVIEW.includes(r.status)) throw new Error("This request is not waiting for the group any more.");
 
       const decisionsSnap = await tx.get(db().collection("decisions").where("request", "==", id).where("round", "==", r.round));
       const decisions = decisionsSnap.docs.map((d) => ({ by: d.data().by as string, kind: d.data().kind as DecisionKind })).filter((d) => d.by !== session.member.id);

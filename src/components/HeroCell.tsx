@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 // charge (a bounce, a pulse and a flick of the leaves). On touch screens a
 // tap anywhere makes it look that way, then settle. Still for reduced motion.
 
-export function HeroCell() {
+export function HeroCell({ tags = [] }: { tags?: readonly string[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -125,6 +125,10 @@ export function HeroCell() {
           </g>
         </svg>
       </div>
+      {/* The principles float around the cell (wide screens), each at its own depth. */}
+      {tags.map((t, i) => (
+        <span key={t} className={`hero-tag hero-tag-${i + 1}`}>{t}</span>
+      ))}
     </div>
   );
 }

@@ -283,7 +283,7 @@ export function RequestForm({
 
         <label className="field">
           A short note
-          <textarea name="note" maxLength={2000} defaultValue={existing?.note} placeholder="Anything the committee should know." />
+          <textarea name="note" maxLength={2000} defaultValue={existing?.note} placeholder="Anything the group should know." />
         </label>
 
         <label className="check light">

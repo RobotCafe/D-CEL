@@ -4,6 +4,7 @@ import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
 import { ImpactFigures } from "@/components/ImpactFigures";
 import { HeroCell } from "@/components/HeroCell";
+import { PRINCIPLES } from "@/lib/principles";
 import { readSummary } from "@/lib/summary";
 import { sessionDateLabel, sessionTimes, sessionTitle, upcomingSessions } from "@/lib/sessions";
 
@@ -33,7 +34,7 @@ export default async function Home() {
         </div>
         </div>
         <div className="hero-art">
-          <HeroCell />
+          <HeroCell tags={PRINCIPLES.map((p) => p.title)} />
           {/* On phones the cell rolls in from the right and this is uncovered behind it. */}
           <p className="hero-reveal">
             <span className="eyebrow">Denman Island, BC</span>
@@ -41,6 +42,22 @@ export default async function Home() {
             <span className="hero-reveal-bead" aria-hidden="true" />
           </p>
         </div>
+      </section>
+
+      <section className="manifesto" id="how-we-work" aria-labelledby="manifesto-h">
+        <div className="manifesto-head">
+          <div className="eyebrow">How we work together</div>
+          <h2 id="manifesto-h">Five things we hold to.</h2>
+        </div>
+        <ol className="manifesto-list">
+          {PRINCIPLES.map((p, i) => (
+            <li key={p.title}>
+              <span className="manifesto-n">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{p.title}</strong>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="grid">

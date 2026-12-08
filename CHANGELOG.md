@@ -33,13 +33,50 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - [ ] Committee to check the draft pages: design rules, starter pack.
 - [ ] CFEC (and DICES and the school) to confirm the partnership wording now in the footer. The logo lockups with
       the credit line (in `media/dcel-logo-set/`) wait on the same confirmation; the site uses only the mark.
-- [ ] Waiver and privacy notice: lawyer or insurer review.
+- [ ] Waiver: lawyer or insurer review (its draft note and "[Details to confirm with the insurer.]" are still shown).
+      The terms still say "[Wording to be reviewed by a lawyer or the insurer.]" under "What we do not print".
 
 **Ownership**
 - [ ] Move the GitHub repo, Vercel project, Firebase project and Resend to DICES accounts (HANDOVER.md).
 
 **Open decision**
 - A public 3D preview on the printer view was left out for privacy; add it only if the committee wants it.
+
+## Content and wording
+
+### 2026-12-07
+
+**Changed**
+- **"Committee" is now "the group"** everywhere members read it (pages, statuses, emails, messages, error messages):
+  "the review group" or "Review group" where it needs a name, "the group" in sentences. The role is labelled "Review
+  group" and the volunteer stage "Vetting". Internal names in the code and database are unchanged.
+- **Bursary and privacy contact**: the "How to contact DICES about bursaries" setting is now
+  dices.communityprograms@gmail.com (set by Setup, at the owner's request, and logged in the settings history). Email
+  contacts now show the address itself: "contact DICES at dices.communityprograms@gmail.com".
+- **Starter pack**: every program links to its site. Added Fusion for personal use (Autodesk's free hobbyist licence),
+  the Onshape free and education plans, OpenSCAD, Blender, MakerWorld and a Creative Commons licence explainer, and a
+  new "Learning and fixing" list: Creality Wiki, Prusa Knowledge Base, Simplify3D's troubleshooting guide, Teaching
+  Tech calibration, iFixit and Repair Café.
+- **Design rules**: they are now called soft rules ("send it in anyway and the group will talk it through"). New
+  sections: "Try other ways first" (glue, wood, a stock part, the free store or borrowing before printing) and
+  "Getting the fit right takes a few tries" (often about three tries; do not be discouraged; print just the section
+  that has to fit, or a tolerance strip, before the full print).
+- **Photo release**: explains why photos are stored in the United States: the free tier of the hosting (Firebase)
+  only offers free storage in US data centres, and Canadian storage would cost money the program does not have.
+- **Privacy notice**: opens with the partnership sentence (DICES, the Denman Island Community School and CFEC, each
+  linked). The "Draft, to be reviewed" line is removed. Questions go to DICES at the email above.
+- **Terms of use**: the "[Details to confirm with the insurer.]" note is removed from "Safety and incidents".
+- Agreement versions raised (terms 2, photo release 2, privacy notice 3), so every member is asked to agree again.
+
+**Added**
+- **Terms reading view**: each agreement now opens with its intro, an "At a glance" grid of one-line summaries (click
+  one to jump to it), and the full text as sections that open and close, with Open all and Close all, a link per
+  section (`/terms/terms#showing-up` opens that section) and links to the other agreements. Lists of bold-led points
+  (such as the five principles) show as tiles. The terms index shows the four texts as cards.
+- **Manifesto on the front page**: the five principles (No experts. Safe to take risks. Process is the product.
+  Repair, reuse, steward. Everyone can take part.) float as tags around the battery on wide screens, each drifting
+  with the pointer at its own depth, and are spelled out in a dark "How we work together" band right under the hero
+  on every screen.
 
 ## Navigation
 

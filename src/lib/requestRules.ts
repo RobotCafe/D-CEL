@@ -3,7 +3,7 @@
 
 export const REQUEST_STATUSES = [
   { key: "submitted", label: "Submitted", tone: "grey" },
-  { key: "review", label: "Committee review", tone: "grey" },
+  { key: "review", label: "Group review", tone: "grey" },
   { key: "changes", label: "Changes requested", tone: "warn" },
   { key: "declined", label: "Declined", tone: "danger" },
   { key: "approved", label: "Approved, waiting for check-in", tone: "ok" },

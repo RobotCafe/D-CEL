@@ -14,7 +14,7 @@ export function contactDicesMarkdown(s: Settings, text = "Contact DICES"): strin
   const c = typeof s.bursaryContact === "string" ? s.bursaryContact.trim() : "";
   if (!c) return `${text} [contact details to be added]`;
   if (/^https?:\/\//.test(c)) return `[${text}](${c})`;
-  if (c.includes("@")) return `[${text}](mailto:${c})`;
+  if (c.includes("@")) return `${text} at [${c}](mailto:${c})`;
   return `${text} (${c})`;
 }
 
@@ -52,4 +52,46 @@ export async function pageHtml(name: "design-rules" | "starter-pack", s: Setting
   const file = path.join(process.cwd(), "src", "content", "pages", `${name}.md`);
   const md = await readFile(file, "utf8");
   return marked.parse(interpolate(md, s), { async: false });
+}
+
+export interface AgreementSection {
+  id: string;
+  title: string;
+  short: string | null;
+  html: string;
+}
+
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Lists whose every item starts with a bold lead ("**No experts.** ...") become tiles. */
+function tileLists(html: string): string {
+  return html.replace(/<ul>\n?([\s\S]*?)<\/ul>/g, (all, inner: string) => {
+    const items = inner.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+    return items.length >= 2 && items.every((li) => li.startsWith("<li><strong>")) ? `<ul class="points">\n${inner}</ul>` : all;
+  });
+}
+
+/**
+ * An agreement split into its sections, for the interactive reading view.
+ * A section may open with "> In short: ..." which becomes its one-line summary.
+ */
+export async function agreementSections(id: AgreementId, s: Settings): Promise<{ intro: string; sections: AgreementSection[]; minutes: number }> {
+  const file = path.join(process.cwd(), "src", "content", "agreements", `${id}.md`);
+  const md = interpolate(await readFile(file, "utf8"), s);
+  const parts = md.split(/^## /m);
+  const render = (x: string) => tileLists(marked.parse(x, { async: false }));
+  const sections = parts.slice(1).map((p) => {
+    const nl = p.indexOf("\n");
+    const title = (nl < 0 ? p : p.slice(0, nl)).trim();
+    let body = nl < 0 ? "" : p.slice(nl + 1);
+    let short: string | null = null;
+    const m = body.match(/^\s*> In short:\s*(.+)\n/);
+    if (m) {
+      short = m[1].trim();
+      body = body.slice(m[0].length);
+    }
+    return { id: slug(title), title, short, html: render(body) };
+  });
+  const words = md.split(/\s+/).length;
+  return { intro: render(parts[0]), sections, minutes: Math.max(1, Math.round(words / 220)) };
 }

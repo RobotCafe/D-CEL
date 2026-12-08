@@ -1,6 +1,10 @@
-> **Draft.** The committee and operators should check these figures on our own printers and change them where they differ.
+> **Draft.** The group and operators should check these figures on our own printers and change them where they differ.
 
-These rules are for our Creality K2 printers with a 0.4 mm nozzle, printing PLA. They are starting points, not hard limits. If your design breaks one, send it anyway and the committee will talk it through with you.
+These rules are for our Creality K2 printers with a 0.4 mm nozzle, printing PLA. They are soft rules: starting points, not hard limits. If your design breaks one, send it in anyway and the group will talk it through with you.
+
+## Try other ways first
+
+Printing is not always the best fix. Before you design a part, ask whether something else would do the job: a repair with glue, wood, fabric or a bit of wire; a standard part from the hardware store; something from the free store; or borrowing what you need. If another way works, try it first. The printer is for the jobs where printing really is the best answer.
 
 ## Files
 
@@ -33,14 +37,23 @@ These rules are for our Creality K2 printers with a 0.4 mm nozzle, printing PLA.
 | Sliding fit (moves freely) | 0.2 to 0.3 mm |
 | Loose fit (hinges, lids) | 0.4 to 0.5 mm |
 
-Print a small test piece first when the fit matters, such as a replacement part for something you are repairing. It is quicker and uses far less plastic than printing the whole part twice.
+## Getting the fit right takes a few tries
+
+It often takes about **three tries** to get a perfect fit, even for people who print every day. Plastic shrinks a little, holes print small and every printer is slightly different. A part that is almost right the first time is a good result, not a failure. Do not be discouraged: measure, adjust and try again.
+
+- **Print just the part that matters.** Before printing the whole object, print only the section where it has to fit: the clip, the hole, the thread or the edge that slots in. Cut the rest away in your design software. A test slice takes minutes and a few grams instead of hours.
+- **Print a tolerance test.** A small strip with the same peg or hole at a few different gaps (say 0.1, 0.2 and 0.3 mm) shows you which one fits our printers best.
+- **Change one thing at a time,** and write down what you changed, so the next try teaches you something.
+- **Bring the object you are fitting** to the session, so you can test each try straight away.
+
+Only commit to the full print once the fit and tolerances are right.
 
 ## Strength
 
 - Parts are weakest **between layers**. Turn the part so the load runs along the layers, not across them.
 - More walls make a part stronger than more infill. For a working part, ask for 3 or 4 walls.
 - PLA softens at about 55 °C. It is not for car interiors in summer, kettles or dishwashers. Ask about PETG for parts that get warm or wet.
-- Do not print anything that will touch food or drink unless the committee agrees the material and use are safe.
+- Do not print anything that will touch food or drink unless the group agrees the material and use are safe.
 
 ## Before you send
 

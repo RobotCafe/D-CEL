@@ -5,8 +5,8 @@ const fmt = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeStyle: "
 const DECISION_LABEL = { approve: "Approved", changes: "Asked for changes", decline: "Declined" } as const;
 
 /**
- * The conversation about a request. Members see "the committee" rather than
- * individual names; committee members see who wrote what.
+ * The conversation about a request. Members see "the group" rather than
+ * individual names; review group members see who wrote what.
  */
 export function Thread({ messages, viewer }: { messages: Message[]; viewer: "member" | "committee" }) {
   if (messages.length === 0) return <p className="small muted" style={{ margin: 0 }}>No messages yet.</p>;
@@ -15,7 +15,7 @@ export function Thread({ messages, viewer }: { messages: Message[]; viewer: "mem
       {messages.map((m) => (
         <li key={m.id} className={m.side}>
           <div className="tiny muted">
-            {m.side === "committee" ? (viewer === "committee" ? `${m.byName} (committee)` : "The committee") : viewer === "member" ? "You" : m.byName}
+            {m.side === "committee" ? (viewer === "committee" ? `${m.byName} (review group)` : "The group") : viewer === "member" ? "You" : m.byName}
             {m.at ? ` · ${fmt.format(m.at)}` : ""}
             {m.decision ? <> · <strong>{DECISION_LABEL[m.decision]}</strong></> : null}
           </div>

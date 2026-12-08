@@ -22,10 +22,10 @@ import { postMemberMessage, withdrawRequest } from "../actions";
 export const metadata = { title: "Request" };
 
 const EXPLAIN: Record<string, string> = {
-  submitted: "Sent. The committee will look at it, usually within a couple of days. You will get an email when they reply.",
-  review: "The committee is talking it through. You will get an email when they reply.",
-  changes: "The committee would like a change. Reply below, or update the request and send it again.",
-  declined: "The committee decided not to print this one. Their reason and suggestion are below.",
+  submitted: "Sent. The group will look at it, usually within a couple of days. You will get an email when they reply.",
+  review: "The group is talking it through. You will get an email when they reply.",
+  changes: "The group would like a change. Reply below, or update the request and send it again.",
+  declined: "The group decided not to print this one. Their reason and suggestion are below.",
   approved: "Approved. Check in at Wednesday's workshop or Thursday's open make time and it joins the queue. The operator slices it there, tells you the real cost, and you pay before it prints.",
   sliced: "Sliced and priced. Pay at the session and it joins the queue.",
   queued: "In the queue. Follow it on the queue board.",
@@ -64,7 +64,7 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
         </div>
         {EXPLAIN[r.status] ? <p className="lead">{EXPLAIN[r.status]}</p> : null}
       </div>
-      {sent ? <div className="success small">Thank you. Your request is with the committee.</div> : null}
+      {sent ? <div className="success small">Thank you. Your request is with the group.</div> : null}
       {r.status === "sliced" && r.finalCost !== null ? (
         <div className="notice solid row" style={{ gap: 16, alignItems: "flex-start" }}>
           <div className="stack" style={{ gap: 6, flex: 1, minWidth: 240 }}>
@@ -83,7 +83,7 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
       ) : null}
       {r.reason && (r.status === "changes" || r.status === "declined") ? (
         <div className="notice solid">
-          <strong>From the committee:</strong> <span style={{ whiteSpace: "pre-wrap" }}>{r.reason}</span>
+          <strong>From the group:</strong> <span style={{ whiteSpace: "pre-wrap" }}>{r.reason}</span>
         </div>
       ) : null}
 
@@ -94,7 +94,7 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
             <h2>Conversation</h2>
             <Thread messages={messages} viewer="member" />
             {r.status !== "withdrawn" ? (
-              <MessageForm action={postMemberMessage.bind(null, id)} label="Write to the committee" placeholder="A question, or an answer to theirs." />
+              <MessageForm action={postMemberMessage.bind(null, id)} label="Write to the group" placeholder="A question, or an answer to theirs." />
             ) : null}
           </section>
         </div>
@@ -107,7 +107,7 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
             <ConfirmButton
               action={withdrawRequest.bind(null, id)}
               label="Withdraw this request"
-              confirm="Withdraw this request? The committee will stop looking at it."
+              confirm="Withdraw this request? The group will stop looking at it."
             />
           ) : null}
         </div>

@@ -49,7 +49,7 @@ export default async function ReviewPage({ params }: PageProps<"/review/[id]">) 
           objects and avoid printing more plastic than needed.
         </p>
       </div>
-      {own ? <div className="notice small">This is your own request. Another committee member decides on it.</div> : null}
+      {own ? <div className="notice small">This is your own request. Someone else in the review group decides on it.</div> : null}
 
       <div className="grid">
         <div className="main stack" style={{ gap: 24 }}>

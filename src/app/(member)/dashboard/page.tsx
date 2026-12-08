@@ -37,7 +37,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/dashboard"
       {denied ? <div className="error small">That page is for staff with a particular role. Ask an admin if you need it.</div> : null}
       {committee && toReview ? (
         <div className="notice solid row" style={{ justifyContent: "space-between" }}>
-          <span><strong>{toReview}</strong> request{toReview === 1 ? "" : "s"} waiting for the committee.</span>
+          <span><strong>{toReview}</strong> request{toReview === 1 ? "" : "s"} waiting for the group.</span>
           <Link href="/review" className="btn-outline btn-sm">Review</Link>
         </div>
       ) : null}

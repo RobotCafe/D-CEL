@@ -52,7 +52,7 @@ export function SiteFx() {
       h1.addEventListener("animationend", () => h1.classList.add("fx-printed"), { once: true });
     }
     if (!("IntersectionObserver" in window)) return;
-    const targets = document.querySelectorAll<HTMLElement>(".page > section, .page > .card, .page .grid > .card, .gallery > *, .figures > *, .site-footer .footer-grid");
+    const targets = document.querySelectorAll<HTMLElement>(".page > section:not(.manifesto), .page > .card, .page .grid > .card, .gallery > *, .figures > *, .manifesto-head, .manifesto-list > li, .glance > li, .terms-cards > li, .site-footer .footer-grid");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {

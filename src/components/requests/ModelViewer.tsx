@@ -137,7 +137,7 @@ export function ModelViewer({
     <div className="viewer" style={{ height }}>
       <div ref={box} style={{ position: "absolute", inset: 0 }} />
       {state === "loading" ? <div className="viewer-note">Loading the preview…</div> : null}
-      {state === "error" ? <div className="viewer-note">The preview could not open this file. The committee can still look at it.</div> : null}
+      {state === "error" ? <div className="viewer-note">The preview could not open this file. The group can still look at it.</div> : null}
     </div>
   );
 }

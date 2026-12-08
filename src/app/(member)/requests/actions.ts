@@ -71,7 +71,7 @@ export async function submitRequest(existingId: string | null, _: ActionState, f
     const existing = existingId ? await getRequest(existingId) : null;
     if (existingId) {
       if (!existing || existing.member !== member.id || existingId !== id) throw new Error("Request not found.");
-      if (existing.status !== "changes") throw new Error("This request can only be changed when the committee has asked for changes.");
+      if (existing.status !== "changes") throw new Error("This request can only be changed when the group has asked for changes.");
     }
 
     const title = text(form, "title", 120, "Project title", true);
