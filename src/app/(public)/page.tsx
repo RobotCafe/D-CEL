@@ -2,11 +2,12 @@ import Link from "next/link";
 import { getSettingsSafe } from "@/lib/settings/safe";
 import { contactDicesMarkdown } from "@/lib/content";
 import { InlineMd } from "@/components/Markdownish";
+import { sessionDateLabel, sessionTimes, sessionTitle, upcomingSessions } from "@/lib/sessions";
 
-// Phase 1 front page: the site copy from the brief. The calendar preview and the
-// impact figures arrive in later phases (sessions in Phase 3, summary in Phase 5).
+// Front page: the site copy from the brief and the next sessions. The impact
+// figures arrive with the summary document in Phase 5.
 export default async function Home() {
-  const s = await getSettingsSafe();
+  const [s, sessions] = await Promise.all([getSettingsSafe(), upcomingSessions().catch(() => [])]);
   return (
     <div className="wrap page">
       <section className="stack" style={{ gap: 18, padding: "24px 0 8px" }}>
@@ -18,17 +19,25 @@ export default async function Home() {
         </p>
         <div className="row">
           <Link href="/sign-in" className="btn">Become a member</Link>
-          <Link href="/terms/terms" className="btn-outline">How it works</Link>
+          <Link href="/starter-pack" className="btn-outline">How to start</Link>
         </div>
       </section>
 
       <section className="grid">
         <div className="card main">
           <h2>Coming up</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            Wednesday is a scheduled three-hour workshop. Thursday is three hours of open make time. Both are for members.
-            The calendar with sign-ups opens here soon.
-          </p>
+          {sessions.length ? (
+            <ul className="list">
+              {sessions.slice(0, 4).map((x) => (
+                <li key={x.id}><strong>{sessionDateLabel(x.date, { weekday: "long", day: "numeric", month: "long" })}</strong> · {sessionTitle(x)} · {sessionTimes(x)}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted" style={{ margin: 0 }}>
+              Wednesday is a scheduled three-hour workshop. Thursday is three hours of open make time. Both are for members.
+            </p>
+          )}
+          <div><Link href="/calendar" className="btn-outline btn-sm">Full calendar</Link></div>
         </div>
         <div className="card side">
           <h2>What we have made, and what it cost</h2>

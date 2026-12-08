@@ -72,6 +72,10 @@ export const SETTINGS: SettingDefinition[] = [
     ],
   },
   { key: "cashFloat", label: "Cash float", group: "Money", type: "money", default: null, note: "Counted at open and close" },
+  { key: "zeffyPrintCostCampaignId", label: "Zeffy print-cost form: campaign id", group: "Money", type: "text", default: null, note: "Payments to this campaign are matched to jobs. Find it in Admin → Zeffy once a payment has arrived." },
+  { key: "zeffyMembershipCampaignId", label: "Zeffy club membership: campaign id", group: "Money", type: "text", default: null, note: "Payments to this campaign create or renew memberships." },
+  { key: "membershipTiers", label: "Membership tiers", group: "Money", type: "list", default: [], note: "One per line as name: amount, for example \"Member: 20\". A Zeffy payment of that amount gives that tier. Board decides." },
+  { key: "membershipLengthDays", label: "Membership length", group: "Money", type: "number", default: 365, min: 1, unit: "days", note: "From the payment date; renewals extend it" },
   { key: "bursaryContact", label: "How to contact DICES about bursaries", group: "Money", type: "text", default: null, note: "An email address or web link. Used wherever the site says \"contact DICES\"." },
 
   // Privacy

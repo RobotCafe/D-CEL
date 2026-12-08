@@ -1,3 +1,4 @@
+import { PayQr } from "@/components/PayQr";
 import Link from "next/link";
 import { db } from "@/lib/firebase/admin";
 import { getSettings } from "@/lib/settings/store";
@@ -120,7 +121,10 @@ export default async function OperatorToday() {
       <section className="card">
         <h2>2. Collect payment ({sliced.length})</h2>
         {typeof s.zeffyPrintCostFormUrl === "string" && s.zeffyPrintCostFormUrl ? (
-          <p className="small" style={{ margin: 0 }}>Card tap: open the Zeffy app, choose the print-cost form, enter the amount. QR: <a href={s.zeffyPrintCostFormUrl} target="_blank" rel="noreferrer">the print-cost form</a>.</p>
+          <div className="row" style={{ alignItems: "flex-start", gap: 16 }}>
+            <p className="small" style={{ margin: 0, flex: 1, minWidth: 220 }}>Card tap: open the Zeffy app, choose the print-cost form, enter the amount. QR: the member scans this and enters the amount. Payments to the form with the member&apos;s email are matched to the job automatically; check the job shows paid before printing.</p>
+            <PayQr url={s.zeffyPrintCostFormUrl} size={140} label="Print-cost form" />
+          </div>
         ) : (
           <p className="small muted" style={{ margin: 0 }}>The Zeffy print-cost form is not set in settings yet. Cash, bursary and waiver work without it.</p>
         )}

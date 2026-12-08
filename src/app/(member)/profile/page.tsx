@@ -6,22 +6,30 @@ import { roleLabel } from "@/lib/roles";
 import { materialOptions } from "@/lib/requests";
 import { PAYMENT_METHODS } from "@/lib/queueRules";
 import { formatMoney } from "@/lib/requestRules";
+import { membershipActive } from "@/lib/zeffy";
 import { DeletionForm, PhotoOptOutForm } from "./ProfileForms";
 
 export const metadata = { title: "Profile" };
+
+const METHOD_LABEL: Record<string, string> = { cash: "Cash", etransfer: "E-transfer", cheque: "Cheque", waived: "Waived", zeffy: "Zeffy", card: "Zeffy (card)" };
 
 const dateFmt = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "America/Vancouver" });
 
 export default async function ProfilePage() {
   const { member } = await requireMember();
   const s = await getSettings();
-  const [agreementsSnap, openDelete, materials, paymentsSnap] = await Promise.all([
+  const [agreementsSnap, openDelete, materials, paymentsSnap, membershipSnap] = await Promise.all([
     db().collection("agreements").where("member", "==", member.id).get(),
     db().collection("dataRequests").where("member", "==", member.id).where("type", "==", "delete").where("status", "==", "open").limit(1).get(),
     materialOptions(),
     db().collection("payments").where("member", "==", member.id).get(),
+    db().collection("memberships").where("member", "==", member.id).get(),
   ]);
-  const payments = paymentsSnap.docs.map((d) => d.data()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const payments = [
+    ...paymentsSnap.docs.map((d) => ({ ...d.data(), for: "Print job" })),
+    ...membershipSnap.docs.map((d) => ({ ...d.data(), date: d.data().lastPaidOn, received: d.data().amount, for: `Membership (${d.data().tier})` })),
+  ].sort((a, b) => String((b as { date?: string }).date).localeCompare(String((a as { date?: string }).date))) as Record<string, unknown>[];
+  const ms = member.membership;
   const showGrams = s.showExactStockGrams === true;
   const records = agreementsSnap.docs.map((d) => d.data());
 
@@ -58,6 +66,16 @@ export default async function ProfilePage() {
             <PhotoOptOutForm optOut={member.photoOptOut} />
           </section>
           <section className="card">
+            <h2>Club membership</h2>
+            {ms ? (
+              <p style={{ margin: 0 }}>
+                {ms.tier}, {membershipActive(ms) ? <>paid up until <strong>{ms.renewsOn}</strong></> : <>lapsed on {ms.renewsOn}</>}. Member since {ms.since}.
+              </p>
+            ) : (
+              <p className="small muted" style={{ margin: 0 }}>No club membership on record. Join or renew through DICES on Zeffy, using the email you sign in with ({member.email}), and it shows here.</p>
+            )}
+          </section>
+          <section className="card">
             <h2>Payments</h2>
             {payments.length ? (
               <table className="data">
@@ -65,10 +83,10 @@ export default async function ProfilePage() {
                 <tbody>
                   {payments.map((p, i) => (
                     <tr key={i}>
-                      <td>{p.date}</td>
-                      <td>Print job</td>
-                      <td>{PAYMENT_METHODS.find((m) => m.key === p.method)?.label ?? p.method}</td>
-                      <td>{p.method === "bursary" || p.method === "waiver" ? "Covered" : formatMoney(p.received)}</td>
+                      <td>{String(p.date ?? "")}</td>
+                      <td>{String(p.for)}</td>
+                      <td>{METHOD_LABEL[String(p.method)] ?? PAYMENT_METHODS.find((m) => m.key === p.method)?.label ?? String(p.method)}</td>
+                      <td>{p.method === "bursary" || p.method === "waiver" || p.method === "waived" ? "Covered" : formatMoney(Number(p.received))}</td>
                     </tr>
                   ))}
                 </tbody>

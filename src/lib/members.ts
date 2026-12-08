@@ -19,8 +19,19 @@ export interface Member {
   orientationDate: string | null;
   volunteerStage: VolunteerStage | null;
   zeffyContactId: string | null;
+  membership: Membership | null;
   createdAt: Timestamp | null;
   deleted?: boolean;
+}
+
+/** Club membership, from Zeffy or recorded by hand. Dates are YYYY-MM-DD (Vancouver). */
+export interface Membership {
+  tier: string;
+  status: string;
+  since: string;
+  renewsOn: string;
+  lastPaidOn: string;
+  method: string;
 }
 
 export function normaliseEmail(email: string): string {
@@ -43,6 +54,7 @@ export function memberFromDoc(id: string, d: FirebaseFirestore.DocumentData): Me
     orientationDate: d.orientationDate ?? null,
     volunteerStage: d.volunteerStage ?? null,
     zeffyContactId: d.zeffyContactId ?? null,
+    membership: d.membership ?? null,
     createdAt: d.createdAt ?? null,
     deleted: !!d.deleted,
   };

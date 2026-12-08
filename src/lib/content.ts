@@ -46,3 +46,10 @@ export async function agreementHtml(id: AgreementId, s: Settings): Promise<strin
   const md = await readFile(file, "utf8");
   return marked.parse(interpolate(md, s), { async: false });
 }
+
+/** A public content page (design rules, starter pack) as HTML. Content is ours, not user input. */
+export async function pageHtml(name: "design-rules" | "starter-pack", s: Settings): Promise<string> {
+  const file = path.join(process.cwd(), "src", "content", "pages", `${name}.md`);
+  const md = await readFile(file, "utf8");
+  return marked.parse(interpolate(md, s), { async: false });
+}

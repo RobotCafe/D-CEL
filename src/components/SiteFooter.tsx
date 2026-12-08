@@ -13,6 +13,9 @@ export async function SiteFooter() {
           <Link href="/terms/terms">Terms and fair access</Link> · <Link href="/terms/photo">Photo release</Link> ·{" "}
           <Link href="/terms/privacy">Privacy notice</Link> · <Link href="/terms/waiver">Waiver</Link>
         </div>
+        <div>
+          <Link href="/starter-pack">Starter pack</Link> · <Link href="/design-rules">Design rules</Link>
+        </div>
       </div>
     </footer>
   );

@@ -165,7 +165,7 @@ export function RequestForm({
           ) : (
             <div className="dropzone-empty">
               <strong>Drop an STL, 3MF or OBJ here, or choose a file.</strong>
-              <span className="small muted">Up to {maxUploadMb} MB.</span>
+              <span className="small muted">Up to {maxUploadMb} MB. New to this? Read the <a href="/design-rules" target="_blank" rel="noreferrer">design rules</a>.</span>
             </div>
           )}
           <label className="btn-outline btn-sm dropzone-pick">

@@ -3,6 +3,43 @@
 Everything done on the D-CEL site, newest first. Each entry says what changed and why, including setup
 done outside the code (Firebase, Vercel, DNS). Phases follow the Build Brief in `dcel-handoff/docs/`.
 
+## Phase 4: Zeffy, memberships and the check-in app (in progress)
+
+### 2026-12-07
+
+**Added**
+- **Zeffy webhook** (`/api/zeffy/webhook?key=...`). Zeffy does not publish a way to sign webhooks, so the address
+  carries a secret key and every payment is fetched back from Zeffy's API before it counts; the message body is never
+  trusted. Each payment is claimed once (`zeffyPayments/<id>`), so a repeated webhook cannot act twice. A failure
+  returns 500 and forgets the event so Zeffy's retry is handled.
+- **Memberships.** A payment to the membership campaign creates or renews `member.membership` (tier from the amount,
+  length from settings, renewals extend from the current end date) and logs it in `memberships`. Someone who pays
+  before signing in gets a member record that links on first sign-in with the same email.
+- **Print-cost payments matched automatically**: by email, then a job waiting for payment whose quote equals the
+  amount. Exact amounts mark the job paid and queue it; short, over, unmatched and refunded payments are flagged.
+- **Admin → Zeffy**: set-up status, webhook address, campaign ids seen, payments with flags and a "Dealt with" note,
+  webhook log, recent memberships, "Check the last 7 days" sync, and a form for cash or e-transfer memberships.
+- **QR code** for the print-cost form on the member's request (with the amount and the email to use) and on the
+  operator's Today page. Drawn on the server (`qrcode` package).
+- **Profile**: club membership status, and membership payments alongside print payments.
+- **Check-in app API**, signed with `CHECKIN_APP_SECRET` (HMAC-SHA256 over timestamp, method, path and body; five-minute
+  window) and logged in `partnerCalls`: `GET /api/partner/member` and `POST /api/partner/check-in`. D-CEL sends a
+  signed `membership.changed` event to `CHECKIN_APP_WEBHOOK_URL` when that is set.
+- **Settings → Money**: Zeffy campaign ids, membership tiers, membership length.
+- **Public pages**: Design rules (`/design-rules`, linked from the request form) and Starter pack (`/starter-pack`),
+  both marked as drafts for the committee to check. Footer links to both. Front page shows the next sessions and
+  "How to start".
+- Data requests cover `zeffyPayments` and `memberships` (kept without the name after deletion).
+- Tests for request signing and for reading Zeffy payments (58 tests).
+
+**Checked** against a local build: signed, unsigned, tampered and stale partner calls; check-in twice; webhook with
+no key, wrong key, and a retry after failure; the new pages. Matching real Zeffy payments is not yet tested: it needs
+`ZEFFY_API_KEY`.
+
+**Setup outside the code**
+- `ZEFFY_WEBHOOK_KEY` and `CHECKIN_APP_SECRET` generated and set in Vercel (Production and Preview, sensitive).
+- Still to do: create a Zeffy API key, add the webhook in Zeffy, set the campaign ids and tiers (HANDOVER.md).
+
 ## Phase 3: Calendar, check-in and queue (in progress)
 
 ### 2026-12-07

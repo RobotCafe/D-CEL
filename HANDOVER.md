@@ -36,7 +36,9 @@ Environment Variables (Production and Preview), and in the developer's own `.env
 | `CRON_SECRET` | Lets Vercel run the daily task (hold reminders, releases, low-stock reminders) | Vercel project members | Set a new random value in Vercel and redeploy |
 | `APP_SIGNING_SECRET` | Signs guardian-confirmation links | Vercel project members | Set a new random value and redeploy. Links already emailed stop working. |
 | `RESEND_API_KEY` | Sends email | Vercel project members | Resend → API keys → create new, update Vercel, delete old |
-| Zeffy webhook secret (Phase 4) | Verifies payment events | [who] | [how] |
+| `ZEFFY_API_KEY` | Reads payments back from Zeffy to check them | Vercel project members | Zeffy → Settings → Integrations → API keys: create a new key, update Vercel, redeploy, revoke the old key |
+| `ZEFFY_WEBHOOK_KEY` | Secret part of the webhook address Zeffy calls | Vercel project members | Set a new random value in Vercel, redeploy, then update the webhook address in Zeffy |
+| `CHECKIN_APP_SECRET` | Signs every call between D-CEL and the check-in app, both ways | Vercel project members and the check-in app's admins | Set the same new value in both apps at the same time; calls fail in between |
 | Printer bridge key (Phase 5) | Signs printer status | [who] | Replace if the bridge computer is replaced |
 | Check-in app signing key (Phase 4) | Signs calls between the two apps | [who] | Change in both apps at once |
 
@@ -76,6 +78,33 @@ Test a restore once a year.
 
 (Phase 5.) Where the bridge computer is, how it is powered, how to restart it, what a healthy heartbeat
 looks like, and how operators work by hand if it is offline. List the printers' network names and the smart plugs.
+
+## Zeffy and the check-in app
+
+**Zeffy.** Memberships and print-cost payments arrive through a webhook at
+`https://dcel.denman.app/api/zeffy/webhook?key=<ZEFFY_WEBHOOK_KEY>`. Zeffy does not sign its webhooks, so the site
+never trusts the message: it fetches the payment back from Zeffy's API with `ZEFFY_API_KEY` first. Each payment is
+handled once (`zeffyPayments/<payment id>`). Set-up:
+
+1. Zeffy → Settings → Integrations → API keys: create a key, put it in Vercel as `ZEFFY_API_KEY` (sensitive).
+2. Zeffy → Settings → Integrations → Webhooks: add the address above for the "payment completed" event.
+3. Once a payment of each kind has arrived, copy the campaign ids from Admin → Zeffy into Settings → Money
+   (print-cost campaign, membership campaign) and set the membership tiers.
+4. Admin → Zeffy → "Check the last 7 days" catches anything the webhook missed. Payments it cannot match
+   (no member with that email, amount not equal to the quote, refunds) appear under "Needs a look".
+
+Cash and e-transfer memberships are recorded by hand in Admin → Zeffy. A person who joins on Zeffy before signing
+in gets a member record that links itself when they first sign in with the same email.
+
+**Check-in app.** The two apps share no database. They talk through signed calls: headers `x-dcel-timestamp`
+(Unix seconds) and `x-dcel-signature` = `v1=` + hex HMAC-SHA256 of `timestamp.METHOD.path.body` with
+`CHECKIN_APP_SECRET`; `path` includes the query string. Calls older than five minutes are refused. Every call is
+logged in `partnerCalls`.
+
+- `GET /api/partner/member?email=...` (or `?id=...`): member or not, agreements current, photo opt-out, membership.
+- `POST /api/partner/check-in` with `{"email": "..."}` (or `"id"`, optional `"date"`): counts as a check-in for the
+  show-up rule. Repeating it on the same day is harmless.
+- D-CEL sends `membership.changed` events to `CHECKIN_APP_WEBHOOK_URL`, signed the same way, if that is set.
 
 ## Scheduled task
 

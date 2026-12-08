@@ -19,9 +19,12 @@ Firebase Storage (US bucket for photos of objects only) · Resend for email · Z
 npm install
 cp .env.example .env.local   # then fill in the values (see HANDOVER.md)
 npm run dev                  # http://localhost:3000
-npm test                     # agreement gate, settings and theme tests
+npm test                     # unit tests (gate, settings, theme, requests, queue, signing)
 npm run lint && npm run typecheck
 ```
+
+On Windows, run the tests from a path with a capital drive letter (`C:\...`). If the folder is opened as
+`c:\...`, Vitest loads itself twice and every file fails with "Cannot read properties of undefined (reading 'config')".
 
 Without `RESEND_API_KEY`, emails are printed to the terminal instead of sent.
 

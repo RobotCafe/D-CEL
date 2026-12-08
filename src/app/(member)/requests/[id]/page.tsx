@@ -5,6 +5,7 @@ import { db } from "@/lib/firebase/admin";
 import { getRequest, readUrl, requestMessages } from "@/lib/requests";
 import { getSettings } from "@/lib/settings/store";
 import { contactDicesMarkdown } from "@/lib/content";
+import { PayQr } from "@/components/PayQr";
 import { InlineMd } from "@/components/Markdownish";
 import { formatMoney } from "@/lib/requestRules";
 import { sessionDateLabel } from "@/lib/sessions";
@@ -49,6 +50,7 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
     r.programId ? db().collection("programs").doc(r.programId).get() : null,
   ]);
   const format = r.file ? fileFormat(r.file.name) : null;
+  const payUrl = typeof s.zeffyPrintCostFormUrl === "string" && s.zeffyPrintCostFormUrl ? s.zeffyPrintCostFormUrl : null;
   const editing = r.status === "changes";
   const formProps = editing ? await requestFormProps(member.id) : null;
 
@@ -64,14 +66,16 @@ export default async function RequestPage({ params, searchParams }: PageProps<"/
       </div>
       {sent ? <div className="success small">Thank you. Your request is with the committee.</div> : null}
       {r.status === "sliced" && r.finalCost !== null ? (
-        <div className="notice solid stack" style={{ gap: 6 }}>
-          <strong>Amount due: {formatMoney(r.finalCost)}</strong>
-          <span className="small">
-            A contribution toward costs, paid to DICES through Zeffy at the session: tap your card on the operator&apos;s phone, scan the QR code on
-            the check-in tablet, or pay cash.
-            {typeof s.zeffyPrintCostFormUrl === "string" && s.zeffyPrintCostFormUrl ? <> You can also <a href={s.zeffyPrintCostFormUrl} target="_blank" rel="noreferrer">pay on your phone</a>; enter exactly {formatMoney(r.finalCost)}.</> : null}{" "}
-            If cost is a problem, DICES bursaries are available: <InlineMd md={contactDicesMarkdown(s, "contact DICES")} />.
-          </span>
+        <div className="notice solid row" style={{ gap: 16, alignItems: "flex-start" }}>
+          <div className="stack" style={{ gap: 6, flex: 1, minWidth: 240 }}>
+            <strong>Amount due: {formatMoney(r.finalCost)}</strong>
+            <span className="small">
+              A contribution toward costs, paid to DICES through Zeffy: tap your card on the operator&apos;s phone at the session, scan the QR code, or pay cash.
+              {payUrl ? <> To pay online, <a href={payUrl} target="_blank" rel="noreferrer">open the payment form</a>, enter exactly {formatMoney(r.finalCost)} and use the email you sign in with ({member.email}), so it is matched to this print.</> : null}{" "}
+              If cost is a problem, DICES bursaries are available: <InlineMd md={contactDicesMarkdown(s, "contact DICES")} />.
+            </span>
+          </div>
+          {payUrl ? <PayQr url={payUrl} size={150} /> : null}
         </div>
       ) : null}
       {r.status === "ready" && r.holdEnds ? (

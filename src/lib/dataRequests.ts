@@ -26,6 +26,9 @@ export const MEMBER_COLLECTIONS: {
   { name: "payments", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
   { name: "checkIns", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
   { name: "signups", field: "member", onDelete: "delete" },
+  // Zeffy payments and memberships: kept for the bookkeeping period, without the name.
+  { name: "zeffyPayments", field: "member", onDelete: "keep-anonymous", anonymise: { contactId: null } },
+  { name: "memberships", field: "member", onDelete: "keep-anonymous", anonymise: { memberName: "Deleted member" } },
   // Decisions the member made as a committee member.
   { name: "decisions", field: "by", onDelete: "keep-anonymous", anonymise: { byName: "Deleted member", reason: null } },
 ];
