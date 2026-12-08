@@ -244,7 +244,22 @@ table.data td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 .squiggle svg { position: absolute; left: -2%; right: -2%; bottom: -12px; width: 104%; height: 18px; overflow: visible; }
 .squiggle path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
 .hero-cell { flex: 0 1 300px; max-width: 300px; animation: float 7s ease-in-out infinite; }
+.hero-cell { cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+/* Tilts towards the pointer (--tx, --ty from -1 to 1, set by HeroCell); the shadow falls away from it. */
+.hero-tilt { position: relative;
+  transform: translate(calc(var(--tx, 0) * 14px), calc(var(--ty, 0) * 10px)) rotateY(calc(var(--tx, 0) * 24deg)) rotateX(calc(var(--ty, 0) * -18deg));
+  filter: drop-shadow(calc(var(--tx, 0) * -14px) calc(16px - var(--ty, 0) * 8px) 16px rgb(31 36 33 / .16)); }
 .hero-cell svg { width: 100%; height: auto; display: block; transform: rotate(calc(var(--scroll, 0) * -40deg)); transition: transform .2s linear; }
+/* Leaves lean towards the pointer, perk up as it comes close, and flick on a click. */
+.hero-cell .hc-leaf-l { rotate: calc((var(--tx, 0) * 18 - var(--kick, 0) * 38) * 1deg); scale: calc(1 + var(--near, 0) * .14); }
+.hero-cell .hc-leaf-r { rotate: calc((var(--tx, 0) * 18 + var(--kick, 0) * 38) * 1deg); scale: calc(1 + var(--near, 0) * .14); }
+.hero-pulse { position: absolute; left: 50%; top: 50%; width: 60%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--accent); translate: -50% -50%; opacity: 0; pointer-events: none; }
+.hero-cell.zap .hero-tilt { animation: zap .65s cubic-bezier(.3,1.6,.5,1); }
+.hero-cell.zap .hero-pulse { animation: pulse-ring .7s ease-out; }
+.hero-cell.zap .hc-plus { animation: plus-flash .7s ease-out; }
+@keyframes zap { 0% { scale: 1; } 25% { scale: .9 1.08; } 55% { scale: 1.06 .96; } 100% { scale: 1; } }
+@keyframes pulse-ring { from { opacity: .8; scale: .6; } to { opacity: 0; scale: 1.7; } }
+@keyframes plus-flash { 20%, 50% { fill: var(--highlight); } }
 .hero-cell .hc-leaf-l, .hero-cell .hc-leaf-r { transform-box: fill-box; }
 .hero-cell .hc-leaf-l { transform-origin: 100% 85%; animation: sprout 1s cubic-bezier(.3,1.5,.5,1) .5s both, sway-l 5s ease-in-out 1.6s infinite; }
 .hero-cell .hc-leaf-r { transform-origin: 0% 80%; animation: sprout 1s cubic-bezier(.3,1.5,.5,1) .65s both, sway-r 5.5s ease-in-out 1.8s infinite; }

@@ -109,7 +109,7 @@ export function SiteFx() {
     const filament = getComputedStyle(root).getPropertyValue("--accent").trim() || "#2F6B4F";
 
     const TRAIL_MS = 650;
-    const HOT = "a, button, [role='button'], label, summary, select, input[type='submit'], input[type='file']";
+    const HOT = "a, button, [role='button'], label, summary, select, input[type='submit'], input[type='file'], .hero-cell";
     let pts: { x: number; y: number; t: number; jump?: boolean }[] = [];
     let x = -100, y = -100, cx = -100, cy = -100, shown = false, running = false, raf = 0;
 

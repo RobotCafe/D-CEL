@@ -52,6 +52,10 @@ Everything waiting on a person or a decision, gathered from the entries below. T
   in Design still takes its place.
 - **Front page hero**: the battery-cell illustration beside the heading, floating gently with its leaves swaying and
   turning a little as you scroll; "together." gets a drawn-in filament underline.
+- **The hero follows the pointer**: it tilts in 3D towards the mouse anywhere on the page (its shadow falls away
+  from it), the leaves lean towards the pointer and perk up as it comes close, and a click charges it: a bounce, a
+  green pulse ring, the + flashing and the leaves flicking. On touch screens a tap makes it look that way, then
+  settle. Still for reduced motion.
 - **Motion, in the spirit of the Robot Café site but for a print lab** (`SiteFx`):
   - page titles print in layer by layer under a rising nozzle line (public and member pages);
   - cards and sections rise in as they scroll into view, staggered (public and member pages);
