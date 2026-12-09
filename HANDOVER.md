@@ -71,25 +71,22 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 
 ## Backups and restore
 
-Scheduled Firestore backups are on for the Montreal database, and the backups stay in Montreal:
+**There are no scheduled Firestore backups.** The site must run entirely on free tiers, and Firestore backups have no
+free allowance (their storage is billed from the first byte). Scheduled backups were set up on 2026-12-08 and removed
+the same day, before any ran.
 
-- **Daily**, kept 7 days.
-- **Weekly** (Sundays), kept 14 weeks.
+If DICES later accepts a small cost, turn them on again (daily kept 7 days, weekly kept 14 weeks; backups stay in
+Montreal):
 
-See them with `firebase firestore:backups:schedules:list --project dcel-denman --database "(default)"`, and the
-backups themselves with `firebase firestore:backups:list --project dcel-denman --location northamerica-northeast1`.
+    firebase firestore:backups:schedules:create --project dcel-denman --database "(default)" --recurrence DAILY --retention 7d
+    firebase firestore:backups:schedules:create --project dcel-denman --database "(default)" --recurrence WEEKLY --day-of-week SUNDAY --retention 14w
 
-**Restore.** A backup is restored into a *new* database, never over the live one:
+A backup is restored into a *new* database, never over the live one:
+`firebase firestore:databases:restore --project dcel-denman --database restored-YYYYMMDD --backup <backup name>`, then
+point `FIRESTORE_DATABASE_ID` in Vercel at it, or copy back only what is needed.
 
-1. Pick a backup from the list above and copy its name (`projects/dcel-denman/locations/.../backups/...`).
-2. `firebase firestore:databases:restore --project dcel-denman --database restored-YYYYMMDD --backup <backup name>`
-3. Check the restored data in the Firebase console. To switch the site to it, set `FIRESTORE_DATABASE_ID` in Vercel to
-   the new database id and redeploy; or copy back only the documents you need.
-
-Test a restore once a year.
-
-Uploaded files (print files and photos) live in the Storage bucket `dcel-denman.firebasestorage.app` (US-EAST1) and are
-not in these backups. Print files are deleted after the retention period anyway; photos of objects can be re-taken.
+Uploaded files (print files and photos) live in the Storage bucket `dcel-denman.firebasestorage.app` (US-EAST1),
+inside the free tier. Print files are deleted after the retention period anyway; photos of objects can be re-taken.
 
 ## Printer bridge and smart plugs
 

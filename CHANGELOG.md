@@ -16,7 +16,9 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - [ ] Test matching with a real print-cost payment once the key is in.
 
 **Firebase**
-- [x] Storage bucket, CORS, storage rules and scheduled backups: done 2026-12-08 (see "Setup" below).
+- [x] Storage bucket, CORS and storage rules: done 2026-12-08 (see "Setup" below).
+- [ ] Backups: none, to stay free. Decide whether to accept a small cost for scheduled backups, or add a free
+      "download everything" button in Admin so an admin can keep a copy on a DICES computer.
 
 **Email**
 - [ ] Decide how email is sent: move denman.app's DNS to Cloudflare (keeps Resend and the forwarding), or use
@@ -51,8 +53,9 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - CORS set with `scripts/set-storage-cors.mjs` (the site, its Vercel address and localhost may upload and read).
 - `storage.rules` deployed: only resized photos of objects are public; nothing else can be read or written from a
   browser.
-- **Scheduled Firestore backups** for the Montreal database: daily (kept 7 days) and weekly on Sundays (kept 14
-  weeks). Backups stay in Montreal. HANDOVER.md now has the schedule and restore steps.
+- Scheduled Firestore backups were set up (daily and weekly) and then **removed the same day, before any ran**: the
+  site must be entirely free, and Firestore backups have no free allowance. HANDOVER.md explains this and has the
+  commands to turn them back on if a small cost is ever accepted.
 - **Checked**: a signed upload from the site's address worked and showed the CORS header; a public read of a print
   file was refused (403); the test file was deleted. Photo and print-file uploads now work; there is no switch to turn
   on.
