@@ -71,8 +71,25 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 
 ## Backups and restore
 
-Scheduled Firestore backups must be on. [How often, where, for how long.] Restore steps: [steps].
+Scheduled Firestore backups are on for the Montreal database, and the backups stay in Montreal:
+
+- **Daily**, kept 7 days.
+- **Weekly** (Sundays), kept 14 weeks.
+
+See them with `firebase firestore:backups:schedules:list --project dcel-denman --database "(default)"`, and the
+backups themselves with `firebase firestore:backups:list --project dcel-denman --location northamerica-northeast1`.
+
+**Restore.** A backup is restored into a *new* database, never over the live one:
+
+1. Pick a backup from the list above and copy its name (`projects/dcel-denman/locations/.../backups/...`).
+2. `firebase firestore:databases:restore --project dcel-denman --database restored-YYYYMMDD --backup <backup name>`
+3. Check the restored data in the Firebase console. To switch the site to it, set `FIRESTORE_DATABASE_ID` in Vercel to
+   the new database id and redeploy; or copy back only the documents you need.
+
 Test a restore once a year.
+
+Uploaded files (print files and photos) live in the Storage bucket `dcel-denman.firebasestorage.app` (US-EAST1) and are
+not in these backups. Print files are deleted after the retention period anyway; photos of objects can be re-taken.
 
 ## Printer bridge and smart plugs
 

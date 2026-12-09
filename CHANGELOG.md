@@ -16,9 +16,7 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - [ ] Test matching with a real print-cost payment once the key is in.
 
 **Firebase**
-- [ ] Storage bucket: Firebase console → Storage → Get started, US-EAST1 (Blaze plan). Then run
-      `scripts/set-storage-cors.mjs`, deploy `storage.rules`, and set up scheduled Firestore backups. Photo and file
-      uploads stay off until then.
+- [x] Storage bucket, CORS, storage rules and scheduled backups: done 2026-12-08 (see "Setup" below).
 
 **Email**
 - [ ] Decide how email is sent: move denman.app's DNS to Cloudflare (keeps Resend and the forwarding), or use
@@ -41,6 +39,23 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 
 **Open decision**
 - A public 3D preview on the printer view was left out for privacy; add it only if the group wants it.
+
+## Setup
+
+### 2026-12-08
+
+**Setup outside the code**
+- **File storage turned on.** Enabled the Cloud Storage and Cloud Storage for Firebase APIs and created the project's
+  default bucket, `dcel-denman.firebasestorage.app`, in US-EAST1 (the project was already on the Blaze plan). Done
+  from the owner's signed-in Firebase CLI, at the owner's request.
+- CORS set with `scripts/set-storage-cors.mjs` (the site, its Vercel address and localhost may upload and read).
+- `storage.rules` deployed: only resized photos of objects are public; nothing else can be read or written from a
+  browser.
+- **Scheduled Firestore backups** for the Montreal database: daily (kept 7 days) and weekly on Sundays (kept 14
+  weeks). Backups stay in Montreal. HANDOVER.md now has the schedule and restore steps.
+- **Checked**: a signed upload from the site's address worked and showed the CORS header; a public read of a print
+  file was refused (403); the test file was deleted. Photo and print-file uploads now work; there is no switch to turn
+  on.
 
 ## Content and wording
 
