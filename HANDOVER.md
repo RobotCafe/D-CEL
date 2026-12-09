@@ -73,7 +73,8 @@ emails admins on their first sign-in; after that, admins grant roles in the admi
 
 **There are no scheduled Firestore backups.** The site must run entirely on free tiers, and Firestore backups have no
 free allowance (their storage is billed from the first byte). Scheduled backups were set up on 2026-12-08 and removed
-the same day, before any ran.
+the same day, before any ran. A free nightly copy to the DICES Google Drive was also considered and turned down on
+2026-12-08: the owner decided Firebase on its own is enough for now.
 
 If DICES later accepts a small cost, turn them on again (daily kept 7 days, weekly kept 14 weeks; backups stay in
 Montreal):
@@ -151,7 +152,7 @@ in Vercel → Project → Cron Jobs. If it stops, nothing is lost: run it by han
 
 - Every session: check members in, mark jobs, take a photo of each finished print, record payments, count the cash box.
 - Weekly: check stock levels and the low-stock emails, review any logged incidents, check the printer bridge is reporting.
-- Monthly: review settings, the gallery and open data requests (Admin → Data requests shows due dates), and check the backup ran.
+- Monthly: review settings, the gallery and open data requests (Admin → Data requests shows due dates).
 - Each term: review the terms, the prohibited-prints list and the volunteer list.
 - When an agreement text changes: edit `src/content/agreements/<id>.md` and raise its `version` in
   `src/lib/agreements.ts`. Every member sees the gate again.

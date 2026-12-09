@@ -17,8 +17,8 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 
 **Firebase**
 - [x] Storage bucket, CORS and storage rules: done 2026-12-08 (see "Setup" below).
-- [ ] Backups: none, to stay free. Decide whether to accept a small cost for scheduled backups, or add a free
-      "download everything" button in Admin so an admin can keep a copy on a DICES computer.
+- [x] Backups: decided 2026-12-08 to have none. The data lives in Firebase; no scheduled backups, no Drive copy.
+      Revisit if the site starts holding records DICES couldn't rebuild by hand.
 
 **Email**
 - [ ] Decide how email is sent: move denman.app's DNS to Cloudflare (keeps Resend and the forwarding), or use
