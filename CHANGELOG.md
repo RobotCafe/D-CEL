@@ -30,7 +30,7 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - [ ] Check the bridge against the real printers and plugs.
 
 **Content and review**
-- [ ] Committee to check the draft pages: design rules, starter pack.
+- [ ] The review group to check the draft pages: design rules, starter pack.
 - [ ] CFEC (and DICES and the school) to confirm the partnership wording now in the footer. The logo lockups with
       the credit line (in `media/dcel-logo-set/`) wait on the same confirmation; the site uses only the mark.
 - [ ] Waiver: lawyer or insurer review (its draft note and "[Details to confirm with the insurer.]" are still shown).
@@ -40,7 +40,7 @@ Everything waiting on a person or a decision, gathered from the entries below. T
 - [ ] Move the GitHub repo, Vercel project, Firebase project and Resend to DICES accounts (HANDOVER.md).
 
 **Open decision**
-- A public 3D preview on the printer view was left out for privacy; add it only if the committee wants it.
+- A public 3D preview on the printer view was left out for privacy; add it only if the group wants it.
 
 ## Content and wording
 
